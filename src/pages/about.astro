@@ -1,0 +1,159 @@
+---
+// /about: the entity home (blueprint §22, T14). It opens with the "Who is Lindsay Brier?" answer and the full key
+// facts, then the "What's different?" and "Who does she work with?" answers. Missing facts are left out, never shown
+// as placeholders, and Pennsylvania and the U.S. Virgin Islands appear only once facts.yaml marks them active.
+// Faith appears here only as a direct quote of Lindsay's own words, once she supplies them.
+import { Picture, getImage } from "astro:assets";
+import Page from "../layouts/Page.astro";
+import Commitments from "../components/Commitments.astro";
+import { getFacts, price, usd } from "../lib/facts";
+import { lindsayId, person } from "../lib/schema";
+import lindsayPortrait from "../assets/photos/lindsay-portrait.jpg";
+
+const facts = await getFacts();
+const portrait = await getImage({ src: lindsayPortrait, format: "jpg", width: 320 });
+const portraitUrl = new URL(portrait.src, Astro.site ?? facts.site).href;
+const list = (items: string[]) => (items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`);
+const inProse = (state: string) => (state.startsWith("U.S.") ? `the ${state}` : state);
+const licensedIn = list(facts.licenses.filter((l) => l.active).map((l) => inProse(l.state)));
+const georgia = facts.licenses.find((l) => l.state === "Georgia");
+const cityNames = facts.cities.map((c) => (c.name === c.locality ? c.name : `${c.name} (${c.locality})`));
+const firstAdult = price(facts, "first-adult");
+const firstChild = price(facts, "first-child");
+const adjustAdult = price(facts, "adjust-adult");
+const adjustChild = price(facts, "adjust-child");
+const oldestCheck = new Date(Math.min(...facts.prices.map((p) => p.checked.getTime())));
+const checked = oldestCheck.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+---
+
+<Page
+	title="About Lindsay Brier, D.C. | Chiropractor in Sandy Springs & East Cobb"
+	description="Lindsay Brier, D.C., is a licensed chiropractor in Georgia, in Sandy Springs and East Cobb. Her credentials, how she works, and who she works with."
+	breadcrumbs={[{ label: "Home", href: "/" }, { label: "About Lindsay" }]}
+	pageType="AboutPage"
+	mainEntity={lindsayId(facts)}
+	jsonLd={[person(facts, portraitUrl)]}
+>
+	<section class="wrap intro">
+		<h1>{facts.name}</h1>
+		<p class="lead">Licensed chiropractor in Georgia. How I work, and the limits of my care.</p>
+		<p class="answer">
+			Lindsay Brier, D.C., is a chiropractor licensed in {licensedIn} who sees practice members in {list(cityNames)}. Her care is gentle and
+			attentive, tailored to each person, and every new practice member starts with a first visit, booked online. She previously
+			practiced in {facts.previously}.
+		</p>
+	</section>
+
+	<section class="wrap key-facts" aria-labelledby="key-facts">
+		<div>
+			<h2 id="key-facts" class="label">Key facts</h2>
+			<dl class="facts-table">
+				<div><dt>Name</dt><dd>{facts.name}</dd></div>
+				<div>
+					<dt>License</dt>
+					<dd>
+						Licensed chiropractor in {licensedIn}{georgia?.number && ` · Georgia license ${georgia.number}`}{georgia?.lookupUrl && <> · <a href={georgia.lookupUrl}>Look it up with the State of Georgia</a></>}
+					</dd>
+				</div>
+				{facts.inPracticeSince && <div><dt>In practice since</dt><dd>{facts.inPracticeSince}</dd></div>}
+				{facts.school && <div><dt>Education</dt><dd>{facts.school}{facts.gradYear && `, ${facts.gradYear}`}</dd></div>}
+				<div><dt>Previously</dt><dd>Practiced in {facts.previously}</dd></div>
+				<div>
+					<dt>Locations</dt>
+					<dd>
+						{facts.cities.map((c, i) => `${cityNames[i]}${c.days ? ` · ${c.days}` : ""}`).join("; ")}. You get the address with your booked
+						visit.
+					</dd>
+				</div>
+				<div><dt>How to start</dt><dd><a href="/book">Book your first visit</a></dd></div>
+				<div>
+					<dt>First visit</dt>
+					<dd>
+						{firstAdult.minutes} minutes, {usd(firstAdult.usd)} for adults · {firstChild.minutes} minutes, {usd(firstChild.usd)} for children
+					</dd>
+				</div>
+				<div>
+					<dt>Adjustment</dt>
+					<dd>
+						{adjustAdult.minutes} minutes, {usd(adjustAdult.usd)} for adults · {adjustChild.minutes} minutes, {usd(adjustChild.usd)} for
+						children
+					</dd>
+				</div>
+				<div><dt>Payment</dt><dd>{facts.payment}</dd></div>
+				<div><dt>Email</dt><dd><a href={`mailto:${facts.email}`}>{facts.email}</a></dd></div>
+			</dl>
+			<p class="small key-facts__checked">Prices checked against Jane on {checked}.</p>
+		</div>
+		<Picture
+			class="key-facts__photo"
+			src={lindsayPortrait}
+			formats={["avif", "webp"]}
+			widths={[320]}
+			sizes="(min-width: 48rem) 20rem, 100vw"
+			alt="Lindsay Brier, D.C., explaining a stretch during a visit"
+		/>
+	</section>
+
+	<section class="band" aria-labelledby="how-i-work">
+		<div class="wrap block">
+			<h2 id="how-i-work">How I work</h2>
+			<p>
+				Lindsay Brier, D.C., puts your own read on your body first. Care is booked visit by visit, and you book each visit yourself. Prices and
+				visit lengths are published, every new practice member starts with a call, and her beliefs are labeled as beliefs, next to the limits
+				of her care.
+			</p>
+			<Commitments label="My commitments" />
+			<p class="how__more"><a href="/ongoing-care">How ongoing care works →</a></p>
+		</div>
+	</section>
+
+	<section class="wrap block" aria-labelledby="who">
+		<h2 id="who">Who I work with</h2>
+		<p>
+			Lindsay Brier, D.C., works with adults of any gender, and with children and their parents.
+			A child's first visit is {firstChild.minutes} minutes, with a parent in the room for the whole visit. She is forming a first cohort for
+			women whose lives are changing, with individual care and a shared start.
+		</p>
+		<ul>
+			<li><a href="/offerings">Adults</a></li>
+			<li><a href="/women">Women whose lives are changing</a></li>
+			<li><a href="/families">Families</a></li>
+		</ul>
+	</section>
+
+	<section class="band" aria-labelledby="story">
+		<div class="wrap block">
+			<h2 id="story">From St. Thomas to North Atlanta</h2>
+			<p>
+				I'm Lindsay. Before North Atlanta, I practiced in {facts.previously}. Now I see practice members in {list(facts.cities.map((c) => c.name))}.
+				I give people in North Atlanta gentle, attentive chiropractic care, tailored to them, so they know their body firsthand and choose
+				what's next.
+			</p>
+			<p>
+				In the room, I explain each step before I take it, you can say stop at any point, and you leave with a plain account of what I found.
+			</p>
+		</div>
+	</section>
+
+	<section class="wrap block" aria-labelledby="limits">
+		<h2 id="limits">The limits of my care</h2>
+		<ul>
+			<li>Chiropractic works alongside your medical care.</li>
+			<li>I don't treat disease. If I find something that needs a physician, I'll say so plainly.</li>
+			<li>For anything urgent, call your doctor or 911.</li>
+		</ul>
+		<p>I promise attention, a plain explanation, and an honest account of chiropractic's limits.</p>
+		<p><a href="/philosophy">What I believe →</a></p>
+	</section>
+</Page>
+
+<style>
+	.key-facts { display: grid; gap: var(--space-3); align-items: start; padding-bottom: var(--space-4); }
+	.key-facts .label { margin-bottom: var(--space-1); }
+	.key-facts__checked { margin-top: var(--space-1); }
+	.key-facts :global(.key-facts__photo) { max-width: 20rem; border-radius: var(--radius); }
+	.how__more { margin-top: var(--space-3); }
+	@media (min-width: 60rem) {
+		.key-facts { grid-template-columns: minmax(0, 1fr) 20rem; }
+	}
+</style>

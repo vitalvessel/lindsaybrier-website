@@ -1,0 +1,77 @@
+---
+// /ongoing-care: per-visit prices, the commitments Lindsay has confirmed, and booking follow-ups in Jane
+// (blueprint §9, §16; T14). The cancellation policy appears once facts.yaml has it (T04).
+import Page from "../layouts/Page.astro";
+import Commitments from "../components/Commitments.astro";
+import NoteCard from "../components/NoteCard.astro";
+import PriceTable from "../components/PriceTable.astro";
+import { getFacts, price, usd } from "../lib/facts";
+import { getNotes, isDraft } from "../lib/notes";
+
+const facts = await getFacts();
+const adult = price(facts, "adjust-adult");
+const child = price(facts, "adjust-child");
+const note = (await getNotes()).find((n) => n.id === "do-i-have-to-keep-coming-back");
+---
+
+<Page
+	title="How Ongoing Chiropractic Care Works | Lindsay Brier, D.C."
+	description={`After your first visit, you book each visit yourself at the published price, ${usd(adult.usd)} for a ${adult.minutes}-minute adult adjustment or ${usd(child.usd)} for a ${child.minutes}-minute child adjustment.`}
+	breadcrumbs={[{ label: "Home", href: "/" }, { label: "How ongoing care works" }]}
+>
+	<section class="wrap intro">
+		<h1>How ongoing care works.</h1>
+		<p class="lead">After your first visit, you book each visit yourself, at the published price.</p>
+		<p class="answer">
+			After your first visit with Lindsay Brier, D.C., care is booked visit by visit at the published prices, {usd(adult.usd)} for
+			a {adult.minutes}-minute adult adjustment and {usd(child.usd)} for a {child.minutes}-minute child adjustment. You book each visit
+			yourself in Jane, when you choose. You decide how often to come back.
+		</p>
+	</section>
+
+	<section class="wrap block" aria-labelledby="prices">
+		<h2 id="prices">Prices after your first visit</h2>
+		<PriceTable ids={["adjust-adult", "adjust-child"]} />
+		<p class="prices__payment">{facts.payment}</p>
+		{facts.cancellation && <p>{facts.cancellation}</p>}
+	</section>
+
+	<section class="band" aria-labelledby="how">
+		<div class="wrap block">
+			<h2 id="how">Visit by visit</h2>
+			<p>After your first visit, care is booked visit by visit at the published prices. You decide.</p>
+			<p>If I suggest more care, you'll hear why in plain words, and the decision is yours.</p>
+			<Commitments label="How I work" />
+		</div>
+	</section>
+
+	<section class="wrap block" aria-labelledby="booking">
+		<h2 id="booking">Booking a follow-up visit</h2>
+		<p>
+			Once you've had your first visit, you book follow-up visits yourself in Jane, the secure booking and records system I use.
+			The <a href="/members">practice members page</a> links straight to it.
+		</p>
+		<p><a href="/first-visit">Your first visit, start to finish →</a></p>
+	</section>
+
+	{
+		note && (
+			<section class="wrap block" aria-labelledby="related-note">
+				<h2 id="related-note">Field Note</h2>
+				<div class="notes-grid">
+					<NoteCard
+						href={`/field-notes/${note.id}`}
+						title={note.data.title}
+						description={note.data.description}
+						published={note.data.published}
+						draft={isDraft(note)}
+					/>
+				</div>
+			</section>
+		)
+	}
+</Page>
+
+<style>
+	.prices__payment { margin-top: var(--space-3); }
+</style>

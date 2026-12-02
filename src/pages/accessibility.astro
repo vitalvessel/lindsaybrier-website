@@ -1,0 +1,47 @@
+---
+// /accessibility: the statement, with the practice email (blueprint §29, T18). No overlay widgets.
+import Page from "../layouts/Page.astro";
+import { calUrl, getFacts } from "../lib/facts";
+
+const facts = await getFacts();
+const UPDATED = new Date("2026-10-03");
+const updated = UPDATED.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+---
+
+<Page
+	title="Accessibility | Lindsay Brier, D.C."
+	description="How this site is built to meet WCAG 2.2 level AA, what's outside its control, and how to tell Lindsay Brier, D.C., if something gets in your way."
+	breadcrumbs={[{ label: "Home", href: "/" }, { label: "Accessibility" }]}
+>
+	<section class="wrap intro">
+		<h1>Accessibility</h1>
+		<p class="lead">This site aims to meet WCAG 2.2 level AA.</p>
+		<p class="answer">
+			If anything on this site gets in your way, email <a href={`mailto:${facts.email}`}>{facts.email}</a> with the page and what happened.
+			You'll get the information another way while the problem is fixed.
+		</p>
+	</section>
+
+	<div class="wrap block prose">
+		<h2>What's in place</h2>
+		<ul>
+			<li>Text and controls meet contrast requirements in both the light and dark themes.</li>
+			<li>Everything works with a keyboard, with a visible focus outline and a link to skip to the content.</li>
+			<li>Each page has one main heading, with the rest in order beneath it.</li>
+			<li>Buttons and links are at least 48 pixels tall.</li>
+			<li>Images have text alternatives that describe what's happening.</li>
+			<li>The theme switch is a labeled button, and high-contrast modes override both themes.</li>
+			<li>Motion stops when your device asks for reduced motion, and nothing plays on its own.</li>
+			<li>The site uses no accessibility overlay widgets.</li>
+		</ul>
+
+		<h2>What's outside this site's control</h2>
+		<p>
+			The booking calendar and the cohort application come from Cal.com, inside frames titled "Booking calendar" and "Cohort application".
+			Cal.com controls what's inside them. The calendar also opens as <a href={calUrl(facts)}>its own page on Cal.com</a>. If you have
+			trouble booking, email <a href={`mailto:${facts.email}`}>{facts.email}</a>, and Lindsay will set up the call with you directly.
+		</p>
+
+		<p class="small"><time datetime={UPDATED.toISOString().slice(0, 10)}>Statement updated {updated}.</time></p>
+	</div>
+</Page>

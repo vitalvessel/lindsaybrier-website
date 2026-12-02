@@ -1,0 +1,26 @@
+---
+// /letter: the love letter as a plain page, for sharing from Instagram (PRD §7). Same cards as the homepage overlay.
+import { getEntry } from "astro:content";
+import Page from "../layouts/Page.astro";
+import LetterCards from "../components/LetterCards.astro";
+
+const letter = (await getEntry("letter", "letter"))?.data;
+---
+
+<Page
+	title="A Love Letter to My Future Practice Member | Lindsay Brier, D.C."
+	description="A letter from Lindsay Brier, D.C., to the people she hopes to care for: what makes you feel alive, and how she'd like your care to begin."
+	breadcrumbs={[{ label: "Home", href: "/" }, { label: "The letter" }]}
+	crumbs={false}
+	endCta={false}
+>
+	<section class="wrap block letter-page">
+		<p class="eyebrow">A love letter</p>
+		<h1 data-reveal="words">{letter?.title}</h1>
+		<LetterCards mode="page" />
+	</section>
+</Page>
+
+<style>
+	.letter-page h1 { max-width: 16ch; margin-bottom: var(--space-4); }
+</style>

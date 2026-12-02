@@ -1,0 +1,94 @@
+---
+// /women: women whose lives are changing, and the first-cohort application at #apply (blueprint §5, §9, §16; T15).
+// No condition names, no "founding" claims, and never the innate or healing lines. The application section appears
+// once facts.yaml has the routing form's link (T03).
+import Page from "../layouts/Page.astro";
+import BookButton from "../components/BookButton.astro";
+import CohortForm from "../components/CohortForm.astro";
+import RelatedNotes from "../components/RelatedNotes.astro";
+import { getFacts } from "../lib/facts";
+
+const facts = await getFacts();
+const applicationsOpen = Boolean(facts.cohortForm.calLink);
+---
+
+<Page
+	title="Chiropractic for Women Whose Lives Are Changing | Lindsay Brier, D.C."
+	description="Individual chiropractic care with a shared start, for women whose lives are changing, in Sandy Springs and East Cobb, alongside your medical care."
+	breadcrumbs={[{ label: "Home", href: "/" }, { label: "Women whose lives are changing" }]}
+>
+	<section class="wrap intro">
+		<h1>The chiropractor for women whose lives are changing.</h1>
+		<p class="lead">You keep going. You handle what needs handling. And you notice your body only when it gets loud.</p>
+		<p class="answer">
+			Lindsay Brier, D.C., is forming a first cohort for women whose lives are changing, in Sandy Springs and East Cobb. Each woman gets
+			individual chiropractic care, everyone starts in the same window, and gatherings are optional. Chiropractic works alongside your medical
+			care. {applicationsOpen ? "Applications are open below, and every woman starts with a first visit." : "Every woman starts with a first visit, booked online."}
+		</p>
+		{applicationsOpen && <p><a href="#apply">Apply for the first cohort ↓</a></p>}
+	</section>
+
+	<section class="band" aria-labelledby="who">
+		<div class="wrap block">
+			<h2 id="who">Who the cohort is for</h2>
+			<ul>
+				<li>You're carrying more than you used to, at work, at home, or both.</li>
+				<li>Your body gets your attention mostly when it gets loud.</li>
+				<li>You want each step of your care explained, and you want to decide what comes next.</li>
+				<li>You'd like to start in the same season as other women, with care that's your own.</li>
+			</ul>
+			<p>The aim is that your body gets your attention, and your care stays yours to direct.</p>
+		</div>
+	</section>
+
+	<section class="wrap block" aria-labelledby="how">
+		<h2 id="how">How the cohort works</h2>
+		<div class="registers">
+			<section class="register">
+				<h3>Individual care</h3>
+				<p>Your visits are one to one, and your care is tailored to you.</p>
+			</section>
+			<section class="register">
+				<h3>A shared start</h3>
+				<p>Everyone in the cohort begins in the same window.</p>
+			</section>
+			<section class="register">
+				<h3>Optional gatherings</h3>
+				<p>Time together with the other women in the cohort, if you want it.</p>
+			</section>
+		</div>
+		<p class="how__terms">
+			The dates, spots and terms are set with the first cohort, and you'll see them before you commit to anything. Every woman in the cohort
+			starts with a first visit, and a free 15-minute call is there if you'd like to talk first.
+		</p>
+		<BookButton />
+		<p class="small">When you book, choose "Women whose lives are changing".</p>
+	</section>
+
+	<section class="band" aria-labelledby="midlife">
+		<div class="wrap block">
+			<h2 id="midlife">Where chiropractic fits in midlife, alongside your medical care</h2>
+			<p>
+				Midlife brings changes that your physician, your gynecologist or other specialists look after. Chiropractic care works alongside that
+				care. We go through your full history at your first visit, including whether a physician is treating anything now.
+			</p>
+			<p>If something you tell me, or something I find, needs a physician's attention, I'll say so plainly. For anything urgent, call your doctor or 911.</p>
+		</div>
+	</section>
+
+	{
+		applicationsOpen && (
+			<section class="wrap block" id="apply" aria-labelledby="apply-heading">
+				<h2 id="apply-heading">Apply for the first cohort</h2>
+				<p>Applications are open for the first cohort. The form asks for your name, email, preferred location and timing.</p>
+				<CohortForm />
+			</section>
+		)
+	}
+
+	<RelatedNotes pillar="/women" />
+</Page>
+
+<style>
+	.how__terms { margin-top: var(--space-3); }
+</style>

@@ -1,0 +1,20 @@
+---
+// Questions as native disclosures: keyboard and screen-reader friendly, collapsed on phones (blueprint §14).
+// No FAQPage markup (decided Oct 2).
+interface Props {
+	items: { id: string; question: string; answer: string }[];
+}
+
+const { items } = Astro.props;
+---
+
+<div class="faq">
+	{
+		items.map((item) => (
+			<details class="faq__item" id={`faq-${item.id}`}>
+				<summary>{item.question}</summary>
+				<p>{item.answer}</p>
+			</details>
+		))
+	}
+</div>

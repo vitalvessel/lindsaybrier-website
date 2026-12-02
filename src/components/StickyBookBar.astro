@@ -1,0 +1,13 @@
+---
+// "Book Your First Visit" fixed to the bottom of the screen on phones. sticky-bar.js shows it only while no other
+// booking button is on screen.
+import BookButton from "./BookButton.astro";
+---
+
+<aside class="sticky-book" data-sticky-book aria-label="Book your first visit" hidden>
+	<BookButton arrow={false} />
+</aside>
+
+<script>
+	import "../scripts/sticky-bar.js";
+</script>

@@ -1,0 +1,9 @@
+---
+// The free 15-minute call, as a quiet text link under a booking button. Renders nothing until the Cal.com handle is set.
+import { calUrl, getFacts } from "../lib/facts";
+
+const facts = await getFacts();
+const url = calUrl(facts);
+---
+
+{url && <p class="call-link">Have questions first? <a href={url} target="_blank" rel="noopener">{facts.call.label}</a>.</p>}

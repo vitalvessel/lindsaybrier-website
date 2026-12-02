@@ -1,0 +1,7 @@
+.vercel
+.astro
+node_modules
+dist
+.env*
+README.md
+AGENTS.md

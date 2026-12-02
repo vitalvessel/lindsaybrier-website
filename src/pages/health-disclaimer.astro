@@ -1,0 +1,41 @@
+---
+// /health-disclaimer: the scope, that the site isn't medical advice, and 911 for emergencies (blueprint §11, T18).
+// noindex. Counsel reviews after launch.
+import Page from "../layouts/Page.astro";
+
+const UPDATED = new Date("2026-10-03");
+const updated = UPDATED.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+---
+
+<Page
+	title="Health Disclaimer | Lindsay Brier, D.C."
+	description="This site is general education about chiropractic care. It isn't medical advice for your situation, and in an emergency you should call 911."
+	noindex
+	breadcrumbs={[{ label: "Home", href: "/" }, { label: "Health disclaimer" }]}
+>
+	<section class="wrap intro">
+		<h1>Health disclaimer</h1>
+		<p class="lead">In an emergency, call 911.</p>
+		<p class="answer">
+			Nothing on this site is medical advice for your situation. Chiropractic works alongside your medical care. If something is new, severe or
+			getting worse, see your physician. In an emergency, call 911.
+		</p>
+	</section>
+
+	<div class="wrap block prose">
+		<h2>What this site is</h2>
+		<p>
+			The pages and Field Notes are general education about chiropractic care and how Lindsay Brier, D.C., works. Each Field Note lists its
+			sources and the date it was last reviewed, and research changes over time.
+		</p>
+
+		<h2>The scope of care</h2>
+		<p>
+			Lindsay Brier, D.C., is a licensed chiropractor in Georgia. She doesn't treat disease, and if she finds something that needs a physician,
+			she'll say so plainly.
+		</p>
+		<p>She promises attention, a plain explanation, and an honest account of chiropractic's limits.</p>
+
+		<p class="small"><time datetime={UPDATED.toISOString().slice(0, 10)}>Updated {updated}.</time></p>
+	</div>
+</Page>

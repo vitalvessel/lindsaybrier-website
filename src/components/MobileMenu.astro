@@ -1,0 +1,30 @@
+---
+// The full-screen menu: a native modal <dialog> (focus trap, Esc to close, focus returns to the Menu button).
+import BookButton from "./BookButton.astro";
+import Lockup from "./Lockup.astro";
+import { primaryLinks } from "../lib/nav";
+
+interface Props {
+	id: string;
+}
+
+const { id } = Astro.props;
+---
+
+<dialog class="menu deep" id={id} aria-label="Site menu">
+	<div class="menu__top">
+		<Lockup tone="dusk" />
+		<button class="menu-button" type="button" commandfor={id} command="close">
+			<span class="visually-hidden">Close menu</span>
+			<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="m18 6-12 12M6 6l12 12"></path></svg>
+		</button>
+	</div>
+	<div class="menu__body">
+		<nav aria-label="Main">
+			<ul class="menu__list">
+				{primaryLinks.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+			</ul>
+		</nav>
+		<BookButton />
+	</div>
+</dialog>

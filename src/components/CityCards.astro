@@ -1,0 +1,24 @@
+---
+// The two satellite cities, named by city only (blueprint §21). Days show once facts.yaml has them.
+import { getFacts } from "../lib/facts";
+
+interface Props {
+	link?: boolean; // "How the two locations work →" to the hub
+}
+
+const { link = true } = Astro.props;
+const { cities } = await getFacts();
+---
+
+<ul class="city-cards">
+	{
+		cities.map((city) => (
+			<li class="city-card">
+				<h3>{city.name === city.locality ? city.name : `${city.name} (${city.locality})`}</h3>
+				<p>{city.days ?? "Days are confirmed when you book."}</p>
+				<p class="small">You get the address with your booked visit.</p>
+			</li>
+		))
+	}
+</ul>
+{link && <p><a href="/north-atlanta">How the two locations work →</a></p>}
