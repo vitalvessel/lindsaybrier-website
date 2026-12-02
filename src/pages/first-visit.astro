@@ -1,0 +1,107 @@
+---
+// /first-visit: the "How do I book?" answer (§22), the steps, all four prices with their checked date, the hand-off,
+// the free-service disclosure adopted Oct 2, and why Jane (blueprint §16, §20; T14). The cancellation policy
+// appears once facts.yaml has it (T04).
+import Page from "../layouts/Page.astro";
+import Commitments from "../components/Commitments.astro";
+import PriceTable from "../components/PriceTable.astro";
+import RelatedNotes from "../components/RelatedNotes.astro";
+import { getFacts, getFaq, price, usd } from "../lib/facts";
+import { firstVisitService } from "../lib/schema";
+
+const facts = await getFacts();
+const adult = price(facts, "first-adult");
+const child = price(facts, "first-child");
+const whyJane = (await getFaq()).find((item) => item.id === "why-jane");
+const domain = new URL(facts.site).host;
+---
+
+<Page
+	title="First Chiropractic Visit and Prices | Lindsay Brier, D.C."
+	description={`Your first visit, start to finish. ${adult.minutes} minutes for adults (${usd(adult.usd)}) or ${child.minutes} for children (${usd(child.usd)}), in Sandy Springs or East Cobb.`}
+	breadcrumbs={[{ label: "Home", href: "/" }, { label: "Your first visit" }]}
+	jsonLd={[firstVisitService(facts)]}
+>
+	<section class="wrap intro">
+		<h1>Your first visit, start to finish.</h1>
+		<p class="lead">
+			{adult.minutes} minutes for adults ({usd(adult.usd)}) or {child.minutes} for children ({usd(child.usd)}), booked online in Jane.
+		</p>
+		<p class="answer">
+			To start with Lindsay Brier, D.C., book your first visit online in Jane at <a href="/book">{domain}/book</a>. If you'd like to talk
+			first, a free 15-minute call is available. A first visit costs {usd(adult.usd)} for adults ({adult.minutes} minutes) or {usd(child.usd)} for children ({child.minutes} minutes).
+			After that, you book each visit yourself.
+		</p>
+	</section>
+
+	<section class="band" aria-labelledby="steps">
+		<div class="wrap block">
+			<h2 id="steps">Step by step</h2>
+			<ol class="steps">
+				<li>
+					<strong>Book in Jane.</strong> Pick a time for your first visit in Jane, the secure booking and records system I use. You fill in
+					your intake form and add a card on file.
+				</li>
+				<li>
+					<strong>Questions first, if you like.</strong> If you'd rather talk before you book, a free 15-minute call is there for that. I ask
+					one health question: is a physician treating anything now?
+				</li>
+				<li>
+					<strong>Your first visit.</strong> We go through your history, I assess how you're holding and moving, and when chiropractic care is
+					appropriate, I use gentle adjustments and explain each one first. Adults have {adult.minutes} minutes and children {child.minutes},
+					with a parent in the room.
+				</li>
+				<li><strong>After.</strong> You leave with a plain account of what I found. You book any next visit yourself, when you choose.</li>
+			</ol>
+		</div>
+	</section>
+
+	<section class="wrap block" id="cost" aria-labelledby="cost-heading">
+		<h2 id="cost-heading">What it costs</h2>
+		<p>Care is charged visit by visit at the prices listed here. The optional call is free.</p>
+		<PriceTable />
+		<p class="cost__payment">{facts.payment}</p>
+		{facts.cancellation && <p>{facts.cancellation}</p>}
+	</section>
+
+	<section class="band" aria-labelledby="ongoing">
+		<div class="wrap block">
+			<h2 id="ongoing">How ongoing care works</h2>
+			<p>After your first visit, care is booked visit by visit at the published prices. You decide.</p>
+			<Commitments label="How I work" />
+			<p class="ongoing__more"><a href="/ongoing-care">More on ongoing care →</a></p>
+		</div>
+	</section>
+
+	<section class="wrap block two-col">
+		<div>
+			<h2>What to wear</h2>
+			<p>Wear comfortable clothes you can move and stretch in.</p>
+		</div>
+		<div>
+			<h2>If chiropractic isn't the right next step</h2>
+			<p>
+				Sometimes the first visit shows that something else should come first. If so, I'll say so plainly and suggest where to go
+				next, starting with your physician when that fits.
+			</p>
+		</div>
+	</section>
+
+	{
+		whyJane && (
+			<section class="band" id="jane" aria-labelledby="jane-heading">
+				<div class="wrap block">
+					<h2 id="jane-heading">{whyJane.question}</h2>
+					<p>{whyJane.answer}</p>
+				</div>
+			</section>
+		)
+	}
+
+	<RelatedNotes pillar="/first-visit" />
+</Page>
+
+<style>
+	.cost__payment { margin-top: var(--space-3); }
+	.ongoing__more { margin-top: var(--space-3); }
+</style>

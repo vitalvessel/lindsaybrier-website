@@ -1,0 +1,41 @@
+---
+// /field-notes: the index (blueprint §24, T17). Release builds list approved notes only, and fail if there are none
+// (scripts/postbuild-checks.mjs); preview builds add the drafts, labeled, for Lindsay's review.
+import Page from "../layouts/Page.astro";
+import NoteCard from "../components/NoteCard.astro";
+import { getNotes, isDraft } from "../lib/notes";
+
+const notes = await getNotes();
+---
+
+<Page
+	title="Field Notes on Bodies and Care | Lindsay Brier, D.C."
+	description="Short, sourced notes from Lindsay Brier, D.C., on chiropractic care, first visits and children's visits, each with its sources and review date."
+	breadcrumbs={[{ label: "Home", href: "/" }, { label: "Field Notes" }]}
+>
+	<section class="wrap intro">
+		<h1>Field Notes</h1>
+		<p class="lead">Short, sourced notes from Lindsay on bodies and care.</p>
+		<p class="answer">
+			Field Notes are short notes by Lindsay Brier, D.C., about chiropractic care, what happens in a visit, and how to choose care that suits
+			you. Each note lists its sources and the date it was last reviewed, and Lindsay writes or approves every one.
+		</p>
+	</section>
+
+	<section class="wrap block" aria-labelledby="all-notes">
+		<h2 id="all-notes">All notes</h2>
+		<div class="notes-grid">
+			{
+				notes.map((note) => (
+					<NoteCard
+						href={`/field-notes/${note.id}`}
+						title={note.data.title}
+						description={note.data.description}
+						published={note.data.published}
+						draft={isDraft(note)}
+					/>
+				))
+			}
+		</div>
+	</section>
+</Page>

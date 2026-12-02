@@ -1,0 +1,16 @@
+---
+// The first-cohort application. It renders a link to the Cal.com routing form once facts.yaml has it (T03).
+import { getFacts } from "../lib/facts";
+
+const { cohortForm } = await getFacts();
+---
+
+{
+	cohortForm.calLink && (
+		<div class="cohort-form">
+			<p>Please leave out health details. We'll talk about those privately if we work together.</p>
+			<p><a href={`https://cal.com/${cohortForm.calLink}`} target="_blank" rel="noopener">Apply for the first cohort</a></p>
+		</div>
+	)
+}
+

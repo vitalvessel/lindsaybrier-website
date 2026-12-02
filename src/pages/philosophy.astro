@@ -1,0 +1,108 @@
+---
+// /philosophy: the manifesto verbatim, the scope line right after it, believe / seen / limits, and the vitalism
+// debate with sources (blueprint §3, §16; T14). The innate and healing lines appear only here and in the homepage's
+// belief section. "What I've seen" shows only Lindsay's own words, so the H1 names it only once she has supplied some.
+import Page from "../layouts/Page.astro";
+import RelatedNotes from "../components/RelatedNotes.astro";
+import ThreeRegister from "../components/ThreeRegister.astro";
+import { getFacts } from "../lib/facts";
+
+const { seen } = await getFacts();
+const hasSeen = seen.length > 0;
+const sources = [
+	{ title: 'Keating JC Jr. "The meanings of innate." Journal of the Canadian Chiropractic Association, 2002', url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2505097/" },
+	{
+		title:
+			'Senzon SA. "Chiropractic professionalization and accreditation: an exploration of the history of conflict between worldviews through the lens of developmental structuralism." Journal of Chiropractic Humanities, 2014',
+		url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4245701/",
+	},
+	{ title: 'National Center for Complementary and Integrative Health. "Chiropractic: In Depth."', url: "https://www.nccih.nih.gov/health/chiropractic-in-depth" },
+];
+---
+
+<Page
+	title="What I Believe About Chiropractic Care | Lindsay Brier, D.C."
+	description="What Lindsay Brier, D.C., believes about care, the limits she keeps, and the debate around chiropractic's founding philosophy, with sources."
+	breadcrumbs={[{ label: "Home", href: "/" }, { label: "What I believe" }]}
+>
+	<section class="wrap intro">
+		<h1>{hasSeen ? "What I believe, what I've seen, and the limits of my care." : "What I believe, and the limits of my care."}</h1>
+		<p class="lead">
+			{
+				hasSeen
+					? "The manifesto, my observations, and the vitalism debate, with sources."
+					: "The manifesto, the limits of my care, and the vitalism debate, with sources."
+			}
+		</p>
+		<p class="answer">
+			Lindsay Brier, D.C., believes your body has an innate intelligence, and that care should help you notice and trust what it tells you.
+			That is her belief, and she labels it as one. Chiropractic works alongside your medical care. If she finds something that needs a
+			physician, she'll say so plainly.
+		</p>
+	</section>
+
+	<section class="band" aria-labelledby="manifesto">
+		<div class="wrap block manifesto">
+			<p class="kicker">What I believe</p>
+			<h2 id="manifesto"><em>A deeper relationship with your own innate intelligence.</em></h2>
+			<p class="lead">
+				Stop outsourcing yourself. You've been taught to look outside yourself for answers about your body, your health, and what you need. My
+				work is designed to help you reconnect with your own ability to notice, respond, adapt, and trust what your body is telling you. The
+				goal is a deeper relationship with yourself and your own innate ability to heal.
+			</p>
+			<p class="scope">Chiropractic works alongside your medical care. If I find something that needs a physician, I'll say so plainly.</p>
+		</div>
+	</section>
+
+	<section class="wrap block" aria-labelledby="registers">
+		<h2 id="registers">How I keep belief and fact apart</h2>
+		<ThreeRegister
+			believe="Your body is always sensing, adjusting and repairing. I believe it deserves more of your attention than modern life gives it."
+			limits={[
+				"Chiropractic works alongside your medical care.",
+				"I don't treat disease. If I find something that needs a physician, I'll say so plainly.",
+				"For anything urgent, call your doctor or 911.",
+			]}
+		/>
+	</section>
+
+	<section class="band" aria-labelledby="vitalism">
+		<div class="wrap block">
+			<h2 id="vitalism">Vitalism, and the debate around it</h2>
+			<p>
+				D.D. Palmer founded chiropractic in 1895, and around 1904 he introduced the idea of an "innate intelligence" that organizes the body.
+				The idea belongs to an older tradition called vitalism. One historian of chiropractic describes it as a source of inspiration,
+				confusion and derision within the profession, and as a principle that can't be tested the way a treatment can.
+			</p>
+			<p>
+				Chiropractors have disagreed about it for most of the profession's history. Some practice from it, and others leave it out and work
+				from clinical research alone. The National Institutes of Health describes chiropractic as a profession that emphasizes the body's
+				ability to heal itself.
+			</p>
+			<p>
+				I practice from that belief, and I label it as belief. What I tell you about your care rests on what I find when I assess you, what
+				the research shows, and what you tell me.
+			</p>
+			<div class="field-note sources">
+				<p class="label">Sources</p>
+				<ul>
+					{
+						sources.map((source) => (
+							<li>
+								<a href={source.url}>{source.title}</a>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+			<p class="vitalism__more"><a href="/field-notes">Read Field Notes →</a></p>
+		</div>
+	</section>
+
+	<RelatedNotes pillar="/philosophy" />
+</Page>
+
+<style>
+	.sources { margin-top: var(--space-3); }
+	.vitalism__more { margin-top: var(--space-3); }
+</style>

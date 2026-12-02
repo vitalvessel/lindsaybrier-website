@@ -1,0 +1,47 @@
+# Key facts: the one source for prices, CTA labels, cities, commitments and JSON-LD (BUILD-SPEC §8).
+# Every edit gets a dated line in CHANGELOG.md. A "⚑" comment marks a value Lindsay or her accounts supply.
+- id: practice
+  hero: A                      # A or B; B only if the five-second test fails
+  name: "Lindsay Brier, D.C."
+  email: doctor@lindsaybrier.com
+  site: https://lindsaybrier.com
+  brandLine: "Feel more like yourself."
+  booking:                     # the front door (ADR 0003): every booking button opens Jane in a new tab
+    url: https://drlindsaybrier.janeapp.com/
+    label: "Book Your First Visit"
+  call:                        # secondary: shown as a text link only once calHandle is set
+    label: "Book a free 15-minute call"
+    short: "Book a free call"
+    micro: "By video. You decide after."
+    calHandle: null            # ⚑ the new Cal.com handle after the rename (T02)
+    calEvent: alignment-call
+  cohortForm:
+    calLink: null              # ⚑ "forms/<id>" from the cohort routing form (T03)
+  licenses:
+    - { state: Georgia, number: null, active: true, lookupUrl: null, checked: 2026-10-02 }   # ⚑ number; lookup link checked in a browser
+    - { state: Pennsylvania, number: null, active: null }                                     # in schema only if active
+    - { state: U.S. Virgin Islands, number: null, active: null }
+  inPracticeSince: null        # ⚑ year
+  school: null                 # ⚑
+  gradYear: null               # ⚑
+  previously: "St. Thomas, U.S. Virgin Islands"
+  cities:
+    - { name: "Sandy Springs", locality: "Sandy Springs", region: GA, days: null }   # ⚑ days once stable
+    - { name: "East Cobb", locality: "Marietta", region: GA, days: null }
+  prices:                      # observed in Jane 2026-10-01; re-check before every deploy
+    - { id: first-adult, label: "First visit, adult", minutes: 50, usd: 155, checked: 2026-10-01 }
+    - { id: adjust-adult, label: "Adjustment, adult", minutes: 15, usd: 75, checked: 2026-10-01 }
+    - { id: first-child, label: "First visit, child", minutes: 40, usd: 95, checked: 2026-10-01 }
+    - { id: adjust-child, label: "Adjustment, child", minutes: 10, usd: 45, checked: 2026-10-01 }
+  payment: "Care is paid per visit, and HSA and FSA cards work. I don't bill insurance or provide superbills."
+  cancellation: null           # ⚑ the cancellation policy, as set in Jane (T04)
+  commitments:                 # each renders only once Lindsay confirms it (a date)
+    - { id: per-visit, text: "You pay visit by visit, starting with your first.", confirmed: null }
+    - { id: reassess, text: "Every recommendation says when we'll reassess.", confirmed: null }
+    - { id: take-home, text: "You'll leave your first visit with one thing to notice at home.", confirmed: null }
+  seen: []                     # ⚑ "What I've seen" lines, in Lindsay's own words only
+  jane:
+    membersUrl: https://drlindsaybrier.janeapp.com   # resolves (checked 2026-10-02); confirm after T04
+  instagram:
+    url: null                  # ⚑ after the rename
+    sameAs: false              # true after the cleanup

@@ -1,0 +1,54 @@
+---
+// /terms (blueprint §11, T18): the free-service disclosure adopted Oct 2, repeated next to the prices it points to,
+// and Vital Vessel LLC as the operator. noindex. Counsel reviews after launch.
+import Page from "../layouts/Page.astro";
+import PriceTable from "../components/PriceTable.astro";
+import { getFacts } from "../lib/facts";
+
+const facts = await getFacts();
+const UPDATED = new Date("2026-10-03");
+const updated = UPDATED.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+---
+
+<Page
+	title="Terms | Lindsay Brier, D.C."
+	description="The terms for using this site and booking with Lindsay Brier, D.C., including the free call and the prices for care after it."
+	noindex
+	breadcrumbs={[{ label: "Home", href: "/" }, { label: "Terms" }]}
+>
+	<section class="wrap intro">
+		<h1>Terms</h1>
+		<p class="lead">These terms cover using this site and booking with Lindsay Brier, D.C.</p>
+		<p class="answer">The call is free. Any care after it is charged at the prices listed here.</p>
+		<PriceTable />
+	</section>
+
+	<div class="wrap block prose">
+		<h2>Who runs this site</h2>
+		<p>
+			This site is run by Vital Vessel LLC, the company through which Lindsay Brier, D.C., practices chiropractic. Questions about these terms go
+			to <a href={`mailto:${facts.email}`}>{facts.email}</a>.
+		</p>
+
+		<h2>Booking and payment</h2>
+		<p>
+			Calls book on Cal.com. If you both decide to continue after the call, Lindsay sends you a link to book your first visit in Jane, where a
+			card is kept on file from your first booking. {facts.payment}
+		</p>
+		{facts.cancellation && <p>{facts.cancellation}</p>}
+
+		<h2>What this site is for</h2>
+		<p>
+			The pages and Field Notes are general education about chiropractic care and how Lindsay works. Nothing on the site is medical advice for
+			your situation. The <a href="/health-disclaimer">health disclaimer</a> has more.
+		</p>
+
+		<h2>Other sites</h2>
+		<p>Booking runs on Cal.com and care records on Jane, and their own terms apply there.</p>
+
+		<h2>Changes</h2>
+		<p>These terms may change. The date below shows the last update.</p>
+
+		<p class="small"><time datetime={UPDATED.toISOString().slice(0, 10)}>Updated {updated}.</time></p>
+	</div>
+</Page>

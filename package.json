@@ -1,21 +1,29 @@
 {
-  "name": "lindsaybrier-website",
-  "version": "0.1.0",
+  "name": "lindsay-brier-site",
+  "type": "module",
+  "version": "1.0.0",
   "private": true,
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start"
+    "dev": "astro dev",
+    "build": "astro build && node scripts/postbuild-checks.mjs",
+    "check:dist": "node scripts/postbuild-checks.mjs",
+    "serve:dist": "node scripts/serve-dist.mjs",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "allowScripts": {
+    "esbuild": true
   },
   "dependencies": {
-    "next": "^15.5.29",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "@astrojs/sitemap": "^3.7.4",
+    "@vercel/analytics": "^2.0.1",
+    "@vercel/speed-insights": "^2.0.0",
+    "astro": "^7.3.5"
   },
   "devDependencies": {
-    "@types/node": "^22.19.1",
-    "@types/react": "^19.3.0",
-    "@types/react-dom": "^19.3.0",
-    "typescript": "^5.9.3"
+    "js-yaml": "^5.4.2"
   }
 }

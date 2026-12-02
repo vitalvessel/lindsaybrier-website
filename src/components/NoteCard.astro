@@ -1,0 +1,19 @@
+---
+// A Field Note teaser for the homepage section and the index (blueprint §24)
+interface Props {
+	href: string;
+	title: string;
+	description: string;
+	published: Date;
+	draft?: boolean; // preview builds only (src/lib/notes.ts)
+}
+
+const { href, title, description, published, draft = false } = Astro.props;
+const date = published.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+---
+
+<article class="note-card">
+	<p class="label">Field Note · <time datetime={published.toISOString().slice(0, 10)}>{date}</time>{draft && " · Draft"}</p>
+	<h3><a href={href}>{title}</a></h3>
+	<p>{description}</p>
+</article>

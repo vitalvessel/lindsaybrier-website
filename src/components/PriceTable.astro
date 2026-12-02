@@ -1,0 +1,33 @@
+---
+// Prices with the date they were last checked against Jane (blueprint §16, §22). All four unless `ids` narrows them.
+import { getFacts, usd, type PriceId } from "../lib/facts";
+
+interface Props {
+	ids?: PriceId[];
+}
+
+const facts = await getFacts();
+const prices = Astro.props.ids ? facts.prices.filter((p) => Astro.props.ids?.includes(p.id)) : facts.prices;
+const oldestCheck = new Date(Math.min(...prices.map((p) => p.checked.getTime())));
+const checked = oldestCheck.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+---
+
+<div class="table-scroll">
+	<table class="price-table">
+		<caption>Prices as listed in Jane, checked {checked}.</caption>
+		<thead>
+			<tr><th scope="col">Visit</th><th scope="col">Length</th><th scope="col">Price</th></tr>
+		</thead>
+		<tbody>
+			{
+				prices.map((p) => (
+					<tr>
+						<th scope="row">{p.label}</th>
+						<td>{p.minutes} min</td>
+						<td>{usd(p.usd)}</td>
+					</tr>
+				))
+			}
+		</tbody>
+	</table>
+</div>

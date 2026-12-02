@@ -1,0 +1,11 @@
+---
+// Structured data built from facts.yaml (BUILD-SPEC §14). "<" is escaped so the JSON can't close the script tag.
+// JSON-LD isn't executed, so it needs no CSP hash.
+interface Props {
+	data: unknown;
+}
+
+const json = JSON.stringify(Astro.props.data).replace(/</g, "\\u003c");
+---
+
+<script type="application/ld+json" set:html={json} />

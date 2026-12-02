@@ -1,0 +1,31 @@
+---
+// The envelope easter egg (PRD §7, amendments §D). A native modal <dialog>: focus trap, Esc to close, focus returns
+// to the envelope. Cards sit on a horizontal scroll-snap track; Next/Back, arrow keys and swipe move between them.
+import LetterCards from "./LetterCards.astro";
+---
+
+<dialog class="letter-overlay" id="letter" aria-label="A love letter to my future practice member">
+	<div class="letter-overlay__bar">
+		<p class="eyebrow">A love letter</p>
+		<button class="letter-overlay__close" type="button" data-letter-close>
+			<span class="visually-hidden">Close the letter</span>
+			<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="m18 6-12 12M6 6l12 12"></path></svg>
+		</button>
+	</div>
+	<LetterCards mode="overlay" />
+	<div class="letter-overlay__nav">
+		<button type="button" class="letter-overlay__step" data-letter-prev>
+			<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m0 0 6-6m-6 6 6 6"></path></svg>
+			Back
+		</button>
+		<p class="letter-overlay__dots" aria-live="polite" data-letter-status>1 of 5</p>
+		<button type="button" class="letter-overlay__step" data-letter-next>
+			Next
+			<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m0 0-6-6m6 6-6 6"></path></svg>
+		</button>
+	</div>
+</dialog>
+
+<script>
+	import "../scripts/letter.js";
+</script>

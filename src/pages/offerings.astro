@@ -1,0 +1,152 @@
+---
+// /offerings: the hub the nav points to (PRD amendments §B). It replaces /care (redirected in vercel.json):
+// how care works, then the first visit and prices, women, families and questions, each with an anchor.
+import { Image } from "astro:assets";
+import Page from "../layouts/Page.astro";
+import BookButton from "../components/BookButton.astro";
+import CallLink from "../components/CallLink.astro";
+import FaqList from "../components/FaqList.astro";
+import PriceTable from "../components/PriceTable.astro";
+import RelatedNotes from "../components/RelatedNotes.astro";
+import { getFacts, getFaq, price, usd } from "../lib/facts";
+import womenArt from "../assets/photos/women-season.jpg";
+import familiesArt from "../assets/photos/families.jpg";
+
+const facts = await getFacts();
+const adult = price(facts, "first-adult");
+const child = price(facts, "first-child");
+const faq = (await getFaq()).filter((item) => item.home);
+---
+
+<Page
+	title="Offerings: Chiropractic Care, First Visits and Prices | Lindsay Brier, D.C."
+	description="How care with Lindsay Brier, D.C. works, what a first visit costs, care for women and families, and the questions people ask first."
+	breadcrumbs={[{ label: "Home", href: "/" }, { label: "Offerings" }]}
+>
+	<section class="wrap intro">
+		<h1 data-reveal="words">Care that starts with listening.</h1>
+		<p class="lead">Gentle, attentive chiropractic care, tailored to you and explained before each step.</p>
+		<p class="answer">
+			Lindsay Brier, D.C., is a gentle, attentive chiropractor in Sandy Springs and East Cobb, Georgia, and she tailors care to each person.
+			She explains each step and asks before she takes it, and you can say stop at any point. A joint sound can happen. She shares her
+			vitalistic philosophy as her belief, on <a href="/philosophy">its own page</a>.
+		</p>
+	</section>
+
+	<section class="band" aria-labelledby="visit">
+		<div class="wrap block">
+			<h2 id="visit">Notice. Care. Choose.</h2>
+			<p class="lead">Every visit follows the same three steps, and you know what's happening at each one.</p>
+			<div class="registers">
+				<section class="register">
+					<h3>Notice</h3>
+					<p>We talk, and I assess how you're holding and moving. You tell me what you notice, and I tell you what I find, in plain words.</p>
+				</section>
+				<section class="register">
+					<h3>Care</h3>
+					<p>
+						When chiropractic care is appropriate and you agree, I use gentle adjustments. I explain each one before I make it, and you can say
+						stop at any point. A joint sound can happen.
+					</p>
+				</section>
+				<section class="register">
+					<h3>Choose</h3>
+					<p>You leave with a plain account of what I found. What happens next is your decision, and you book any next visit yourself.</p>
+				</section>
+			</div>
+			<p><a href="/care/gentle">What gentle means →</a></p>
+			<p><a href="/first-visit">See what a first visit includes →</a></p>
+		</div>
+	</section>
+
+	<section class="wrap block" aria-labelledby="nervous-system">
+		<h2 id="nervous-system">What your nervous system does all day</h2>
+		<p>
+			Your nervous system sets your muscle tone, your breathing and where your attention goes, mostly without you deciding. It shifts with
+			whatever you're facing. After a demanding stretch, you may notice you're still braced long after the moment has passed, or that you
+			only notice your body when it gets loud.
+		</p>
+		<p>
+			A visit starts by noticing that together. How chiropractic care relates to the nervous system is still being studied. If you ask, I'll
+			tell you what the research shows so far and where it stops.
+		</p>
+	</section>
+
+	<section class="band" aria-labelledby="who">
+		<div class="wrap block">
+			<h2 id="who">Who I work with</h2>
+			<ul>
+				<li>Adults who want each step explained before it happens</li>
+				<li>People who look after their own bodies and want a hands-on check</li>
+				<li><a href="/women">Women whose lives are changing</a></li>
+				<li><a href="/families">Children, with a parent in the room</a></li>
+			</ul>
+		</div>
+	</section>
+
+	<section class="wrap block" id="refer" aria-labelledby="refer-heading">
+		<h2 id="refer-heading">Where chiropractic fits, and when I refer you</h2>
+		<p>At your first visit we go through your full history, including whether a physician is treating anything now.</p>
+		<p>
+			If something you tell me, or something I find, needs a physician's attention, I'll tell you before any chiropractic care. That
+			includes anything new, severe or getting worse.
+		</p>
+		<div class="field-note">
+			<p class="label">The limits of my care</p>
+			<ul>
+				<li>Chiropractic works alongside your medical care.</li>
+				<li>I don't treat disease. If I find something that needs a physician, I'll say so plainly.</li>
+				<li>For anything urgent, call your doctor or 911.</li>
+			</ul>
+		</div>
+		<p class="refer__promise">I promise attention, a plain explanation, and an honest account of chiropractic's limits.</p>
+	</section>
+
+	<section class="wrap block" id="first-visit" aria-labelledby="first-heading">
+		<p class="eyebrow">Your first visit</p>
+		<h2 id="first-heading">{adult.minutes} minutes for adults, {child.minutes} for children. Then you decide.</h2>
+		<p>You book your first visit online in Jane. We talk, I assess, and if care is appropriate, we begin. After that, you book each visit yourself.</p>
+		<PriceTable />
+		<p class="offer__payment">{facts.payment}</p>
+		<BookButton />
+		<CallLink />
+		<p><a href="/first-visit">Your first visit, start to finish →</a></p>
+	</section>
+
+	<section class="band" aria-label="Who I care for">
+		<div class="wrap block two-col offer__audiences">
+			<article id="women">
+				<Image class="offer__art" src={womenArt} alt="Watercolor of a woman seen from behind, looking over a misty river valley at sunrise" widths={[600, 1000]} sizes="(max-width: 48rem) 100vw, 45vw" />
+				<p class="eyebrow">For women whose lives are changing</p>
+				<h2>You hold everyone up. This hour is yours.</h2>
+				<p>Individual care with a shared start: a small first cohort of women beginning together, with optional gatherings.</p>
+				<p><a href="/women">About the cohort →</a></p>
+			</article>
+			<article id="families">
+				<Image class="offer__art" src={familiesArt} alt="Watercolor of a parent and young child walking hand in hand along a riverside path at sunrise" widths={[600, 1000]} sizes="(max-width: 48rem) 100vw, 45vw" />
+				<p class="eyebrow">Families</p>
+				<h2>You stay in the room. Every step, explained first.</h2>
+				<p>A child's first visit is {child.minutes} minutes and {usd(child.usd)}, and nothing happens without your consent.</p>
+				<p><a href="/families">How family visits work →</a></p>
+			</article>
+		</div>
+	</section>
+
+	<section class="wrap block" id="faq" aria-labelledby="faq-heading">
+		<p class="eyebrow">Questions</p>
+		<h2 id="faq-heading">What people ask before a first visit.</h2>
+		<FaqList items={faq} />
+		<p class="offer__more"><a href="/faq">All questions →</a></p>
+	</section>
+
+	<RelatedNotes pillar="/care" />
+</Page>
+
+<style>
+	.refer__promise { margin-top: var(--space-3); }
+	.offer__payment, .offer__more { margin-top: var(--space-3); }
+	.offer__audiences article > :global(*) { margin-bottom: var(--space-2); }
+	.offer__audiences :global(.offer__art) { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; margin-bottom: var(--space-3);
+		-webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%);
+		mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%); }
+</style>

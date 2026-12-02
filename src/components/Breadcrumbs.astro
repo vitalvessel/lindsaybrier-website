@@ -1,0 +1,20 @@
+---
+// Visible breadcrumbs for interior pages. The matching BreadcrumbList JSON-LD comes from T19.
+interface Props {
+	items: { label: string; href?: string }[];
+}
+
+const { items } = Astro.props;
+---
+
+<nav class="breadcrumbs wrap" aria-label="Breadcrumb">
+	<ol>
+		{
+			items.map((item, index) => (
+				<li>
+					{item.href && index < items.length - 1 ? <a href={item.href}>{item.label}</a> : <span aria-current="page">{item.label}</span>}
+				</li>
+			))
+		}
+	</ol>
+</nav>

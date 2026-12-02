@@ -1,0 +1,36 @@
+---
+// What I believe / What I've seen / The limits of my care (blueprint §3). "What I've seen" comes only from
+// Lindsay's own words in facts.yaml, so it stays hidden until she supplies some (lead default 8).
+import { getFacts } from "../lib/facts";
+
+interface Props {
+	believe: string;
+	limits: string[];
+}
+
+const { believe, limits } = Astro.props;
+const { seen } = await getFacts();
+---
+
+<div class="registers">
+	<section class="register">
+		<h3>What I believe</h3>
+		<p>{believe}</p>
+	</section>
+	{
+		seen.length > 0 && (
+			<section class="register">
+				<h3>What I've seen</h3>
+				<ul>
+					{seen.map((line) => (
+						<li>{line}</li>
+					))}
+				</ul>
+			</section>
+		)
+	}
+	<section class="register">
+		<h3>The limits of my care</h3>
+		<ul>{limits.map((line) => <li>{line}</li>)}</ul>
+	</section>
+</div>

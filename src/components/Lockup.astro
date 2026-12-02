@@ -1,0 +1,17 @@
+---
+// Monogram plus "Dr. Lindsay Brier, D.C." over a ruled "Holistic Chiropractor". Cream on dusk, wine on dawn.
+interface Props {
+	tone?: "dusk" | "dawn";
+}
+
+const { tone = "dawn" } = Astro.props;
+const mark = tone === "dusk" ? "/brand/lb-monogram-cream.svg" : "/brand/lb-monogram-wine.svg";
+---
+
+<a class:list={["lockup", `lockup--${tone}`]} href="/">
+	<img class="lockup__mark" src={mark} alt="" width="88" height="94" />
+	<span class="lockup__text">
+		<span class="lockup__name">Dr. Lindsay Brier, D.C.</span>
+		<span class="lockup__label"><span class="lockup__rule" aria-hidden="true"></span>Holistic Chiropractor<span class="lockup__rule" aria-hidden="true"></span></span>
+	</span>
+</a>

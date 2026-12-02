@@ -1,0 +1,64 @@
+---
+// A Field Note (blueprint §24): byline to /about, published and reviewed dates, sources, when to see a medical
+// doctor, and the editorial-standards line. Notes publish only with Lindsay's approval date (T17).
+import Page from "./Page.astro";
+import { getFacts } from "../lib/facts";
+import { blogPosting, pageUrl } from "../lib/schema";
+
+interface Props {
+	title: string;
+	description: string;
+	published: Date;
+	reviewed: Date;
+	sources: { title: string; url: string }[];
+	draft?: boolean; // preview builds only (src/lib/notes.ts)
+}
+
+const { title, description, published, reviewed, sources, draft = false } = Astro.props;
+const facts = await getFacts();
+const iso = (date: Date) => date.toISOString().slice(0, 10);
+const long = (date: Date) => date.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+const breadcrumbs = [{ label: "Home", href: "/" }, { label: "Field Notes", href: "/field-notes" }, { label: title }];
+const url = pageUrl(Astro.url.pathname, Astro.site ?? facts.site);
+const posting = blogPosting(facts, { url, title, description, published, reviewed, sources });
+---
+
+<Page
+	title={`${title} | Field Notes | Lindsay Brier, D.C.`}
+	description={description}
+	ogType="article"
+	breadcrumbs={breadcrumbs}
+	jsonLd={[posting]}
+	lastReviewed={reviewed}
+>
+	<article class="wrap block note">
+		{draft && <p class="draft-banner"><strong>Draft.</strong> This note goes live once Lindsay approves it. Only preview builds show it.</p>}
+		<header>
+			<p class="label">Field Note</p>
+			<h1>{title}</h1>
+			<p class="note__byline">
+				By <a href="/about">Lindsay Brier, D.C.</a> · Published <time datetime={iso(published)}>{long(published)}</time> · Reviewed <time datetime={iso(reviewed)}>{long(reviewed)}</time>
+			</p>
+		</header>
+		<div class="note__body"><slot /></div>
+		{
+			sources.length > 0 && (
+				<aside class="field-note note__sources" aria-label="Sources">
+					<p class="label">Sources</p>
+					<ul>
+						{sources.map((source) => (
+							<li>
+								<a href={source.url}>{source.title}</a>
+							</li>
+						))}
+					</ul>
+				</aside>
+			)
+		}
+		<aside class="note__doctor" aria-labelledby="see-a-doctor">
+			<h2 id="see-a-doctor">When to see a medical doctor</h2>
+			<p>If something is new, severe or getting worse, see your physician before booking chiropractic care. In an emergency, call 911.</p>
+		</aside>
+		<p class="small">Lindsay writes or approves every Field Note and checks every claim in it.</p>
+	</article>
+</Page>

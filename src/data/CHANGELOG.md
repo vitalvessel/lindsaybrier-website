@@ -1,0 +1,11 @@
+# Key facts change log
+
+Every edit to `facts.yaml` gets a dated line here, newest first.
+
+- **2026-10-03:** added `cancellation`, empty until Jane's policy is set (T04). `/first-visit`, `/ongoing-care`, `/members` and `/terms` show it once set, and production builds fail while it's empty.
+
+- **2026-10-02:** created from `biz dev/AUTHORITATIVE_CONTEXT.md` and the October 2 decisions.
+  - **Prices:** as observed in Jane on 2026-10-01.
+  - **Jane booking site:** drlindsaybrier.janeapp.com. It resolves; confirm it after Jane setup (T04).
+  - **Left empty until supplied:** the Cal.com handle (T02), the cohort form (T03), the Georgia license number, school, graduation year, the year practice began, satellite days and the Instagram URL.
+  - **Commitments:** all three unconfirmed.

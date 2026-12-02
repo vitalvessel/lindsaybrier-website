@@ -1,0 +1,80 @@
+---
+// /privacy (blueprint §11, §31; T18). One of the two pages that name Vital Vessel LLC. What it says about Vercel
+// matches Vercel's analytics and Speed Insights privacy docs as checked on 2026-10-03; counsel reviews after launch.
+import Page from "../layouts/Page.astro";
+import { getFacts } from "../lib/facts";
+
+const facts = await getFacts();
+const UPDATED = new Date("2026-10-03");
+const updated = UPDATED.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+---
+
+<Page
+	title="Privacy | Lindsay Brier, D.C."
+	description="What this site collects, what Cal.com and Jane collect when you book, and how to reach Lindsay Brier, D.C., about your information."
+	breadcrumbs={[{ label: "Home", href: "/" }, { label: "Privacy" }]}
+>
+	<section class="wrap intro">
+		<h1>Privacy</h1>
+		<p class="lead">This site collects as little as it can, and it never asks for health details.</p>
+		<p class="answer">
+			This site counts visits without identifying you. When you book a call or apply for the cohort, Cal.com collects what you enter, and care
+			records live in Jane. Lindsay Brier, D.C., uses your information to answer you and to arrange and provide your care. It's never sold.
+		</p>
+	</section>
+
+	<div class="wrap block prose">
+		<h2>Who runs this site</h2>
+		<p>
+			This site is run by Vital Vessel LLC, the company through which Lindsay Brier, D.C., practices chiropractic. For anything about your
+			information, email <a href={`mailto:${facts.email}`}>{facts.email}</a>.
+		</p>
+
+		<h2>Visits to this site</h2>
+		<p>
+			The site uses Vercel Web Analytics and Vercel Speed Insights to count visits and measure how fast pages load. With each visit they record
+			the page, the site you came from, your approximate location (country, region and city), your device type, browser and operating system,
+			and page-speed measurements. Vercel describes this data as anonymous. It isn't tied to you or your IP address, it can't be used to follow
+			you across sites, and Vercel Web Analytics doesn't use third-party cookies. Before anything is sent, this site drops everything after a
+			"?" or "#" in the page address.
+		</p>
+		<p>
+			Vercel also hosts the site, so your browser's request for each page, including your IP address, goes to Vercel to deliver the page.
+		</p>
+		<p>If you choose the light or dark theme, your browser remembers the choice on your device. It isn't sent anywhere.</p>
+
+		<h2>Booking a call and applying for the cohort</h2>
+		<p>
+			The booking calendar and the cohort application are run by Cal.com. When you book a call, Cal.com collects your name, your email address,
+			the time you pick, and your answers to two questions: what's bringing you here and how you found Lindsay. The cohort application asks for
+			your name, email, preferred location and timing. Cal.com sends these to Lindsay. This site never reads what you enter.
+		</p>
+		<p>
+			So the calendar opens quickly, pages with a booking button load Cal.com's booking script in the background, and your browser sends Cal.com
+			a standard web request when that happens. Cal.com's <a href="https://cal.com/privacy">privacy policy</a> covers what it collects.
+		</p>
+		<p>Please leave health details out of both. We'll talk about those privately if we work together.</p>
+
+		<h2>Care records</h2>
+		<p>
+			If you and Lindsay decide to continue after the call, you book your first visit in Jane, the secure booking and records system she uses.
+			Your intake form, health history, appointments and payment card are kept in Jane.
+			Jane's <a href="https://jane.app/legal/privacy-notice">privacy notice</a> covers how Jane handles them. Care records are kept for as long as
+			Georgia's chiropractic rules require.
+		</p>
+
+		<h2>Email</h2>
+		<p>
+			Email sent to {facts.email} is read by Lindsay and kept in the practice mailbox. Please keep health details out of email. You'll talk
+			about them with Lindsay privately if you work together.
+		</p>
+
+		<h2>Your choices</h2>
+		<p>
+			To ask what the practice holds about you, or to have it corrected or deleted where the law allows,
+			email <a href={`mailto:${facts.email}`}>{facts.email}</a>.
+		</p>
+
+		<p class="small"><time datetime={UPDATED.toISOString().slice(0, 10)}>Updated {updated}.</time></p>
+	</div>
+</Page>

@@ -1,0 +1,40 @@
+---
+// /start: the Instagram link page. Book · Women · Families · the latest Field Note (blueprint §11, T18). noindex.
+import Page from "../layouts/Page.astro";
+import BookButton from "../components/BookButton.astro";
+import CallLink from "../components/CallLink.astro";
+import { getFacts } from "../lib/facts";
+import { getNotes } from "../lib/notes";
+
+const facts = await getFacts();
+const [latest] = await getNotes();
+---
+
+<Page
+	title="Start Here | Lindsay Brier, D.C."
+	description="Gentle, attentive chiropractic care, tailored to you, in Sandy Springs and East Cobb. Book your first visit online."
+	noindex
+>
+	<section class="wrap intro">
+		<h1>{facts.name}</h1>
+		<p class="lead">Gentle, attentive chiropractic care, tailored to you, in Sandy Springs and East Cobb.</p>
+		<p class="answer">
+			{facts.brandLine} Book your first visit online. If you'd like to talk first, a free 15-minute call is available.
+		</p>
+		<BookButton />
+		<CallLink />
+	</section>
+
+	<section class="wrap block start-links" aria-labelledby="more">
+		<h2 id="more" class="visually-hidden">More from Lindsay</h2>
+		<ul class="link-list">
+			<li><a href="/women">Women whose lives are changing</a></li>
+			<li><a href="/families">Families</a></li>
+			{latest && <li><a href={`/field-notes/${latest.id}`}>Field Note: {latest.data.title}</a></li>}
+		</ul>
+	</section>
+</Page>
+
+<style>
+	.start-links { padding-top: 0; }
+</style>

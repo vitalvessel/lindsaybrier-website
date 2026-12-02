@@ -1,0 +1,33 @@
+/* Dusk to dawn (PRD amendments 2026-12-02 §A). One theme. Dawn paper is the base; .deep is the dusk band. */
+:root {
+  color-scheme: light;
+  --bg: #faebe2;          /* dawn paper */
+  --band: #f5dfd6;        /* soft wash band */
+  --deep: #260525;        /* dusk */
+  --ink: #451616;         /* body text, 11.6:1 on --bg */
+  --muted: #6e5456;       /* secondary text, 5.9:1 */
+  --heading: #611415;     /* wine headings, 10.4:1 */
+  --action: #f47358;      /* peach button */
+  --on-action: #200808;   /* button label, 6.8:1 on peach */
+  --action-hover: #ee6045;
+  --link: #a12e2f;        /* links and eyebrows, 7.5:1 */
+  --link-hover: #451616;
+  --kicker: #a12e2f;
+  --kicker-band: #a12e2f;
+  --signal: #a12e2f;
+  --line: #e2c7cf;        /* hairlines */
+  --line-strong: #a1868a;
+  --focus: #451616;
+  --lilac: #e4d7f0;       /* wash accent */
+  --cream: #fcf1e1;
+}
+/* Dusk: dark violet ground, cream button */
+.deep {
+  background: var(--deep); color: #f3e6dc;
+  --ink: #f3e6dc; --muted: #e4d0d6; --heading: #f6ebe1;
+  --action: #fcf1e1; --on-action: #3d092f; --action-hover: #ffffff;
+  --link: #f4c6b6; --link-hover: #fcf1e1;
+  --kicker: #d9b8c9; --line: rgba(252,241,225,.16); --line-strong: #d9b8c9; --focus: #fcf1e1;
+}
+.band { background: var(--band); --kicker: var(--kicker-band); }
+body { background: var(--bg); color: var(--ink); }
