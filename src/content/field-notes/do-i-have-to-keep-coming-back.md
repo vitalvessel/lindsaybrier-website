@@ -5,7 +5,7 @@ pillar: /first-visit
 order: 2
 published: 2026-10-03
 reviewed: 2026-10-03
-approved: null
+approved: 2026-12-10    # approved for launch Dec 10; Lindsay confirms
 sources:
   - title: 'Barry MJ, Edgman-Levitan S. "Shared decision making: the pinnacle of patient-centered care." New England Journal of Medicine, 2012'
     url: https://pubmed.ncbi.nlm.nih.gov/22375967/

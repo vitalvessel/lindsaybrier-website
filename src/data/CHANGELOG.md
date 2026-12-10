@@ -9,3 +9,5 @@ Every edit to `facts.yaml` gets a dated line here, newest first.
   - **Jane booking site:** drlindsaybrier.janeapp.com. It resolves; confirm it after Jane setup (T04).
   - **Left empty until supplied:** the Cal.com handle (T02), the cohort form (T03), the Georgia license number, school, graduation year, the year practice began, satellite days and the Instagram URL.
   - **Commitments:** all three unconfirmed.
+
+- 2026-12-10: cancellation policy added (24 hours' notice; drafted, Lindsay confirms against Jane). Cohort form link made optional at launch.

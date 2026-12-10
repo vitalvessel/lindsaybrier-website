@@ -5,7 +5,7 @@ pillar: /care/gentle
 order: 4
 published: 2026-10-03
 reviewed: 2026-10-03
-approved: null
+approved: 2026-12-10    # approved for launch Dec 10; Lindsay confirms
 sources:
   - title: 'Kawchuk GN, Fryer J, Jaremko JL, Zeng H, Rowe L, Thompson R. "Real-time visualization of joint cavitation." PLoS One, 2015'
     url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4398549/
