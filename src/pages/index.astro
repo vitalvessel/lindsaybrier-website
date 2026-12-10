@@ -6,6 +6,9 @@ import Page from "../layouts/Page.astro";
 import BookButton from "../components/BookButton.astro";
 import CallLink from "../components/CallLink.astro";
 import LetterOverlay from "../components/LetterOverlay.astro";
+import NoteCard from "../components/NoteCard.astro";
+import { getNotes, isDraft } from "../lib/notes";
+import testimonials from "../data/testimonials.json";
 import { getFacts, usd } from "../lib/facts";
 import { organization, website } from "../lib/schema";
 import "../styles/home.css";
@@ -28,6 +31,8 @@ import familiesArt from "../assets/photos/families.jpg";
 const facts = await getFacts();
 const label = (p: (typeof facts.prices)[number]) => `${p.label} · ${p.minutes} min`;
 const childFirst = facts.prices.find((p) => p.id === "first-child");
+const notes = (await getNotes()).slice(0, 3);
+const quotes: { quote: string; name: string; context?: string }[] = testimonials.quotes;
 const questions = [
 	{ q: "Do I have to keep coming back?", a: "No. Every recommendation says when we'll reassess, and you book each visit yourself." },
 	{ q: "Will it crack?", a: "Sometimes a joint makes a sound. It's gas releasing, and it isn't the point. Gentle and specific is." },
@@ -212,6 +217,28 @@ const questions = [
 				</div>
 			</section>
 
+			{
+				quotes.length > 0 && (
+					<section class="section band-soft" aria-labelledby="kind-words-title">
+						<div class="wrap">
+							<p class="eyebrow">In their words</p>
+							<h2 id="kind-words-title" class="h2xl">What practice members say.</h2>
+							<div class="quotes">
+								{quotes.map((q) => (
+									<figure class="quote">
+										<blockquote>{q.quote}</blockquote>
+										<figcaption>
+											{q.name}
+											{q.context && <span>, {q.context}</span>}
+										</figcaption>
+									</figure>
+								))}
+							</div>
+						</div>
+					</section>
+				)
+			}
+
 			<section id="questions" class="section" aria-labelledby="questions-title">
 				<div class="wrap wrap--narrow">
 					<p class="eyebrow">Questions</p>
@@ -229,6 +256,24 @@ const questions = [
 					<p class="faq__all"><a class="more" href="/offerings#faq">All questions →</a></p>
 				</div>
 			</section>
+
+			{
+				notes.length > 0 && (
+					<section class="section" aria-labelledby="notes-title">
+						<div class="wrap">
+							<p class="eyebrow">Field Notes</p>
+							<h2 id="notes-title" class="h2xl">Read before you book.</h2>
+							<p class="lead muted notes-intro">Short, sourced answers to what people ask me most, free to read whether or not you ever come in.</p>
+							<div class="notes-grid">
+								{notes.map((note) => (
+									<NoteCard href={`/field-notes/${note.id}`} title={note.data.title} description={note.data.description} published={note.data.published} draft={isDraft(note)} />
+								))}
+							</div>
+							<p class="faq__all"><a class="more" href="/field-notes">All Field Notes →</a></p>
+						</div>
+					</section>
+				)
+			}
 
 			<section class="final" aria-labelledby="final-title">
 				<Image class="final__flow" src={flow} alt="" widths={[800, 1200]} sizes="60vw" aria-hidden="true" />
