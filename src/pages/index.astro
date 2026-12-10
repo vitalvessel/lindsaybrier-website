@@ -37,7 +37,7 @@ import familiesArt from "../assets/photos/families.jpg";
 const facts = await getFacts();
 const label = (p: (typeof facts.prices)[number]) => (p.minutes ? `${p.label} · ${p.minutes} min` : p.label);
 const childFirst = facts.prices.find((p) => p.id === "first-child");
-const city = facts.cities[0]?.name ?? "Sandy Springs";
+const areas = new Intl.ListFormat("en-US", { type: "conjunction" }).format(facts.cities.map((c) => c.name));
 const notes = (await getNotes()).slice(0, 3);
 const quotes: { quote: string; name: string; context?: string }[] = testimonials.quotes;
 const letterEntry = await getEntry("letter", "letter");
@@ -75,8 +75,8 @@ const arrow = `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="current
 ---
 
 <Page
-	title="Holistic Chiropractor in Sandy Springs | Lindsay Brier, D.C."
-	description="Gentle, low-force chiropractic with Lindsay Brier, D.C., in Sandy Springs, Georgia. We start with a conversation, and you'll know what I'm doing before I do it."
+	title="Holistic Chiropractor in North Atlanta | Lindsay Brier, D.C."
+	description="Gentle, low-force chiropractic with Lindsay Brier, D.C., in North Atlanta, Georgia. We start with a conversation, and you'll know what I'm doing before I do it."
 	endCta={false}
 	jsonLd={[website(facts), organization(facts)]}
 >
@@ -260,7 +260,7 @@ const arrow = `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="current
 							</tbody>
 						</table>
 						<p class="muted small-note">HSA and FSA cards work. No insurance billing, no superbills.</p>
-						<p class="muted small-note">Visits are in {city}, Georgia.</p>
+						<p class="muted small-note">Visits are across {facts.region}, in {areas}. You get the address when you book.</p>
 					</div>
 				</div>
 			</section>
@@ -343,7 +343,8 @@ const arrow = `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="current
 
 			{
 				notes.length > 0 && (
-					<section class="section band" aria-labelledby="notes-title">
+					<section class="section band has-sprig" aria-labelledby="notes-title">
+						<Image class="margin-sprig margin-sprig--notes" src={sprigB} alt="" widths={[220, 440]} sizes="220px" aria-hidden="true" />
 						<div class="wrap">
 							<p class="eyebrow">Field Notes</p>
 							<h2 id="notes-title" class="h2xl">Read before you book.</h2>
@@ -359,8 +360,9 @@ const arrow = `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="current
 				)
 			}
 
-			<section class="final" aria-labelledby="final-title">
+			<section class="final has-sprig" aria-labelledby="final-title">
 				<div class="final__flow" aria-hidden="true"></div>
+				<Image class="margin-sprig margin-sprig--final" src={sprigA} alt="" widths={[160, 320]} sizes="160px" aria-hidden="true" />
 				<div class="wrap stack">
 					<h2 id="final-title" class="h2xl final__title" data-reveal="words">If you've been carrying this for a while, bring it in and we'll start there.</h2>
 					<p class="lead muted final__sub">Tell me what's going on, and we'll work out together what makes sense for you.</p>

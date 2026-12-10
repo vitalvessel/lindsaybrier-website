@@ -25,9 +25,13 @@
   school: null                 # ⚑
   gradYear: null               # ⚑
   previously: "St. Thomas, U.S. Virgin Islands"
+  region: "North Atlanta"       # Dec 10 (Scott): visits across these areas, inside other chiropractors' offices; no address listed, no host named
   cities:
-    - { name: "Sandy Springs", locality: "Sandy Springs", region: GA, days: null }   # ⚑ days once stable
-    - { name: "East Cobb", locality: "Marietta", region: GA, days: null }
+    - { name: "Woodstock", region: GA, days: null }
+    - { name: "Roswell", region: GA, days: null }
+    - { name: "Milton", region: GA, days: null }
+    - { name: "Sandy Springs", region: GA, days: null }
+    - { name: "Perimeter", region: GA, days: null }
   prices:                      # observed in Jane 2026-12-10; re-check before every deploy
     # Jane lists a length only for the two adult adjustments. The first-visit and child lengths are from October; ⚑ Lindsay confirms.
     - { id: first-adult, label: "First visit, adult", minutes: 50, usd: 99, checked: 2026-12-10 }

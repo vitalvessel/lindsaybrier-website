@@ -17,7 +17,7 @@ const list = (items: string[]) => (items.length < 2 ? items.join("") : `${items.
 const inProse = (state: string) => (state.startsWith("U.S.") ? `the ${state}` : state);
 const licensedIn = list(facts.licenses.filter((l) => l.active).map((l) => inProse(l.state)));
 const georgia = facts.licenses.find((l) => l.state === "Georgia");
-const cityNames = facts.cities.map((c) => (c.name === c.locality ? c.name : `${c.name} (${c.locality})`));
+const cityNames = facts.cities.map((c) => c.name);
 const firstAdult = price(facts, "first-adult");
 const firstChild = price(facts, "first-child");
 const adjustAdult = price(facts, "adjust-adult");
@@ -27,8 +27,8 @@ const checked = oldestCheck.toLocaleDateString("en-US", { month: "long", day: "n
 ---
 
 <Page
-	title="About Lindsay Brier, D.C. | Chiropractor in Sandy Springs & East Cobb"
-	description="Lindsay Brier, D.C., is a licensed chiropractor in Georgia, in Sandy Springs and East Cobb. Her credentials, how she works, and who she works with."
+	title="About Lindsay Brier, D.C. | Chiropractor in North Atlanta"
+	description="Lindsay Brier, D.C., is a licensed chiropractor in Georgia, seeing practice members across North Atlanta. Her credentials, how she works, and who she works with."
 	breadcrumbs={[{ label: "Home", href: "/" }, { label: "About Lindsay" }]}
 	pageType="AboutPage"
 	mainEntity={lindsayId(facts)}

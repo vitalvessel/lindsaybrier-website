@@ -4,7 +4,7 @@
 import { getFacts } from "../lib/facts";
 
 const facts = await getFacts();
-const city = facts.cities[0]?.name ?? "Sandy Springs";
+const city = facts.region;
 const georgia = facts.licenses.find((license) => license.state === "Georgia");
 const license = georgia?.number ? `Licensed chiropractor in Georgia, License No. ${georgia.number}.` : "Licensed chiropractor in Georgia.";
 const links = [

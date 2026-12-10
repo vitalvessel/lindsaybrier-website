@@ -1,3 +1,7 @@
+## Before you edit
+
+Read `CONTEXT.md` (glossary and guardrails) and `docs/adr/` (decisions). Facts such as prices, booking links and areas live in `src/data/facts.yaml`. Run `LB_RELEASE=1 npm run build` and fix every error before opening a pull request.
+
 ## Development
 
 When starting the dev server, use background mode:

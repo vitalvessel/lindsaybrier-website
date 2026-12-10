@@ -40,6 +40,13 @@
 .sprig { position: absolute; z-index: 1; pointer-events: none; height: auto; }
 .sprig-a { right: 3%; top: 40px; width: 200px; transform: rotate(8deg); opacity: .95; }
 .sprig-b { right: 4%; top: 470px; width: 290px; transform: rotate(-6deg); opacity: .95; }
+/* the hero sprigs again, faint, in the margins lower down (motion audit item 5) */
+.has-sprig { position: relative; overflow: clip; }
+.margin-sprig { position: absolute; z-index: 0; pointer-events: none; height: auto; opacity: .35; }
+.margin-sprig--notes { left: -48px; top: 150px; width: 220px; transform: scaleX(-1) rotate(-10deg); }
+.margin-sprig--final { right: 3%; bottom: 48px; width: 160px; transform: rotate(14deg); }
+.has-sprig > .wrap { position: relative; z-index: 1; }
+@media (max-width: 63.99rem) { .margin-sprig { display: none; } }
 
 .hero { position: relative; z-index: 2; padding-block: 3.5rem 4rem; }
 .hero__text { display: flex; flex-direction: column; gap: 1.75rem; max-width: 40rem; }

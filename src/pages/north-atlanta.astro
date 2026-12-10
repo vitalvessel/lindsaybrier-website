@@ -1,58 +1,45 @@
 ---
-// /north-atlanta: the hub, with both locations as sections until each passes the unique-content gate (blueprint §21;
-// T15). Cities only: no host names or descriptions, no addresses, and no proximity claims. The four nearby cities
-// appear in prose only, each with its nearer location.
+// /north-atlanta: the areas Lindsay covers (Scott, Dec 10). Cities only: no host names or descriptions, no addresses,
+// and no proximity claims. The list comes from facts.yaml.
 import Page from "../layouts/Page.astro";
 import { getFacts } from "../lib/facts";
 
 const facts = await getFacts();
-const cityName = (c: (typeof facts.cities)[number]) => (c.name === c.locality ? c.name : `${c.name} (${c.locality})`);
-const slug = (name: string) => name.toLowerCase().replace(/\s+/g, "-");
-const allDaysSet = facts.cities.every((c) => c.days);
+const names = facts.cities.map((c) => c.name);
+const areas = new Intl.ListFormat("en-US", { type: "conjunction" }).format(names);
 ---
 
 <Page
-	title="Chiropractic in Sandy Springs & East Cobb | Lindsay Brier, D.C."
-	description="Gentle chiropractic care in Sandy Springs and East Cobb (Marietta). Book your first visit online and get the address with your booking."
+	title="Chiropractic in North Atlanta | Lindsay Brier, D.C."
+	description={`Gentle chiropractic care across North Atlanta: ${areas}. Book your first visit online and get the address with your booking.`}
 	breadcrumbs={[{ label: "Home", href: "/" }, { label: "North Atlanta" }]}
 >
 	<section class="wrap intro">
-		<h1>Care in Sandy Springs and East Cobb.</h1>
-		<p class="lead">Close to Roswell, Alpharetta, Milton and Woodstock.</p>
+		<h1>Care across North Atlanta.</h1>
+		<p class="lead">Gentle chiropractic care, in person, in five areas.</p>
 		<p class="answer">
-			Lindsay Brier, D.C., sees practice members in person in Sandy Springs and in East Cobb (Marietta), Georgia. You book your first visit
-			online and get the address with your booked visit, and {
-				allDaysSet ? "the days at each location are listed below." : "the days at each location are confirmed when you book."
-			}
+			Lindsay Brier, D.C., sees practice members in person across North Atlanta, Georgia. You book your first visit online and get the
+			address with your booked visit. Days in each area are confirmed when you book.
 		</p>
 	</section>
 
-	<div class="wrap block two-col">
-		{
-			facts.cities.map((city) => (
-				<section class="city" id={slug(city.name)} aria-labelledby={`${slug(city.name)}-heading`}>
-					<h2 id={`${slug(city.name)}-heading`}>{cityName(city)}</h2>
-					<p>{city.days ?? "Days are confirmed when you book."}</p>
-					<p>You get the address with your booked visit.</p>
-				</section>
-			))
-		}
+	<div class="wrap block">
+		<h2 class="visually-hidden">Areas</h2>
+		<ul class="areas">
+			{facts.cities.map((city) => <li>{city.name}{city.days && <span class="small"> · {city.days}</span>}</li>)}
+		</ul>
 	</div>
 
-	<section class="band" aria-labelledby="nearby">
+	<section class="band" aria-labelledby="booking">
 		<div class="wrap block">
-			<h2 id="nearby">Coming from Roswell, Alpharetta, Milton or Woodstock</h2>
-			<p>
-				Sandy Springs is the nearer location from Roswell,
-				Alpharetta and Milton, and East Cobb is the nearer one from Woodstock.
-			</p>
-			<p>When you book, you pick the day and location that suit you.</p>
+			<h2 id="booking">Booking from anywhere in the area</h2>
+			<p>When you book, you pick the day and area that suit you, and the address comes with your booked visit.</p>
 			<p><a href="/first-visit">Your first visit, start to finish →</a></p>
 		</div>
 	</section>
 </Page>
 
 <style>
-	.city { padding: var(--space-3); border: 1px solid var(--line-strong); border-radius: var(--radius); }
-	.city h2 { font-size: var(--step-2); }
+	.areas { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .75rem; }
+	.areas li { padding: .6rem 1.1rem; border: 1px solid var(--line-strong); border-radius: 999px; font-family: var(--font-display); font-size: var(--step-1); }
 </style>
