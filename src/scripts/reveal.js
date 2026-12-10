@@ -37,15 +37,23 @@ if (reduce || !("IntersectionObserver" in window)) {
 } else {
 	document.documentElement.classList.add("js-reveal");
 	for (const el of targets) if (el.dataset.reveal === "words") splitWords(el);
+	// An "ink" element starts fully clipped, and Chrome counts the clip when it measures visibility, so it would
+	// never intersect. Watch its parent instead and reveal the element when the parent comes into view.
+	const revealOf = new Map();
 	const io = new IntersectionObserver(
 		(entries) => {
 			for (const entry of entries) {
 				if (!entry.isIntersecting) continue;
-				entry.target.classList.add("is-in");
+				for (const el of revealOf.get(entry.target) ?? []) el.classList.add("is-in");
 				io.unobserve(entry.target);
 			}
 		},
 		{ rootMargin: "0px 0px -10% 0px", threshold: 0.15 },
 	);
-	for (const el of targets) io.observe(el);
+	for (const el of targets) {
+		const watched = el.dataset.reveal === "ink" && el.parentElement ? el.parentElement : el;
+		if (!revealOf.has(watched)) revealOf.set(watched, []);
+		revealOf.get(watched).push(el);
+		io.observe(watched);
+	}
 }
