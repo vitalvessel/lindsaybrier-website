@@ -101,15 +101,15 @@ const arrow = `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="current
 
 			<div class="stage">
 				<div class="stage-art" aria-hidden="true">
-					<div class="stage-art__flow"></div>
-					<div class="stage-art__spine" data-reveal="ink"></div>
+					<div class="stage-art__flow drift" data-reveal="paint" data-paint="down" data-watch="parent"></div>
+					<div class="stage-art__spine" data-reveal="paint" data-paint="up" data-watch="parent"></div>
 				</div>
 				<div class="stage-art-m" aria-hidden="true">
-					<div class="stage-art__flow"></div>
-					<div class="stage-art__spine" data-reveal="ink"></div>
+					<div class="stage-art__flow drift" data-reveal="paint" data-paint="down" data-watch="parent"></div>
+					<div class="stage-art__spine" data-reveal="paint" data-paint="up" data-watch="parent"></div>
 				</div>
-				<Image class="sprig sprig-a" src={sprigA} alt="" widths={[200, 400]} sizes="200px" aria-hidden="true" data-reveal="fade" />
-				<Image class="sprig sprig-b" src={sprigB} alt="" widths={[300, 600]} sizes="290px" aria-hidden="true" data-reveal="fade" />
+				<Image class="sprig sprig-a drift" src={sprigA} alt="" widths={[200, 400]} sizes="200px" aria-hidden="true" data-reveal="grow" />
+				<Image class="sprig sprig-b drift" src={sprigB} alt="" widths={[300, 600]} sizes="290px" aria-hidden="true" data-reveal="grow" />
 
 				<section class="wrap hero" aria-labelledby="hero-title">
 					<div class="hero__text">
@@ -151,7 +151,7 @@ const arrow = `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="current
 
 				<section id="letter" class="wrap letter-inline" aria-label="A letter from Lindsay">
 					<article id="letter-sheet" class="sheet is-folded" data-sheet>
-						<Image class="sheet__bouquet" src={bouquet} alt="" widths={[200, 400]} sizes="(max-width: 47.5rem) 110px, 200px" aria-hidden="true" />
+						<Image class="sheet__bouquet" src={bouquet} alt="" widths={[200, 400]} sizes="(max-width: 47.5rem) 110px, 200px" aria-hidden="true" data-reveal="grow" />
 						<p class="salute">{letter.salutation}</p>
 						{
 							readingUrl && (
@@ -232,7 +232,7 @@ const arrow = `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="current
 
 			<section class="section believe" aria-labelledby="believe-title">
 				<div class="wash wa" aria-hidden="true"></div>
-				<div class="bloom" aria-hidden="true"></div>
+				<div class="bloom drift" aria-hidden="true" data-reveal="paint" data-paint="down"></div>
 				<div class="wrap wrap--narrow">
 					<p class="eyebrow">What I believe</p>
 					<h2 id="believe-title" class="believe__title" data-reveal="words">Most people come in after years of pushing through. I'd rather help you notice sooner.</h2>
@@ -276,7 +276,7 @@ const arrow = `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="current
 				</div>
 			</section>
 
-			<div class="divider" aria-hidden="true"></div>
+			<div class="divider" aria-hidden="true" data-reveal="paint" data-paint="right"></div>
 			<section class="section" aria-label="Who I care for">
 				<div class="wrap two audiences">
 					<article class="audience">
@@ -335,7 +335,7 @@ const arrow = `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="current
 				)
 			}
 
-			<div class="divider divider--flip" aria-hidden="true"></div>
+			<div class="divider divider--flip" aria-hidden="true" data-reveal="paint" data-paint="right"></div>
 			<section id="questions" class="section" aria-labelledby="questions-title">
 				<div class="wrap wrap--narrow">
 					<p class="eyebrow">Questions</p>
@@ -357,7 +357,7 @@ const arrow = `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="current
 			{
 				notes.length > 0 && (
 					<section class="section band has-sprig" aria-labelledby="notes-title">
-						<Image class="margin-sprig margin-sprig--notes" src={sprigB} alt="" widths={[220, 440]} sizes="220px" aria-hidden="true" />
+						<Image class="margin-sprig margin-sprig--notes drift" src={sprigB} alt="" widths={[220, 440]} sizes="220px" aria-hidden="true" data-reveal="grow" />
 						<div class="wrap">
 							<p class="eyebrow">Field Notes</p>
 							<h2 id="notes-title" class="h2xl">Read before you book.</h2>
@@ -374,8 +374,8 @@ const arrow = `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="current
 			}
 
 			<section class="final has-sprig" aria-labelledby="final-title">
-				<div class="final__flow" aria-hidden="true"></div>
-				<Image class="margin-sprig margin-sprig--final" src={sprigA} alt="" widths={[160, 320]} sizes="160px" aria-hidden="true" />
+				<div class="final__flow" aria-hidden="true" data-reveal="paint" data-paint="down"></div>
+				<Image class="margin-sprig margin-sprig--final drift" src={sprigA} alt="" widths={[160, 320]} sizes="160px" aria-hidden="true" data-reveal="grow" />
 				<div class="wrap stack">
 					<h2 id="final-title" class="h2xl final__title" data-reveal="words">If you've been carrying this for a while, bring it in and we'll start there.</h2>
 					<p class="lead muted final__sub">Tell me what's going on, and we'll work out together what makes sense for you.</p>
