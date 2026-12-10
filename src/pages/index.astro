@@ -29,7 +29,7 @@ import womenArt from "../assets/photos/women-season.jpg";
 import familiesArt from "../assets/photos/families.jpg";
 
 const facts = await getFacts();
-const label = (p: (typeof facts.prices)[number]) => `${p.label} · ${p.minutes} min`;
+const label = (p: (typeof facts.prices)[number]) => (p.minutes ? `${p.label} · ${p.minutes} min` : p.label);
 const childFirst = facts.prices.find((p) => p.id === "first-child");
 const notes = (await getNotes()).slice(0, 3);
 const quotes: { quote: string; name: string; context?: string }[] = testimonials.quotes;

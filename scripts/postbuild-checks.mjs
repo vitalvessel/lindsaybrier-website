@@ -183,7 +183,7 @@ for (const file of files.filter((f) => /sitemap-\d+\.xml$/.test(f))) {
 // 10. Prices are re-checked against Jane before every deploy
 for (const p of facts?.prices ?? []) {
 	const checked = new Date(p.checked).toISOString().slice(0, 10);
-	warn(`price "${p.id}" (${p.minutes} min, $${p.usd}) was last checked against Jane on ${checked}`);
+	warn(`price "${p.id}" (${p.minutes ?? "?"} min, $${p.usd}) was last checked against Jane on ${checked}`);
 }
 
 console.log(`\npostbuild-checks: ${pages.length} pages · ${RELEASE ? "release build: gates are errors" : "preview/local build: gates are warnings"}`);

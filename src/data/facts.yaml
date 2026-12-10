@@ -28,11 +28,14 @@
   cities:
     - { name: "Sandy Springs", locality: "Sandy Springs", region: GA, days: null }   # ⚑ days once stable
     - { name: "East Cobb", locality: "Marietta", region: GA, days: null }
-  prices:                      # observed in Jane 2026-10-01; re-check before every deploy
-    - { id: first-adult, label: "First visit, adult", minutes: 50, usd: 155, checked: 2026-10-01 }
-    - { id: adjust-adult, label: "Adjustment, adult", minutes: 15, usd: 75, checked: 2026-10-01 }
-    - { id: first-child, label: "First visit, child", minutes: 40, usd: 95, checked: 2026-10-01 }
-    - { id: adjust-child, label: "Adjustment, child", minutes: 10, usd: 45, checked: 2026-10-01 }
+  prices:                      # observed in Jane 2026-12-10; re-check before every deploy
+    # Jane lists a length only for the two adult adjustments. The first-visit and child lengths are from October; ⚑ Lindsay confirms.
+    - { id: first-adult, label: "First visit, adult", minutes: 50, usd: 99, checked: 2026-12-10 }
+    - { id: first-child, label: "First visit, child (0 to 14)", minutes: 40, usd: 79, checked: 2026-12-10 }
+    - { id: adjust-adult, label: "Adjustment, adult", minutes: 30, usd: 100, checked: 2026-12-10 }
+    - { id: adjust-adult-quick, label: "On-the-go adjustment, adult", minutes: 5, usd: 40, checked: 2026-12-10 }
+    - { id: adjust-child, label: "Adjustment, child", minutes: 10, usd: 45, checked: 2026-12-10 }
+    - { id: adjust-student, label: "Student adjustment", minutes: null, usd: 35, checked: 2026-12-10 }
   payment: "Care is paid per visit, and HSA and FSA cards work. I don't bill insurance or provide superbills."
   cancellation: "Please give 24 hours' notice to cancel or reschedule. Late cancellations and missed visits may be charged in full."   # drafted Dec 10; Lindsay confirms it matches Jane (T04)
   commitments:                 # each renders only once Lindsay confirms it (a date)
