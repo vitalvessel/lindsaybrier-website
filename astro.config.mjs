@@ -19,12 +19,21 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.google(),
-      name: "PT Serif",
+      name: "Fraunces",
       cssVariable: "--font-display",
-      weights: [400, 700],
+      weights: [400],
       styles: ["normal", "italic"],
       subsets: ["latin"],
       fallbacks: ["Georgia", "serif"],
+    },
+    {
+      provider: fontProviders.google(),
+      name: "Kalam",
+      cssVariable: "--font-letter",
+      weights: [300, 400, 700],
+      styles: ["normal"],
+      subsets: ["latin"],
+      fallbacks: ["cursive"],
     },
     {
       provider: fontProviders.google(),

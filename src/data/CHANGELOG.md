@@ -12,3 +12,4 @@ Every edit to `facts.yaml` gets a dated line here, newest first.
 
 - 2026-12-10: cancellation policy added (24 hours' notice; drafted, Lindsay confirms against Jane). Cohort form link made optional at launch.
 - 2026-12-10: prices updated to match Jane: first visit $99 adult, $79 child (0 to 14); adjustment $100 adult (30 min), $45 child; on-the-go adult adjustment $40 (5 min) and student adjustment $35 added.
+- 2026-12-10: homepage ported from the canvas (light and dark versions, envelope, inline letter). Facts unchanged; the city now shows in the footer and price notes.

@@ -43,6 +43,7 @@ const nodes = base.noindex
 
 <Base {...base}>
 	{nodes.length > 0 && <JsonLd slot="head" data={graph(nodes)} />}
+	<slot name="head" slot="head" />
 	<a class="skip-link" href="#main">Skip to content</a>
 	<Header tone={headerTone} />
 	{breadcrumbs && crumbs && <Breadcrumbs items={breadcrumbs} />}

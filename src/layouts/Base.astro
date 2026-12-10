@@ -1,10 +1,12 @@
 ---
 // The document shell: fonts, metas, analytics, scroll reveals (BUILD-SPEC §11, §15).
-import { Font } from "astro:assets";
+import { Font, getImage } from "astro:assets";
 import "../styles/tokens.css";
 import "../styles/base.css";
 import "../styles/components.css";
 import { pageUrl } from "../lib/schema";
+import paperLightSrc from "../assets/art/paper-light.jpg";
+import paperDarkSrc from "../assets/art/paper-dark.jpg";
 
 interface Props {
 	title: string;
@@ -18,14 +20,21 @@ const site = Astro.site ?? "https://lindsaybrier.com";
 const canonical = pageUrl(Astro.url.pathname, site);
 // One share card for every page: the wordmark and the brand line, never the bare H1 (BUILD-SPEC §15)
 const ogImage = new URL("/og/default.png", site).href;
+// Paper texture per version, as CSS variables so only the active one downloads
+const paperLight = await getImage({ src: paperLightSrc, format: "webp", width: 1200, quality: 72 });
+const paperDark = await getImage({ src: paperDarkSrc, format: "webp", width: 1200, quality: 72 });
+const paperCss = `:root{--paper:url(${paperLight.src})}:root[data-theme="dark"]{--paper:url(${paperDark.src})}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:url(${paperDark.src})}}`;
 ---
 
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="color-scheme" content="light" />
-		<meta name="theme-color" content="#260525" />
+		<meta name="color-scheme" content="light dark" />
+		<meta name="theme-color" content="#fcf3e8" media="(prefers-color-scheme: light)" />
+		<meta name="theme-color" content="#260525" media="(prefers-color-scheme: dark)" />
+		<script is:inline src="/theme-init.js"></script>
+		<style set:html={paperCss}></style>
 		<title>{title}</title>
 		<meta name="description" content={description} />
 		{noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
@@ -45,6 +54,7 @@ const ogImage = new URL("/og/default.png", site).href;
 		<Font cssVariable="--font-display" preload={[{ style: "normal" }]} />
 		<Font cssVariable="--font-text" preload />
 		<Font cssVariable="--font-hand" />
+		<Font cssVariable="--font-letter" />
 		<slot name="head" />
 	</head>
 	<body>
@@ -52,6 +62,7 @@ const ogImage = new URL("/og/default.png", site).href;
 		<script>
 			import "../scripts/analytics.js";
 			import "../scripts/reveal.js";
+			import "../scripts/theme.js";
 		</script>
 	</body>
 </html>

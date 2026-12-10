@@ -4,12 +4,21 @@ interface Props {
 	tone?: "dusk" | "dawn";
 }
 
-const { tone = "dawn" } = Astro.props;
-const mark = tone === "dusk" ? "/brand/lb-monogram-cream.svg" : "/brand/lb-monogram-wine.svg";
+const { tone } = Astro.props;
+// tone="dusk" forces cream (the purple menu); otherwise the mark follows the light or dark version
 ---
 
-<a class:list={["lockup", `lockup--${tone}`]} href="/">
-	<img class="lockup__mark" src={mark} alt="" width="88" height="94" />
+<a class:list={["lockup", tone && `lockup--${tone}`]} href="/">
+	{
+		tone === "dusk" ? (
+			<img class="lockup__mark" src="/brand/lb-monogram-cream.svg" alt="" width="88" height="94" />
+		) : (
+			<>
+				<img class="lockup__mark only-light" src="/brand/lb-monogram-wine.svg" alt="" width="88" height="94" />
+				<img class="lockup__mark only-dark" src="/brand/lb-monogram-cream.svg" alt="" width="88" height="94" />
+			</>
+		)
+	}
 	<span class="lockup__text">
 		<span class="lockup__name">Dr. Lindsay Brier, D.C.</span>
 		<span class="lockup__label"><span class="lockup__rule" aria-hidden="true"></span>Holistic Chiropractor<span class="lockup__rule" aria-hidden="true"></span></span>
