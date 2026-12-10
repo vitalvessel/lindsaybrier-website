@@ -1,0 +1,30 @@
+---
+// The Field Notes that link to this pillar page (blueprint §24). Renders nothing until one is published.
+import NoteCard from "./NoteCard.astro";
+import { getNotes, isDraft } from "../lib/notes";
+
+interface Props {
+	pillar: string;
+}
+
+const notes = (await getNotes()).filter((note) => note.data.pillar === Astro.props.pillar);
+---
+
+{
+	notes.length > 0 && (
+		<section class="wrap block" aria-labelledby="related-notes">
+			<h2 id="related-notes">Field Notes</h2>
+			<div class="notes-grid">
+				{notes.map((note) => (
+					<NoteCard
+						href={`/field-notes/${note.id}`}
+						title={note.data.title}
+						description={note.data.description}
+						published={note.data.published}
+						draft={isDraft(note)}
+					/>
+				))}
+			</div>
+		</section>
+	)
+}

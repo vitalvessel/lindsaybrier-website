@@ -1,0 +1,52 @@
+# FAQ answers in decision order (blueprint §15 row 9, §16). No FAQPage markup.
+# Prices and payment come from facts.yaml: write {{price:<id>}}, {{minutes:<id>}} or {{payment}}, never the numbers.
+# "home: true" puts the answer in the homepage's Questions section (all but "where", which section 8 covers).
+- id: coming-back
+  order: 1
+  home: true
+  question: "Do I have to keep coming back?"
+  answer: "You decide. After your first visit, care is booked visit by visit at the published prices, {{price:adjust-adult}} for a {{minutes:adjust-adult}}-minute adult adjustment and {{price:adjust-child}} for a {{minutes:adjust-child}}-minute child adjustment. You book each visit yourself in Jane, when you choose."
+- id: crack
+  order: 2
+  home: true
+  question: "Will it crack?"
+  answer: "A joint sound can happen, and you're asked before every step. I explain what I'm about to do first, and you can say stop at any point."
+- id: cost
+  order: 3
+  home: true
+  question: "What does it cost?"
+  answer: "A first visit is {{price:first-adult}} for adults ({{minutes:first-adult}} minutes) and {{price:first-child}} for children ({{minutes:first-child}} minutes). After that, an adjustment is {{price:adjust-adult}} for adults ({{minutes:adjust-adult}} minutes) and {{price:adjust-child}} for children ({{minutes:adjust-child}} minutes)."
+- id: call-first
+  order: 4
+  home: true
+  question: "Can I talk to you before I book?"
+  answer: "Yes. You can book your first visit online right away, or start with a free 15-minute call if you'd like to ask questions first."
+- id: insurance
+  order: 5
+  home: true
+  question: "Do you take insurance?"
+  answer: "{{payment}}"
+- id: children
+  order: 6
+  home: true
+  question: "Do you see children?"
+  answer: "Yes. A child's first visit is {{minutes:first-child}} minutes and costs {{price:first-child}}. You stay in the room for the whole visit, I explain each step to you before it happens, and every step happens with your consent."
+- id: pregnancy
+  order: 7
+  home: true
+  question: "Can I come in while I'm pregnant?"
+  answer: "Yes, you're welcome. Chiropractic care during pregnancy works alongside the care you get from your OB or midwife, and your first visit is planned around your comfort."
+- id: medical-conditions
+  order: 8
+  home: true
+  question: "What if I have a medical condition?"
+  answer: "We go through your full history at your first visit, including whether a physician is treating anything now. Chiropractic care works alongside your medical care. I don't treat disease, and if I find something that needs a physician, I'll say so plainly."
+- id: why-jane
+  order: 9
+  home: true
+  question: "Why do I book in Jane?"
+  answer: "Jane is the secure booking and records system I use. Your intake form, your visits and your card on file all stay in one place."
+- id: where
+  order: 10
+  question: "Where are visits?"
+  answer: "I see practice members in Sandy Springs and East Cobb (Marietta). You get the address with your booked visit, and days are confirmed when you book."

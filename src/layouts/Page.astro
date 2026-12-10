@@ -1,0 +1,55 @@
+---
+// The standard page: skip link, header, breadcrumbs, main, the closing call to action, footer, sticky bar.
+// Indexable pages also get JSON-LD: a WebPage, a BreadcrumbList when there are breadcrumbs, and any page-specific
+// nodes passed in `jsonLd` (BUILD-SPEC §14).
+import Base from "./Base.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import EndCta from "../components/EndCta.astro";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import JsonLd from "../components/JsonLd.astro";
+import StickyBookBar from "../components/StickyBookBar.astro";
+import { getFacts } from "../lib/facts";
+import { breadcrumbList, graph, pageUrl, webPage } from "../lib/schema";
+
+interface Props {
+	title: string;
+	description: string;
+	noindex?: boolean;
+	ogType?: "website" | "article";
+	breadcrumbs?: { label: string; href?: string }[];
+	jsonLd?: Record<string, unknown>[];
+	pageType?: "WebPage" | "AboutPage";
+	mainEntity?: string; // the @id this page is about
+	lastReviewed?: Date;
+	endCta?: boolean; // every page except /members ends on the primary CTA (blueprint §18)
+	sticky?: boolean; // the sticky booking bar; off on /members and /book
+	headerTone?: "dusk" | "dawn";
+	crumbs?: boolean; // breadcrumbs stay in JSON-LD; the visible trail is optional
+}
+
+const { breadcrumbs, jsonLd = [], pageType, mainEntity, lastReviewed, endCta = true, sticky = true, headerTone = "dawn", crumbs = true, ...base } = Astro.props;
+const facts = await getFacts();
+const site = Astro.site ?? facts.site;
+const url = pageUrl(Astro.url.pathname, site);
+const nodes = base.noindex
+	? []
+	: [
+			webPage(facts, { url, name: base.title, description: base.description, type: pageType, mainEntity, lastReviewed }),
+			...(breadcrumbs ? [breadcrumbList(url, breadcrumbs, site)] : []),
+			...jsonLd,
+		];
+---
+
+<Base {...base}>
+	{nodes.length > 0 && <JsonLd slot="head" data={graph(nodes)} />}
+	<a class="skip-link" href="#main">Skip to content</a>
+	<Header tone={headerTone} />
+	{breadcrumbs && crumbs && <Breadcrumbs items={breadcrumbs} />}
+	<main id="main" tabindex="-1">
+		<slot />
+		{endCta && <EndCta />}
+	</main>
+	<Footer />
+	{sticky && <StickyBookBar />}
+</Base>

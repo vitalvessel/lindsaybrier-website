@@ -1,0 +1,36 @@
+---
+// /members: practice members book follow-ups in Jane. The one page with no call CTA, no closing CTA and no sticky
+// bar (blueprint §12, §18; T18). noindex.
+import Page from "../layouts/Page.astro";
+import { getFacts } from "../lib/facts";
+
+const facts = await getFacts();
+---
+
+<Page
+	title="Practice Members | Lindsay Brier, D.C."
+	description="Practice members book follow-up visits with Lindsay Brier, D.C., in Jane."
+	noindex
+	endCta={false}
+	sticky={false}
+>
+	<section class="wrap intro">
+		<h1>Book your next visit</h1>
+		<p class="lead">Practice members book follow-up visits in Jane, the secure booking and records system I use.</p>
+		{
+			facts.jane.membersUrl ? (
+				<p>
+					<a class="btn" href={facts.jane.membersUrl}>Book in Jane</a>
+				</p>
+			) : (
+				<p>
+					To book, email <a href={`mailto:${facts.email}`}>{facts.email}</a>.
+				</p>
+			)
+		}
+		<p>{facts.payment}</p>
+		{facts.cancellation && <p>{facts.cancellation}</p>}
+		<p>For questions about a visit, email <a href={`mailto:${facts.email}`}>{facts.email}</a>.</p>
+		<p class="small">If you're new, start with <a href="/first-visit">your first visit</a>.</p>
+	</section>
+</Page>

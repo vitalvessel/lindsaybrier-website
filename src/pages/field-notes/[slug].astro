@@ -1,0 +1,24 @@
+---
+// One Field Note (blueprint §24, T17). Only notes visible in this build get a page (src/lib/notes.ts).
+import { render } from "astro:content";
+import Note from "../../layouts/Note.astro";
+import { getNotes, isDraft, type FieldNote } from "../../lib/notes";
+
+export async function getStaticPaths() {
+	return (await getNotes()).map((note) => ({ params: { slug: note.id }, props: { note } }));
+}
+
+const { note } = Astro.props as { note: FieldNote };
+const { Content } = await render(note);
+---
+
+<Note
+	title={note.data.title}
+	description={note.data.description}
+	published={note.data.published}
+	reviewed={note.data.reviewed}
+	sources={note.data.sources}
+	draft={isDraft(note)}
+>
+	<Content />
+</Note>

@@ -1,0 +1,25 @@
+---
+// The agency commitments. Each line renders only once Lindsay has confirmed it (lead default 1); with none
+// confirmed, nothing renders.
+import { confirmedCommitments, getFacts } from "../lib/facts";
+
+interface Props {
+	label?: string;
+}
+
+const { label } = Astro.props;
+const items = confirmedCommitments(await getFacts());
+---
+
+{
+	items.length > 0 && (
+		<div class="field-note">
+			{label && <p class="label">{label}</p>}
+			<ul>
+				{items.map((commitment) => (
+					<li>{commitment.text}</li>
+				))}
+			</ul>
+		</div>
+	)
+}

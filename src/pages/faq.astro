@@ -1,0 +1,53 @@
+---
+// /faq: every question in decision order, with each answer open on the page and linkable (blueprint §16, T16).
+// Answers come from faq.yaml, which the homepage shares. No FAQPage markup (decided Oct 2).
+import Page from "../layouts/Page.astro";
+import { getFacts, getFaq, price, usd } from "../lib/facts";
+
+const facts = await getFacts();
+const faq = await getFaq();
+const adult = price(facts, "first-adult");
+const child = price(facts, "first-child");
+
+// Where an answer goes deeper
+const more: Record<string, { href: string; label: string }> = {
+	"coming-back": { href: "/ongoing-care", label: "How ongoing care works →" },
+	crack: { href: "/care/gentle", label: "What gentle means →" },
+	cost: { href: "/first-visit", label: "Your first visit, start to finish →" },
+	children: { href: "/families", label: "How family visits work →" },
+	"medical-conditions": { href: "/care#refer", label: "Where chiropractic fits →" },
+	where: { href: "/north-atlanta", label: "How the two locations work →" },
+};
+---
+
+<Page
+	title="Questions About Cost, Visits and Care | Lindsay Brier, D.C."
+	description="Straight answers before you book about coming back, joint sounds, cost, insurance and children. Gentle chiropractic care in Sandy Springs and East Cobb."
+	breadcrumbs={[{ label: "Home", href: "/" }, { label: "Questions" }]}
+>
+	<section class="wrap intro">
+		<h1>Do I have to keep coming back? Will it crack? What does it cost?</h1>
+		<p class="lead">Straight answers before you book.</p>
+		<p class="answer">
+			You decide whether to come back. After your first visit, you book each visit yourself, at the published price. A joint sound can
+			happen, and you're asked before every step. The call is free, and a first visit costs {usd(adult.usd)} for adults
+			({adult.minutes} minutes) or {usd(child.usd)} for children ({child.minutes} minutes).
+		</p>
+	</section>
+
+	<div class="wrap block qa">
+		{
+			faq.map((item) => (
+				<section id={`faq-${item.id}`} aria-labelledby={`q-${item.id}`}>
+					<h2 id={`q-${item.id}`}>{item.question}</h2>
+					<p>{item.answer}</p>
+					{more[item.id] && (
+						<p>
+							<a href={more[item.id].href}>{more[item.id].label}</a>
+						</p>
+					)}
+				</section>
+			))
+		}
+	</div>
+</Page>

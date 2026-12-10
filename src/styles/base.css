@@ -1,0 +1,92 @@
+/* Base styles: type scale, spacing, links, focus, motion and forced colors (BUILD-SPEC §7.2) */
+:root {
+  /* type scale: 17px body on phones, 18px on desktop; the H1 sets at 40px on a 375px phone */
+  --step--1: 0.875rem;
+  --step-0: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+  --step-1: 1.25rem;
+  --step-2: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
+  --step-3: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem);
+  --step-4: clamp(2.375rem, 1.6rem + 3.4vw, 4.25rem);
+  --step-5: clamp(2.5rem, 1rem + 6vw, 5.75rem);
+  /* 8px base; sections run 80 on phones and 128 on desktop (PRD amendments §A) */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 3rem;
+  --space-5: clamp(5rem, 3rem + 5vw, 8rem);
+  --space-6: 9rem;
+  --measure: 65ch;
+  --radius: 999px;
+  --radius-card: 20px;
+  --tap: 48px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font-text);
+  font-size: var(--step-0);
+  line-height: 1.6;
+}
+
+h1, h2, h3 { color: var(--heading); margin: 0 0 var(--space-2); text-wrap: balance; }
+h1 { font: 400 var(--step-4)/1.05 var(--font-display); letter-spacing: -0.015em; }
+h2 { font: 400 var(--step-3)/1.15 var(--font-display); }
+h3 { font: 400 var(--step-2)/1.25 var(--font-display); }
+p, li { max-width: var(--measure); }
+p { margin: 0 0 var(--space-2); }
+
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+a:hover { color: var(--link-hover); text-decoration-thickness: 2px; }
+img { display: block; max-width: 100%; height: auto; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+
+/* A kicker sits at body size; field-note labels use the mono face */
+.kicker { color: var(--kicker); margin: 0 0 var(--space-1); }
+.label { font: 600 0.8125rem/1.4 var(--font-text); letter-spacing: 0.16em; text-transform: uppercase; color: var(--kicker); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-height: 56px;
+  padding: 0 1.75rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: var(--action);
+  color: var(--on-action);
+  font: 600 1.0625rem/1.2 var(--font-text);
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn:hover { background: var(--action-hover); color: var(--on-action); }
+.btn .icon { width: 22px; height: 22px; flex: none; }
+.eyebrow { font: 600 0.8125rem/1.4 var(--font-text); letter-spacing: 0.18em; text-transform: uppercase; color: var(--kicker); margin: 0 0 var(--space-2); }
+.hand { font-family: var(--font-hand); }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .btn { border-color: ButtonText; }
+}

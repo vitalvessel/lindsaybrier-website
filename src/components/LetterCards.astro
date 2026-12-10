@@ -1,0 +1,41 @@
+---
+// The five letter cards. Used inside the homepage overlay (mode="overlay") and on /letter (mode="page").
+import { getEntry } from "astro:content";
+import BookButton from "./BookButton.astro";
+
+interface Props {
+	mode?: "overlay" | "page";
+}
+
+const { mode = "overlay" } = Astro.props;
+const entry = await getEntry("letter", "letter");
+if (!entry) throw new Error('src/data/letter.yaml needs an entry with "id: letter"');
+const letter = entry.data;
+const last = letter.cards.length - 1;
+---
+
+<ol class:list={["letter-cards", `letter-cards--${mode}`]} data-letter-track>
+	{
+		letter.cards.map((card, i) => (
+			<li class="letter-card" data-letter-card aria-label={`Card ${i + 1} of ${letter.cards.length}`} style={`--tilt:${[-1.6, 1.2, -1, 1.4, -1.2][i]}deg`}>
+				<div class="letter-card__paper">
+					{i === 0 && <p class="letter-card__salute hand">{letter.salutation}</p>}
+					{card.map((para) => <p>{para}</p>)}
+					{
+						i === last && (
+							<>
+								<p class="letter-card__sign hand">
+									{letter.signoff}
+									<br />
+									{letter.signature}
+								</p>
+								<BookButton />
+							</>
+						)
+					}
+					<p class="letter-card__count" aria-hidden="true">{i + 1} of {letter.cards.length}</p>
+				</div>
+			</li>
+		))
+	}
+</ol>

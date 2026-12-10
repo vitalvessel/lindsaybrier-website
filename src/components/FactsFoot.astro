@@ -1,0 +1,18 @@
+---
+// The hero's facts foot: checkable facts within one scroll (blueprint §15 row 1). A ruled list, not dots.
+import { getFacts, price, usd } from "../lib/facts";
+
+const facts = await getFacts();
+const firstVisit = price(facts, "first-adult");
+const adjustment = price(facts, "adjust-adult");
+const items = [
+	"Licensed chiropractor in Georgia",
+	`First visit: ${firstVisit.minutes} min, ${usd(firstVisit.usd)}`,
+	`Adjustment: ${adjustment.minutes} min, ${usd(adjustment.usd)}`,
+	"Book your first visit online",
+];
+---
+
+<ul class="facts-foot">
+	{items.map((item) => <li>{item}</li>)}
+</ul>

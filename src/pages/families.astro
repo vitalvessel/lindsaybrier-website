@@ -1,0 +1,76 @@
+---
+// /families: a child's visit step by step, with a parent in the room for every visit (blueprint §5, §16; T15).
+// Process only: no condition names, no outcome stories and no images of children being handled.
+import Page from "../layouts/Page.astro";
+import BookButton from "../components/BookButton.astro";
+import PriceTable from "../components/PriceTable.astro";
+import RelatedNotes from "../components/RelatedNotes.astro";
+import { getFacts, price, usd } from "../lib/facts";
+
+const facts = await getFacts();
+const first = price(facts, "first-child");
+const adjust = price(facts, "adjust-child");
+---
+
+<Page
+	title="Family Chiropractor in Sandy Springs & East Cobb | Lindsay Brier, D.C."
+	description={`A child's first visit is ${first.minutes} minutes and ${usd(first.usd)}, with you in the room and every step explained first. Family chiropractic care in Sandy Springs and East Cobb.`}
+	breadcrumbs={[{ label: "Home", href: "/" }, { label: "Families" }]}
+>
+	<section class="wrap intro">
+		<h1>Family chiropractic care, explained to you before every step.</h1>
+		<p class="lead">You stay in the room, and every step happens with your consent.</p>
+		<p class="answer">
+			Lindsay Brier, D.C., sees children with a parent in the room for the whole visit. A child's first visit is {first.minutes} minutes and
+			costs {usd(first.usd)}, and a child's adjustment after that is {adjust.minutes} minutes and {usd(adjust.usd)}. She explains each step to
+			you before it happens, and every step happens with your consent. You book the first visit online in Jane.
+		</p>
+	</section>
+
+	<section class="band" aria-labelledby="visit">
+		<div class="wrap block">
+			<h2 id="visit">A child's visit, step by step</h2>
+			<p class="lead">You stay in the room.</p>
+			<ol class="steps">
+				<li>
+					<strong>Book.</strong> You book your child's first visit in Jane and choose "Family care". If you'd like to talk first, a free
+					15-minute call is available.
+				</li>
+				<li><strong>History.</strong> At the first visit, we go through your child's health history together.</li>
+				<li>
+					<strong>Each step explained.</strong> I assess how your child is holding and moving. Before each step, I explain what I'm about to do,
+					to you and to your child in words that fit their age.
+				</li>
+				<li><strong>Your consent.</strong> Every step happens with your consent, and you can say stop at any point.</li>
+				<li>
+					<strong>After.</strong> You leave with a plain account of what I found. Any next visit is your decision, and you book it yourself in
+					Jane.
+				</li>
+			</ol>
+		</div>
+	</section>
+
+	<section class="wrap block" aria-labelledby="prices">
+		<h2 id="prices">Prices for children</h2>
+		<PriceTable ids={["first-child", "adjust-child"]} />
+		<p class="prices__payment">{facts.payment}</p>
+		<BookButton />
+		<p class="small">When you book, choose "Family care".</p>
+	</section>
+
+	<section class="band" aria-labelledby="pediatrician">
+		<div class="wrap block">
+			<h2 id="pediatrician">Alongside your pediatrician</h2>
+			<p>
+				Chiropractic care works alongside your child's medical care. Keep your pediatrician for checkups and medical care. If I find something
+				that needs a physician, I'll say so plainly. For anything urgent, call your pediatrician or 911.
+			</p>
+		</div>
+	</section>
+
+	<RelatedNotes pillar="/families" />
+</Page>
+
+<style>
+	.prices__payment { margin-top: var(--space-3); }
+</style>

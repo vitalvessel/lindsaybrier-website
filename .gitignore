@@ -1,6 +1,16 @@
-node_modules
-.next
-out
+# build output
+dist/
+.astro/
+
+# dependencies
+node_modules/
+
+# Vercel link and local env (never commit or share)
+.vercel/
 .vercel
+.env*
+
+# logs and OS files
+npm-debug.log*
 .DS_Store
-*.log
+.idea/
