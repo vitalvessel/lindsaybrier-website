@@ -1,11 +1,10 @@
 ---
-// The homepage, dusk to dawn (canvas "Lindsay Brier Website Direction", Main board; PRD amendments §C).
-// Every price comes from facts.yaml. Copy below the hero is pending Lindsay's approval (PRD §15).
-import { Image } from "astro:assets";
+// The homepage (canvas "Lindsay Brier Website Direction", Main board, Dec 10): light and dark versions, the envelope
+// that opens, and the letter shown inline (opening visible, the rest unfolds). Every price comes from facts.yaml.
+import { Image, getImage } from "astro:assets";
+import { getEntry } from "astro:content";
 import Page from "../layouts/Page.astro";
 import BookButton from "../components/BookButton.astro";
-import CallLink from "../components/CallLink.astro";
-import LetterOverlay from "../components/LetterOverlay.astro";
 import NoteCard from "../components/NoteCard.astro";
 import { getNotes, isDraft } from "../lib/notes";
 import testimonials from "../data/testimonials.json";
@@ -13,56 +12,101 @@ import { getFacts, usd } from "../lib/facts";
 import { organization, website } from "../lib/schema";
 import "../styles/home.css";
 
-import flow from "../assets/art/flow-full.png";
-import spine from "../assets/art/spine-full.png";
-import flowM from "../assets/art/flow-m.png";
-import spineM from "../assets/art/spine-m.png";
+import flowLightSrc from "../assets/art/flow-light.png";
+import flowDarkSrc from "../assets/art/flow-dark.png";
+import spineLightSrc from "../assets/art/spine-light.png";
+import spineDarkSrc from "../assets/art/spine-dark.png";
+import flowLightMSrc from "../assets/art/flow-light-m.png";
+import flowDarkMSrc from "../assets/art/flow-dark-m.png";
+import spineLightMSrc from "../assets/art/spine-light-m.png";
+import spineDarkMSrc from "../assets/art/spine-dark-m.png";
 import sprigA from "../assets/art/sprig-a.png";
 import sprigB from "../assets/art/sprig-b.png";
 import btnWash from "../assets/art/btn-wash.png";
-import envelope from "../assets/art/envelope-closed.png";
+import envClosed from "../assets/art/envelope-closed.png";
+import envOpen from "../assets/art/envelope-open.png";
+import envFront from "../assets/art/envelope-open-front.png";
 import seal from "../assets/art/wax-seal.png";
+import bouquet from "../assets/art/letter-bouquet.png";
+import bloomLightSrc from "../assets/art/bloom-light.png";
+import bloomDarkSrc from "../assets/art/bloom-dark.png";
+import dividerLightSrc from "../assets/art/divider-lavender.png";
+import dividerDarkSrc from "../assets/art/divider-lavender.png";
 import roomAdjust from "../assets/photos/room-adjust.jpg";
 import portrait from "../assets/photos/lindsay-portrait.jpg";
-import signature from "../assets/photos/signature-walnut.png";
+import signatureWalnut from "../assets/photos/signature-walnut.png";
+import signatureCream from "../assets/photos/signature-cream.png";
 import womenArt from "../assets/photos/women-season.jpg";
 import familiesArt from "../assets/photos/families.jpg";
 
 const facts = await getFacts();
 const label = (p: (typeof facts.prices)[number]) => (p.minutes ? `${p.label} · ${p.minutes} min` : p.label);
 const childFirst = facts.prices.find((p) => p.id === "first-child");
+const areas = new Intl.ListFormat("en-US", { type: "conjunction" }).format(facts.cities.map((c) => c.name));
 const notes = (await getNotes()).slice(0, 3);
 const quotes: { quote: string; name: string; context?: string }[] = testimonials.quotes;
+const letterEntry = await getEntry("letter", "letter");
+const letter = letterEntry!.data;
+const [firstCard, ...laterCards] = letter.cards;
+// The write-back form shows only once an endpoint exists (see LBDC Letter Ritual Kit); the listen button only once
+// the recording is in public/audio/.
+const replyEndpoint = import.meta.env.PUBLIC_REPLY_ENDPOINT as string | undefined;
+const readingUrl = import.meta.env.PUBLIC_LETTER_READING as string | undefined;
 const questions = [
 	{ q: "Do I have to keep coming back?", a: "No. Every recommendation says when we'll reassess, and you book each visit yourself." },
 	{ q: "Will it crack?", a: "Sometimes a joint makes a sound. It's gas releasing, and it isn't the point. Gentle and specific is." },
 	{ q: "Do you take insurance?", a: facts.payment },
 ];
+
+// Theme art as CSS variables, so a visitor downloads only the version they see
+const art = async (src: ImageMetadata, width: number) => (await getImage({ src, format: "webp", width, quality: 78 })).src;
+const vars = {
+	light: {
+		flow: await art(flowLightSrc, 1400),
+		spine: await art(spineLightSrc, 1400),
+		flowM: await art(flowLightMSrc, 800),
+		spineM: await art(spineLightMSrc, 800),
+		bloom: await art(bloomLightSrc, 900),
+		divider: await art(dividerLightSrc, 1400),
+	},
+	dark: {
+		flow: await art(flowDarkSrc, 1400),
+		spine: await art(spineDarkSrc, 1400),
+		flowM: await art(flowDarkMSrc, 800),
+		spineM: await art(spineDarkMSrc, 800),
+		bloom: await art(bloomDarkSrc, 900),
+		divider: await art(dividerDarkSrc, 1400),
+	},
+};
+const decl = (v: typeof vars.light) => `--art-flow:url(${v.flow});--art-spine:url(${v.spine});--art-flow-m:url(${v.flowM});--art-spine-m:url(${v.spineM});--art-bloom:url(${v.bloom});--art-divider:url(${v.divider})`;
+const artCss = `:root{${decl(vars.light)}}:root[data-theme="dark"]{${decl(vars.dark)}}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){${decl(vars.dark)}}}`;
+const arrow = `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m0 0-6-6m6 6-6 6"></path></svg>`;
 ---
 
 <Page
 	title="Holistic Chiropractor in North Atlanta | Lindsay Brier, D.C."
-	description="Feel more like your true self. Thoughtful, personalized chiropractic care with Lindsay Brier, D.C., explained before every step. Book your first visit."
+	description="Gentle, low-force chiropractic with Lindsay Brier, D.C., in North Atlanta, Georgia. We start with a conversation, and you'll know what I'm doing before I do it."
 	endCta={false}
-	headerTone="dusk"
 	jsonLd={[website(facts), organization(facts)]}
 >
+	<style slot="head" set:html={artCss}></style>
 	<div class="home">
-		<!-- DUSK: hero and letter -->
-		<div class="deep dusk">
+		<!-- TOP: hero and letter -->
+		<div class="top">
+			<div class="edge" aria-hidden="true"></div>
 			<div class="grain" aria-hidden="true"></div>
-			<div class="wash wash--a" aria-hidden="true"></div>
-			<div class="wash wash--b" aria-hidden="true"></div>
-			<div class="wash wash--c" aria-hidden="true"></div>
+			<div class="wash w1" aria-hidden="true"></div>
+			<div class="wash w2" aria-hidden="true"></div>
+			<div class="wash w3" aria-hidden="true"></div>
 
 			<div class="stage">
 				<div class="stage-art" aria-hidden="true">
-					<Image class="stage-art__flow" src={flow} alt="" widths={[800, 1200]} sizes="78vw" loading="eager" fetchpriority="high" />
-					<Image class="stage-art__spine" src={spine} alt="" widths={[800, 1200]} sizes="78vw" loading="eager" data-reveal="ink" />
+					<div class="stage-art__flow"></div>
+					<div class="stage-art__spine" data-reveal="ink"></div>
 				</div>
 				<div class="stage-art-m" aria-hidden="true">
-					<Image class="stage-art__flow" src={flowM} alt="" widths={[400, 700]} sizes="80vw" loading="eager" fetchpriority="high" />
-					<Image class="stage-art__spine" src={spineM} alt="" widths={[400, 700]} sizes="80vw" loading="eager" data-reveal="ink" />
+					<div class="stage-art__flow"></div>
+					<div class="stage-art__spine" data-reveal="ink"></div>
 				</div>
 				<Image class="sprig sprig-a" src={sprigA} alt="" widths={[200, 400]} sizes="200px" aria-hidden="true" data-reveal="fade" />
 				<Image class="sprig sprig-b" src={sprigB} alt="" widths={[300, 600]} sizes="290px" aria-hidden="true" data-reveal="fade" />
@@ -70,10 +114,7 @@ const questions = [
 				<section class="wrap hero" aria-labelledby="hero-title">
 					<div class="hero__text">
 						<h1 id="hero-title" data-reveal="words">Feel More Like Your True Self.</h1>
-						<p class="hero__sub">
-							Your healing journey is uniquely yours. Discover thoughtful, personalized chiropractic care that supports your movement, recovery, and
-							well-being, with an approach centered on you.
-						</p>
+						<p class="hero__sub">Gentle, low-force chiropractic for people who are done being rushed through a visit. We start with a conversation, and you'll know what I'm doing before I do it.</p>
 						<div class="btn-wrap">
 							<Image class="btn-wrap__wash" src={btnWash} alt="" widths={[400, 800]} sizes="420px" aria-hidden="true" />
 							<BookButton />
@@ -81,84 +122,138 @@ const questions = [
 					</div>
 				</section>
 
-				<section class="wrap letter-teaser" aria-labelledby="letter-title">
-					<div class="letter-teaser__head">
-						<span class="letter-rule" aria-hidden="true"></span>
+				<section class="wrap letter-grid" aria-labelledby="letter-title">
+					<div class="letter-grid__text">
 						<h2 id="letter-title" data-reveal="words">A love letter to my future practice member</h2>
-						<span class="letter-rule" aria-hidden="true"></span>
+						<a class="letter-link" href="#letter" data-letter-read>Read the Letter <Fragment set:html={arrow} /></a>
 					</div>
-					<a class="letter-teaser__link" href="/letter" data-letter-open>
-						Read the Letter
-						<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m0 0-6-6m6 6-6 6"></path></svg>
-					</a>
-					<a class="env" href="/letter" data-letter-open aria-label="Open the letter">
-						<Image class="env__paper" src={envelope} alt="" widths={[460, 900]} sizes="(max-width: 47.5rem) 320px, 460px" />
-						<Image class="env__seal" src={seal} alt="" widths={[160, 300]} sizes="120px" />
-					</a>
+					<div class="letter-grid__env">
+						<div class="env" data-env>
+							<div class="env-tilt" data-env-tilt>
+								<div class="env-pool a" aria-hidden="true"></div>
+								<div class="env-pool c" aria-hidden="true"></div>
+								<Image class="env-open back" src={envOpen} alt="" widths={[460, 900]} sizes="(max-width: 47.5rem) 320px, 440px" aria-hidden="true" />
+								<Image class="env-closed" src={envClosed} alt="" widths={[460, 900]} sizes="(max-width: 47.5rem) 320px, 460px" aria-hidden="true" />
+								<div class="env-clip">
+									<article class="lcard" aria-hidden="true" data-env-card>
+										<p class="salute">{letter.salutation}</p>
+										<p class="first">{firstCard[0]}</p>
+										<a href="#letter" tabindex="-1" data-letter-read>Read the whole letter →</a>
+									</article>
+								</div>
+								<Image class="env-open front" src={envFront} alt="" widths={[460, 900]} sizes="(max-width: 47.5rem) 320px, 440px" aria-hidden="true" />
+								<Image class="env-seal" src={seal} alt="" widths={[160, 300]} sizes="120px" aria-hidden="true" />
+								<button class="env-hit" type="button" aria-expanded="false" aria-label="Open the letter" data-env-toggle></button>
+							</div>
+						</div>
+					</div>
+				</section>
+
+				<section id="letter" class="wrap letter-inline" aria-label="A letter from Lindsay">
+					<article id="letter-sheet" class="sheet is-folded" data-sheet>
+						<Image class="sheet__bouquet" src={bouquet} alt="" widths={[200, 400]} sizes="(max-width: 47.5rem) 110px, 200px" aria-hidden="true" />
+						<p class="salute">{letter.salutation}</p>
+						{
+							readingUrl && (
+								<p class="listen-line">
+									<button class="listen" type="button" aria-pressed="false" data-listen>
+										<span class="listen__dot" aria-hidden="true">
+											<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z" /></svg>
+										</span>
+										Hear Lindsay read it
+									</button>
+									<audio preload="none" src={readingUrl} data-listen-audio />
+								</p>
+							)
+						}
+						{firstCard.map((p) => <p>{p}</p>)}
+						{laterCards.map((card) => card.map((p) => <p>{p}</p>))}
+						<p class="sign">{letter.signoff}<br />{letter.signature}</p>
+						<BookButton class="sheet__cta" />
+						{
+							replyEndpoint && (
+								<form class="reply" data-reply action={replyEndpoint} method="post">
+									<p class="reply-q">
+										P.S. I'd love to hear your answer.<span class="reply-big">What makes you feel alive?</span>
+									</p>
+									<label>
+										Your answer<textarea name="answer" rows="3" required maxlength="2000" />
+									</label>
+									<div class="reply-row">
+										<label>
+											First name<input name="name" type="text" autocomplete="given-name" maxlength="80" />
+										</label>
+										<label>
+											Email, so I can write back<input name="email" type="email" autocomplete="email" required maxlength="200" />
+										</label>
+									</div>
+									<input class="visually-hidden" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
+									<p class="reply-note">I read every reply myself. Please save health details for our visit.</p>
+									<button class="btn" type="submit">Send to Lindsay</button>
+									<p class="reply-thanks" hidden data-reply-thanks>Thank you for writing back. I'll read it myself.</p>
+								</form>
+							)
+						}
+					</article>
+					<button class="btn unfold" type="button" aria-expanded="false" aria-controls="letter-sheet" data-unfold>
+						Keep reading
+						<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m0 0-6-6m6 6 6-6"></path></svg>
+					</button>
 				</section>
 			</div>
 		</div>
 
-		<!-- EARLY LIGHT: in the room -->
-		<section id="in-the-room" class="deep room section" aria-labelledby="room-title">
-			<div class="wrap two room__grid">
-				<div class="room__photo" data-reveal="fade">
+		<!-- IN THE ROOM -->
+		<section id="in-the-room" class="section band" aria-labelledby="room-title">
+			<div class="wrap two room">
+				<div class="room__photo pooled" data-reveal="fade">
 					<Image src={roomAdjust} alt="Dr. Lindsay Brier, D.C., gently assessing a practice member on the table in a sunlit room" widths={[400, 692]} sizes="(max-width: 47.5rem) 92vw, 40vw" />
 				</div>
 				<div class="stack">
 					<p class="eyebrow">In the room</p>
-					<h2 id="room-title" class="h2xl" data-reveal="words">I listen first. Then I look at how you're holding yourself.</h2>
-					<p class="lead">
-						A visit with me is slow on purpose. We talk about what's bringing you in. I assess how you're moving and where you're braced. When
-						chiropractic care is appropriate, I use gentle, specific adjustments and explain each one before I make it. You can say stop at any
-						point.
-					</p>
+					<h2 id="room-title" class="h2xl" data-reveal="words">Most of the first visit is listening, and the rest is watching how you move.</h2>
+					<p class="lead">We talk about what brought you in. Then I look at how you carry yourself and where you're bracing. If chiropractic care makes sense for you, the adjustments are light and specific, and you can ask me to stop at any point.</p>
 					<div class="two room__notes">
 						<div>
 							<p class="eyebrow">Who I work with</p>
-							<p>Adults who want each step explained. Women whose lives are changing. Children, with a parent in the room.</p>
+							<p class="muted">Adults who like to understand their own care. Women in the middle of a big life change. Kids, always with a parent beside them.</p>
 						</div>
 						<div>
 							<p class="eyebrow">The limits of my care</p>
-							<p>Chiropractic works alongside your medical care. If I find something that needs a physician, I'll say so plainly.</p>
+							<p class="muted">Chiropractic works alongside your medical care. If I find something that needs a physician, I'll say so plainly.</p>
 						</div>
 					</div>
 				</div>
 			</div>
 		</section>
 
-		<!-- SUNRISE BAND (CSS stand-in until the watercolor band lands) -->
-		<div class="horizon" aria-hidden="true"><div class="horizon__glow"></div><div class="horizon__line"></div></div>
-
-		<!-- DAWN -->
-		<div class="dawn">
-			<div class="grain grain--dawn" aria-hidden="true"></div>
+		<div class="body">
+			<div class="grain" aria-hidden="true"></div>
 
 			<section class="section believe" aria-labelledby="believe-title">
-				<div class="wash wash--lilac" aria-hidden="true"></div>
+				<div class="wash wa" aria-hidden="true"></div>
+				<div class="bloom" aria-hidden="true"></div>
 				<div class="wrap wrap--narrow">
 					<p class="eyebrow">What I believe</p>
-					<h2 id="believe-title" class="believe__title" data-reveal="words">Your body already knows how to heal. My job is to help it remember.</h2>
-					<p class="believe__body">
-						You've been taught to look outside yourself for answers about your body. I believe the answers start with noticing. My work is to help
-						you reconnect with your own ability to notice, respond, adapt, and trust what your body is telling you, so you feel more like yourself in
-						your own life.
-					</p>
-					<p class="scope">Chiropractic works alongside your medical care. If I find something that needs a physician, I'll say so plainly.</p>
+					<h2 id="believe-title" class="believe__title" data-reveal="words">Most people come in after years of pushing through. I'd rather help you notice sooner.</h2>
+					<p class="believe__body">A lot of the people I see have spent years treating their body like a problem to manage. My work starts somewhere quieter, with paying attention to what you feel and when you feel it, so the next decision about your health is one you make with your own information.</p>
 				</div>
 			</section>
 
-			<section id="first-visit" class="section" aria-labelledby="first-title">
+			<section id="first-visit" class="section band" aria-labelledby="first-title">
 				<div class="wrap two first">
 					<div class="stack">
 						<p class="eyebrow">Your first visit</p>
-						<h2 id="first-title" class="h2xl" data-reveal="words">Fifty minutes. Then you decide.</h2>
+						<h2 id="first-title" class="h2xl" data-reveal="words">Your first visit is fifty minutes, with no care plan to sign.</h2>
 						<ol class="first__steps">
 							<li>Book your first visit online.</li>
 							<li>We talk, I assess, and if care is appropriate, we begin. You leave with one thing to notice at home.</li>
 							<li>After that, you book each visit yourself, when you choose.</li>
 						</ol>
-						<div><BookButton /><CallLink /></div>
+						<div class="btn-wrap btn-wrap--flip">
+							<Image class="btn-wrap__wash" src={btnWash} alt="" widths={[400, 800]} sizes="420px" aria-hidden="true" />
+							<BookButton />
+						</div>
 					</div>
 					<div class="first__prices">
 						<p class="eyebrow">Care is paid visit by visit</p>
@@ -175,51 +270,52 @@ const questions = [
 								}
 							</tbody>
 						</table>
-						<p class="muted">HSA and FSA cards work. No insurance billing, no superbills.</p>
+						<p class="muted small-note">HSA and FSA cards work. No insurance billing, no superbills.</p>
+						<p class="muted small-note">Visits are across {facts.region}, in {areas}. You get the address when you book.</p>
 					</div>
 				</div>
 			</section>
 
+			<div class="divider" aria-hidden="true"></div>
 			<section class="section" aria-label="Who I care for">
 				<div class="wrap two audiences">
 					<article class="audience">
 						<div class="vignette"><Image src={womenArt} alt="Watercolor of a woman seen from behind, looking over a misty river valley at sunrise" widths={[600, 1200]} sizes="(max-width: 47.5rem) 100vw, 46vw" /></div>
 						<p class="eyebrow">For women whose lives are changing</p>
-						<h3>You hold everyone up. This hour is yours.</h3>
-						<p class="muted">Care for the season you're in, with a small first cohort beginning together.</p>
+						<h3>An hour that's only about you.</h3>
+						<p class="muted">I'm starting a small group of women who begin care together, each with their own visits and a few optional gatherings.</p>
 						<a class="more" href="/offerings#women">About the cohort →</a>
 					</article>
 					<article class="audience">
-						<div class="vignette"><Image src={familiesArt} alt="Watercolor of a parent and young child walking hand in hand along a riverside path at sunrise" widths={[600, 1200]} sizes="(max-width: 47.5rem) 100vw, 46vw" /></div>
+						<div class="vignette"><Image src={familiesArt} alt="Watercolor of a family seen from behind at sunrise, a mother carrying a baby, two small children holding hands, and a father in a cowboy hat, walking toward a river valley" widths={[600, 1200]} sizes="(max-width: 47.5rem) 100vw, 46vw" /></div>
 						<p class="eyebrow">Families</p>
-						<h3>You stay in the room. Every step, explained first.</h3>
-						<p class="muted">A child's first visit is {childFirst?.minutes} minutes, {childFirst && usd(childFirst.usd)}, and nothing happens without your consent.</p>
+						<h3>You stay in the room the whole time.</h3>
+						<p class="muted">A child's first visit is {childFirst && usd(childFirst.usd)}, and nothing happens without your consent.</p>
 						<a class="more" href="/offerings#families">How family visits work →</a>
 					</article>
 				</div>
 			</section>
 
-			<section class="section" aria-labelledby="about-title">
+			<section class="section band" aria-labelledby="about-title">
 				<div class="wrap two about">
 					<div class="stack">
 						<p class="eyebrow">About Lindsay</p>
-						<h2 id="about-title" class="h2xl" data-reveal="words">I'm Lindsay. I explain every step before I take it.</h2>
-						<p class="lead muted">
-							I'm a licensed chiropractor in Georgia. Before North Atlanta, I practiced in {facts.previously}. In the room you'll always know what I
-							found, what I'm doing, and why.
-						</p>
-						<Image class="about__signature" src={signature} alt="Lindsay Brier, Doctor of Chiropractic (signature)" widths={[300, 600]} sizes="300px" />
+						<h2 id="about-title" class="h2xl" data-reveal="words">I'm Lindsay, and I practice tonal chiropractic.</h2>
+						<p class="lead muted">I'm licensed in Georgia, and my contacts are light and precise. They follow the tension your body is already holding, so most visits feel quieter than people expect.</p>
+						<p class="lead muted">My training draws on several tonal traditions: NetworkSpinal, the MLS adjusting model taught by Dr. Arno Burnier, BioGeometric Integration (BGI), and Pneuma. Each one shapes how I listen with my hands and how I decide what comes next.</p>
+						<Image class="about__signature only-light" src={signatureWalnut} alt="Lindsay Brier, Doctor of Chiropractic (signature)" widths={[300, 600]} sizes="300px" />
+						<Image class="about__signature only-dark" src={signatureCream} alt="Lindsay Brier, Doctor of Chiropractic (signature)" widths={[300, 600]} sizes="300px" />
 					</div>
 					<div class="about__portrait" data-reveal="fade">
-						<div class="wash wash--lilac-sm" aria-hidden="true"></div>
-						<Image src={portrait} alt="Portrait of Dr. Lindsay Brier, D.C." widths={[400, 800]} sizes="(max-width: 47.5rem) 92vw, 36vw" />
+						<div class="wash wa" aria-hidden="true"></div>
+						<Image class="pooled" src={portrait} alt="Portrait of Dr. Lindsay Brier, D.C." widths={[400, 800]} sizes="(max-width: 47.5rem) 92vw, 36vw" />
 					</div>
 				</div>
 			</section>
 
 			{
 				quotes.length > 0 && (
-					<section class="section band-soft" aria-labelledby="kind-words-title">
+					<section class="section band" aria-labelledby="kind-words-title">
 						<div class="wrap">
 							<p class="eyebrow">In their words</p>
 							<h2 id="kind-words-title" class="h2xl">What practice members say.</h2>
@@ -239,6 +335,7 @@ const questions = [
 				)
 			}
 
+			<div class="divider divider--flip" aria-hidden="true"></div>
 			<section id="questions" class="section" aria-labelledby="questions-title">
 				<div class="wrap wrap--narrow">
 					<p class="eyebrow">Questions</p>
@@ -259,7 +356,8 @@ const questions = [
 
 			{
 				notes.length > 0 && (
-					<section class="section" aria-labelledby="notes-title">
+					<section class="section band has-sprig" aria-labelledby="notes-title">
+						<Image class="margin-sprig margin-sprig--notes" src={sprigB} alt="" widths={[220, 440]} sizes="220px" aria-hidden="true" />
 						<div class="wrap">
 							<p class="eyebrow">Field Notes</p>
 							<h2 id="notes-title" class="h2xl">Read before you book.</h2>
@@ -275,16 +373,23 @@ const questions = [
 				)
 			}
 
-			<section class="final" aria-labelledby="final-title">
-				<Image class="final__flow" src={flow} alt="" widths={[800, 1200]} sizes="60vw" aria-hidden="true" />
+			<section class="final has-sprig" aria-labelledby="final-title">
+				<div class="final__flow" aria-hidden="true"></div>
+				<Image class="margin-sprig margin-sprig--final" src={sprigA} alt="" widths={[160, 320]} sizes="160px" aria-hidden="true" />
 				<div class="wrap stack">
-					<h2 id="final-title" class="h2xl final__title" data-reveal="words">It's a Tuesday a few months from now, and you stand up without thinking about it.</h2>
-					<div><BookButton /></div>
+					<h2 id="final-title" class="h2xl final__title" data-reveal="words">If you've been carrying this for a while, bring it in and we'll start there.</h2>
+					<p class="lead muted final__sub">Tell me what's going on, and we'll work out together what makes sense for you.</p>
+					<div class="btn-wrap btn-wrap--down">
+						<Image class="btn-wrap__wash" src={btnWash} alt="" widths={[400, 800]} sizes="420px" aria-hidden="true" />
+						<BookButton />
+					</div>
 					<p class="footer-line" data-reveal="words">Feel more like yourself.</p>
 				</div>
 			</section>
 		</div>
 	</div>
 
-	<LetterOverlay />
+	<script>
+		import "../scripts/envelope.js";
+	</script>
 </Page>

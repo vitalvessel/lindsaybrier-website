@@ -24,9 +24,8 @@ export function website(facts: Facts): Node {
 	return { "@type": "WebSite", "@id": ids(facts).website, url: `${facts.site}/`, name: facts.name, publisher: { "@id": ids(facts).org }, inLanguage: "en-US" };
 }
 
-// Each city is a Place inside its city, with no address until a host's written OK (§21)
+// Each area is a named Place only: no address until a host's written OK (§21)
 export function organization(facts: Facts): Node {
-	const cities = facts.cities.map((c) => c.name).join(" and ");
 	return {
 		"@type": "MedicalOrganization",
 		"@id": ids(facts).org,
@@ -35,12 +34,8 @@ export function organization(facts: Facts): Node {
 		logo: `${facts.site}/logo.png`,
 		email: facts.email,
 		founder: { "@id": ids(facts).lindsay },
-		location: facts.cities.map((city) => ({
-			"@type": "Place",
-			name: city.name,
-			containedInPlace: { "@type": "City", name: `${city.locality}, ${city.region}` },
-		})),
-		description: `Gentle, attentive chiropractic care, tailored to you, in ${cities}. ${facts.brandLine}`,
+		location: facts.cities.map((city) => ({ "@type": "Place", name: `${city.name}, ${city.region}` })),
+		description: `Gentle, attentive chiropractic care, tailored to you, in ${facts.region}, Georgia. ${facts.brandLine}`,
 		...sameAs(facts),
 	};
 }

@@ -30,7 +30,7 @@ body {
   line-height: 1.6;
 }
 
-h1, h2, h3 { color: var(--heading); margin: 0 0 var(--space-2); text-wrap: balance; }
+h1, h2, h3 { color: var(--heading); margin: 0 0 var(--space-2); text-wrap: balance; font-variation-settings: "SOFT" 50; }
 h1 { font: 400 var(--step-4)/1.05 var(--font-display); letter-spacing: -0.015em; }
 h2 { font: 400 var(--step-3)/1.15 var(--font-display); }
 h3 { font: 400 var(--step-2)/1.25 var(--font-display); }
@@ -54,8 +54,9 @@ img { display: block; max-width: 100%; height: auto; }
   min-height: 56px;
   padding: 0 1.75rem;
   border: 1px solid transparent;
-  border-radius: var(--radius);
+  border-radius: 18px;
   background: var(--action);
+  box-shadow: var(--action-edge);
   color: var(--on-action);
   font: 600 1.0625rem/1.2 var(--font-text);
   text-decoration: none;

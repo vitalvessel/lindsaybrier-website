@@ -38,16 +38,16 @@ const facts = defineCollection({
 		school: z.string().nullable(),
 		gradYear: z.number().int().min(1960).max(2100).nullable(),
 		previously: z.string().min(1),
+		region: z.string().min(1),
 		cities: z
 			.array(
 				z.object({
 					name: z.string().min(1),
-					locality: z.string().min(1),
 					region: z.literal("GA"),
 					days: z.string().nullable(),
 				}),
 			)
-			.length(2),
+			.min(1),
 		prices: z
 			.array(
 				z.object({
