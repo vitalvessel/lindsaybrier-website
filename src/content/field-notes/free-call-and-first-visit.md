@@ -1,10 +1,10 @@
 ---
-title: "What happens on the free call and first visit"
-description: "What the free 15-minute video call covers, how your first visit is booked in Jane, and what happens in the room, step by step."
+title: "What happens at your first visit"
+description: "How your first visit is booked in Jane, what happens in the room step by step, and where the optional free call fits."
 pillar: /first-visit
 order: 1
 published: 2026-10-03
-reviewed: 2026-10-03
+reviewed: 2026-12-10
 approved: null
 sources:
   - title: 'National Center for Complementary and Integrative Health. "Chiropractic: In Depth."'
@@ -13,32 +13,24 @@ sources:
     url: https://pubmed.ncbi.nlm.nih.gov/22375967/
 ---
 
-Every new practice member starts the same way, with a free 15-minute video call. Here is what happens from there, step by step.
+Here's your first visit with me, from booking to walking back out the door.
 
-## The call
+## Booking
 
-You pick a time on the [booking calendar](/book). The booking form asks what's bringing you here and how you found me. It has no box for health details, so your health history stays out of the booking system.
-
-On the call, we talk about what's bringing you in and how I work, and you can ask anything. I ask one health question: is a physician treating anything now? Your full history waits for the first visit.
-
-## After the call
-
-If we both decide to continue, I'll send you a personal link right after the call to book your first visit in Jane, the secure booking and records system I use. In Jane, you fill in your intake form and add a card on file.
-
-If either of us decides chiropractic care isn't the right next step, the call ends there, and it costs nothing.
+You book your first visit in [Jane](/book), the secure booking and records system I use. Before you come in, you fill in an intake form and add a card on file. If you'd rather ask a few questions before you book, a free 15-minute call is there for that too.
 
 ## In the room
 
-1. We go through your health history together.
-2. I assess how you're holding and moving.
-3. I tell you what I found, in plain words, and what I'd suggest.
-4. When chiropractic care is appropriate and you agree, I use gentle adjustments and explain each one before I make it. You can say stop at any point.
-5. You leave with a plain account of what I found.
+1. We go through your health history together, including whether a physician is treating anything now.
+2. I watch how you move and where you're holding tension.
+3. I tell you what I found and what I'd suggest.
+4. If chiropractic care makes sense and you agree, the adjustments are light and specific, and I talk you through each one first.
+5. You leave knowing what I found, with one thing to notice at home.
 
-For a child, a parent stays in the room for the whole visit. Visit lengths and prices are on the [first visit](/first-visit) page.
+For a child, a parent stays in the room the whole time. Visit lengths and prices are on the [first visit](/first-visit) page.
 
 ## Why it works this way
 
-The National Institutes of Health describes chiropractic visits in similar terms, starting with a detailed health history and an examination. The order matters to me because you get the information before you decide anything. Health researchers call this shared decision making. The clinician explains the options, with their risks and benefits, and you weigh them against what matters to you.
+The National Institutes of Health describes a chiropractic visit the same way, starting with a detailed health history and an exam. I keep that order because you get the information before you decide anything.
 
-After your first visit, care is booked visit by visit at the published prices, and you book each visit yourself in Jane. You decide.
+After the first visit, you book each visit yourself, when you choose.

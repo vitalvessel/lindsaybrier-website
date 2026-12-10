@@ -4,7 +4,7 @@ description: "What the sound a joint can make is, what research shows about it s
 pillar: /care/gentle
 order: 4
 published: 2026-10-03
-reviewed: 2026-10-03
+reviewed: 2026-12-10
 approved: 2026-12-10    # approved for launch Dec 10; Lindsay confirms
 sources:
   - title: 'Kawchuk GN, Fryer J, Jaremko JL, Zeng H, Rowe L, Thompson R. "Real-time visualization of joint cavitation." PLoS One, 2015'
@@ -15,26 +15,18 @@ sources:
     url: https://www.nccih.nih.gov/health/chiropractic-in-depth
 ---
 
-A joint sound can happen during chiropractic care. Here's what the sound is, as far as research can say, and what "gentle" means in my room.
+People often ask about the cracking sound. Here's what it is, as far as research can tell, and how I handle it in my room.
 
 ## What the sound is
 
-Many joints in your spine and limbs sit inside a capsule of fluid. When the surfaces of one of these joints separate quickly, a gas-filled cavity forms in the fluid, and the sound comes with it. In 2015, researchers filmed this happening in finger joints with real-time MRI.
+Many joints in your spine and limbs sit inside a capsule of fluid. When the surfaces of one of these joints separate quickly, a gas-filled cavity forms in the fluid, and the sound comes with it.
 
-## What the evidence shows
+## What research can and can't tell us yet
 
-The 2015 imaging study showed the cavity forming at the moment of the sound, and the cavity was still there afterward.
-
-## What's still being studied
-
-Researchers still debate which part of the process makes the sound. A 2018 study used a mathematical model to argue that the sound comes from part of the cavity collapsing, and the question isn't settled.
+In 2015, researchers filmed this happening in finger joints with real-time MRI. The cavity formed at the moment of the sound and was still there afterward. Which part of the process makes the sound is still debated. A 2018 study used a mathematical model to argue it comes from part of the cavity collapsing, and the question isn't settled.
 
 ## What gentle means in my room
 
-- I explain each step before I take it, and I ask first.
-- Every step happens with your consent.
-- You can decline any step, including one that could make a joint sound.
-- You can say stop at any point, and I stop.
-- You can ask questions at any point, and you'll get a plain answer.
+Most of my work is light, low-force contact. I tell you what I'm about to do before I do it, and nothing happens without your yes. You can turn down any step, including one that might make a joint sound, and you can ask me to stop at any point.
 
 Chiropractic care covers a range of hands-on methods, from stretching and sustained pressure to specific joint manipulation, as the National Institutes of Health describes. We talk through what fits you before anything happens. There's more on consent on the [what gentle means](/care/gentle) page.

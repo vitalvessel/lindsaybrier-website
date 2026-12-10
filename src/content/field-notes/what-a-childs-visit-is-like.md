@@ -4,7 +4,7 @@ description: "A child's chiropractic visit step by step, with a parent in the ro
 pillar: /families
 order: 5
 published: 2026-10-03
-reviewed: 2026-10-03
+reviewed: 2026-12-10
 approved: null
 sources:
   - title: 'Hestbaek L, Stochkendahl MJ. "The evidence base for chiropractic treatment of musculoskeletal conditions in children and adolescents: the emperor''s new suit?" Chiropractic & Osteopathy, 2010'
@@ -17,27 +17,21 @@ Here is a child's visit with me, step by step. A parent stays in the room for th
 
 ## Before the visit
 
-You book a free 15-minute video call and choose "Family care" when you book. You can ask anything, and I ask whether a physician is treating anything now. If we both decide to continue, I'll send you a personal link right after the call to book the first visit in Jane.
+You book your child's first visit in [Jane](/book) and choose "Family care." If you'd like to talk first, a free 15-minute call is available.
 
 ## In the room
 
-1. You stay in the room for the whole visit.
-2. We go through your child's health history together.
-3. I assess how your child is holding and moving.
-4. Before each step, I explain what I'm about to do, to you and to your child in words that fit their age.
-5. Every step happens with your consent, and you can say stop at any point.
-6. You leave with a plain account of what I found.
+1. We go through your child's health history together, including whether a physician is treating anything now.
+2. I watch how your child moves and holds themselves.
+3. Before each step, I explain what I'm about to do, to you and to your child in words that fit their age. Nothing happens without your yes, and you can ask me to stop at any point.
+4. You leave knowing what I found.
 
 Visit lengths and prices for children are on the [families](/families) page.
 
 ## Alongside your pediatrician
 
-Chiropractic care works alongside your child's medical care. Keep your pediatrician for checkups and medical care. If I find something that needs a physician, I'll say so plainly. For anything urgent, call your pediatrician or 911.
+Chiropractic care works alongside your child's medical care. Keep your pediatrician for checkups and medical care, and if I find something that needs a physician, I'll tell you. For anything urgent, call your pediatrician or 911.
 
-## What the evidence shows
+## What research says so far
 
-Research on chiropractic care for children is limited. A 2010 review found very few studies of hands-on care for children's joints and muscles, and it called on the profession to study that care systematically. A 2015 review found that published reports of serious harm after hands-on care for children are rare, and that most of those cases involved a medical problem the child already had.
-
-## What's still being studied
-
-Whether chiropractic care helps children with specific problems is still an open question, and good trials are few. If you ask, I'll tell you what's known and what isn't.
+Research on chiropractic care for children is limited. A 2010 review found very few studies of hands-on care for children's joints and muscles, and it called on the profession to study that care systematically. A 2015 review found that published reports of serious harm after hands-on care for children are rare, and that most of those cases involved a medical problem the child already had. Whether chiropractic care helps children with specific problems is still an open question, and good trials are few. If you ask, I'll tell you what's known and what isn't.
