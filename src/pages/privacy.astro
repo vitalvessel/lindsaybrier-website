@@ -63,6 +63,19 @@ const updated = UPDATED.toLocaleDateString("en-US", { month: "long", day: "numer
 			Georgia's chiropractic rules require.
 		</p>
 
+		{
+			import.meta.env.PUBLIC_REPLY_ENDPOINT && (
+				<>
+					<h2>Writing back to the letter</h2>
+					<p>
+						If you answer the P.S. at the end of Lindsay's letter, your answer, first name and email address are emailed to Lindsay through
+						Resend, an email delivery service. This site doesn't store them. Resend keeps delivery logs for a short time. Lindsay uses your
+						email only to write back to you.
+					</p>
+				</>
+			)
+		}
+
 		<h2>Email</h2>
 		<p>
 			Email sent to {facts.email} is read by Lindsay and kept in the practice mailbox. Please keep health details out of email. You'll talk
