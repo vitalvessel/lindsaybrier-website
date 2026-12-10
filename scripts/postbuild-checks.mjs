@@ -77,12 +77,13 @@ for (const file of files.filter((f) => /\.(html|js|css|xml|json|txt)$/.test(f)))
 // 3. Facts that must be set before launch
 const facts = load(readFileSync(join(ROOT, "src/data/facts.yaml"), "utf8")).find((entry) => entry.id === "practice");
 for (const [label, value] of [
-	["cohortForm.calLink (T03)", facts?.cohortForm?.calLink],
 	["jane.membersUrl (T04)", facts?.jane?.membersUrl],
 	["cancellation (T04)", facts?.cancellation],
 ]) {
 	if (!value) gate(`facts.yaml ${label} is empty`);
 }
+// The cohort application form is optional at launch (Dec 10): the Women page works without it
+if (!facts?.cohortForm?.calLink) warn("facts.yaml cohortForm.calLink (T03) is empty: the Women page shows no application form");
 
 // 4-7. Copy checks on what visitors read
 const BANNED = [

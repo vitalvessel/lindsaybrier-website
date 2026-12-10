@@ -5,7 +5,7 @@ pillar: /care
 order: 3
 published: 2026-10-03
 reviewed: 2026-10-03
-approved: null
+approved: 2026-12-10    # approved for launch Dec 10; Lindsay confirms
 sources:
   - title: "Georgia Board of Chiropractic Examiners. Rule 100-4-.01, Advertising"
     url: https://rules.sos.ga.gov/gac/100-4-.01

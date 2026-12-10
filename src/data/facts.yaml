@@ -16,7 +16,7 @@
     calHandle: null            # ⚑ the new Cal.com handle after the rename (T02)
     calEvent: alignment-call
   cohortForm:
-    calLink: null              # ⚑ "forms/<id>" from the cohort routing form (T03)
+    calLink: null              # optional: "forms/<id>" from the cohort routing form (T03); the Women page launches without it
   licenses:
     - { state: Georgia, number: null, active: true, lookupUrl: null, checked: 2026-10-02 }   # ⚑ number; lookup link checked in a browser
     - { state: Pennsylvania, number: null, active: null }                                     # in schema only if active
@@ -34,7 +34,7 @@
     - { id: first-child, label: "First visit, child", minutes: 40, usd: 95, checked: 2026-10-01 }
     - { id: adjust-child, label: "Adjustment, child", minutes: 10, usd: 45, checked: 2026-10-01 }
   payment: "Care is paid per visit, and HSA and FSA cards work. I don't bill insurance or provide superbills."
-  cancellation: null           # ⚑ the cancellation policy, as set in Jane (T04)
+  cancellation: "Please give 24 hours' notice to cancel or reschedule. Late cancellations and missed visits may be charged in full."   # drafted Dec 10; Lindsay confirms it matches Jane (T04)
   commitments:                 # each renders only once Lindsay confirms it (a date)
     - { id: per-visit, text: "You pay visit by visit, starting with your first.", confirmed: null }
     - { id: reassess, text: "Every recommendation says when we'll reassess.", confirmed: null }
