@@ -51,14 +51,14 @@ const facts = defineCollection({
 		prices: z
 			.array(
 				z.object({
-					id: z.enum(["first-adult", "adjust-adult", "first-child", "adjust-child"]),
+					id: z.enum(["first-adult", "adjust-adult", "adjust-adult-quick", "first-child", "adjust-child", "adjust-student"]),
 					label: z.string().min(1),
-					minutes: z.number().int().positive(),
+					minutes: z.number().int().positive().nullable(), // null: Jane lists no length
 					usd: z.number().int().positive(),
 					checked: date,
 				}),
 			)
-			.length(4)
+			.length(6)
 			.refine(uniqueIds, "price ids must be unique"),
 		payment: z.string().min(1),
 		cancellation: z.string().min(1).nullable(),

@@ -1,5 +1,5 @@
 ---
-// Prices with the date they were last checked against Jane (blueprint §16, §22). All four unless `ids` narrows them.
+// Prices with the date they were last checked against Jane (blueprint §16, §22). All of them unless `ids` narrows them.
 import { getFacts, usd, type PriceId } from "../lib/facts";
 
 interface Props {
@@ -23,7 +23,7 @@ const checked = oldestCheck.toLocaleDateString("en-US", { month: "long", day: "n
 				prices.map((p) => (
 					<tr>
 						<th scope="row">{p.label}</th>
-						<td>{p.minutes} min</td>
+						<td>{p.minutes ? `${p.minutes} min` : ""}</td>
 						<td>{usd(p.usd)}</td>
 					</tr>
 				))

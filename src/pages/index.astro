@@ -26,7 +26,7 @@ import womenArt from "../assets/photos/women-season.jpg";
 import familiesArt from "../assets/photos/families.jpg";
 
 const facts = await getFacts();
-const label = (p: (typeof facts.prices)[number]) => `${p.label} · ${p.minutes} min`;
+const label = (p: (typeof facts.prices)[number]) => (p.minutes ? `${p.label} · ${p.minutes} min` : p.label);
 const childFirst = facts.prices.find((p) => p.id === "first-child");
 const questions = [
 	{ q: "Do I have to keep coming back?", a: "No. Every recommendation says when we'll reassess, and you book each visit yourself." },
