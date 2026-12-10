@@ -2,6 +2,9 @@
 //   "words": the heading's words rise in one by one
 //   "ink":   art draws in with a left-to-right wipe
 //   "fade":  a 12px rise and fade
+//   "paint": watercolor art paints in behind a soft edge; data-paint sets the direction (down, up, right)
+//   "grow":  a flourish unfurls from its stem
+// data-watch="parent" reveals an element when its parent comes into view (for art layered in one box).
 // Everything shows immediately under prefers-reduced-motion or without IntersectionObserver.
 const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const targets = [...document.querySelectorAll("[data-reveal]")];
@@ -51,7 +54,8 @@ if (reduce || !("IntersectionObserver" in window)) {
 		{ rootMargin: "0px 0px -10% 0px", threshold: 0.15 },
 	);
 	for (const el of targets) {
-		const watched = el.dataset.reveal === "ink" && el.parentElement ? el.parentElement : el;
+		const byParent = el.dataset.reveal === "ink" || el.dataset.watch === "parent";
+		const watched = byParent && el.parentElement ? el.parentElement : el;
 		if (!revealOf.has(watched)) revealOf.set(watched, []);
 		revealOf.get(watched).push(el);
 		io.observe(watched);

@@ -284,6 +284,26 @@ main:focus { outline: none; }
 .js-reveal [data-reveal="fade"].is-in { opacity: 1; translate: 0 0; }
 .js-reveal [data-reveal="ink"] { clip-path: inset(100% 0 0 0); transition: clip-path 2.2s cubic-bezier(.45,.05,.25,1) .2s; }
 .js-reveal [data-reveal="ink"].is-in { clip-path: inset(0 0 0 0); }
+/* paint: a soft-edged wipe, like a wash spreading across the paper */
+.js-reveal [data-reveal="paint"] { -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  transition: -webkit-mask-position var(--paint-dur, 3s) cubic-bezier(.35, 0, .25, 1) var(--paint-delay, .1s), mask-position var(--paint-dur, 3s) cubic-bezier(.35, 0, .25, 1) var(--paint-delay, .1s); }
+.js-reveal [data-paint="down"] { -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent 60%); mask-image: linear-gradient(to bottom, #000 40%, transparent 60%); -webkit-mask-size: 100% 250%; mask-size: 100% 250%; -webkit-mask-position: 0 100%; mask-position: 0 100%; }
+.js-reveal [data-paint="down"].is-in { -webkit-mask-position: 0 0; mask-position: 0 0; }
+.js-reveal [data-paint="up"] { -webkit-mask-image: linear-gradient(to top, #000 40%, transparent 60%); mask-image: linear-gradient(to top, #000 40%, transparent 60%); -webkit-mask-size: 100% 250%; mask-size: 100% 250%; -webkit-mask-position: 0 0; mask-position: 0 0; }
+.js-reveal [data-paint="up"].is-in { -webkit-mask-position: 0 100%; mask-position: 0 100%; }
+.js-reveal [data-paint="right"] { -webkit-mask-image: linear-gradient(to right, #000 40%, transparent 60%); mask-image: linear-gradient(to right, #000 40%, transparent 60%); -webkit-mask-size: 250% 100%; mask-size: 250% 100%; -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+.js-reveal [data-paint="right"].is-in { -webkit-mask-position: 0 0; mask-position: 0 0; }
+/* grow: a flourish unfurls from its stem (scale and rotate, so the element's own transform stays as placed) */
+.js-reveal [data-reveal="grow"] { opacity: 0; scale: .72; rotate: -9deg; transform-origin: 50% 100%;
+  transition: opacity 1.6s ease var(--grow-delay, .15s), scale 2.4s cubic-bezier(.22, 1, .36, 1) var(--grow-delay, .15s), rotate 2.8s cubic-bezier(.22, 1, .36, 1) var(--grow-delay, .15s); }
+.js-reveal [data-reveal="grow"].is-in { opacity: var(--grow-to, 1); scale: 1; rotate: 0deg; }
+/* drift: flourishes float a few pixels against the scroll, so the page has depth (scroll-linked, never on its own) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .drift { animation: lb-drift linear both; animation-timeline: view(); }
+  }
+}
+@keyframes lb-drift { from { translate: 0 var(--drift, 20px); } to { translate: 0 calc(var(--drift, 20px) * -1); } }
 /* ink on hover: links in the dawn sections draw an underline from the left */
 .more { background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat; transition: background-size .45s ease; }
 .more:hover { background-size: 100% 1px; text-decoration: none !important; }
