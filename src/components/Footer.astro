@@ -20,8 +20,9 @@ const links = [
 		<span class="site-footer__id">
 			<img class="only-light" src="/brand/lb-monogram-wine.svg" alt="" width="28" height="30" />
 			<img class="only-dark" src="/brand/lb-monogram-cream.svg" alt="" width="28" height="30" />
-			{facts.name} · {city}, Georgia · <a href={`mailto:${facts.email}`}>{facts.email}</a>
+			<span>{facts.name} · {city}, Georgia</span>
 		</span>
+		<a class="site-footer__email" href={`mailto:${facts.email}`}>{facts.email}</a>
 		<ul class="site-footer__links">
 			<li><a href="/field-notes">Field Notes</a></li>
 			<li><a href="/members">Practice members</a></li>

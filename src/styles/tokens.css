@@ -39,8 +39,9 @@
 
 /* Dark: purple ground, cream button. Two selectors carry the same values: an explicit choice, and the device
    setting when no choice has been made. Keep them identical. */
+:root[data-theme="light"] { color-scheme: only light; }
 :root[data-theme="dark"] {
-  color-scheme: dark;
+  color-scheme: only dark;
   --bg: #260525; --band: rgba(10, 0, 14, .24);
   --ink: #f3e6dc; --muted: #dcc6cf; --heading: #f6ebe1; --kicker: #d9b8c9; --kicker-band: #d9b8c9; --signal: #f4c6b6;
   --link: #f4c6b6; --link-hover: #fcf1e1; --line: rgba(252, 241, 225, .16); --line-strong: #d9b8c9; --focus: #fcf1e1;
