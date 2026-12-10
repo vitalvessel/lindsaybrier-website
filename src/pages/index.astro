@@ -27,6 +27,11 @@ import envClosed from "../assets/art/envelope-closed.png";
 import envOpen from "../assets/art/envelope-open.png";
 import envFront from "../assets/art/envelope-open-front.png";
 import seal from "../assets/art/wax-seal.png";
+import bouquet from "../assets/art/letter-bouquet.png";
+import bloomLightSrc from "../assets/art/bloom-light.png";
+import bloomDarkSrc from "../assets/art/bloom-dark.png";
+import dividerLightSrc from "../assets/art/divider-lavender.png";
+import dividerDarkSrc from "../assets/art/divider-lavender.png";
 import roomAdjust from "../assets/photos/room-adjust.jpg";
 import portrait from "../assets/photos/lindsay-portrait.jpg";
 import signatureWalnut from "../assets/photos/signature-walnut.png";
@@ -61,15 +66,19 @@ const vars = {
 		spine: await art(spineLightSrc, 1400),
 		flowM: await art(flowLightMSrc, 800),
 		spineM: await art(spineLightMSrc, 800),
+		bloom: await art(bloomLightSrc, 900),
+		divider: await art(dividerLightSrc, 1400),
 	},
 	dark: {
 		flow: await art(flowDarkSrc, 1400),
 		spine: await art(spineDarkSrc, 1400),
 		flowM: await art(flowDarkMSrc, 800),
 		spineM: await art(spineDarkMSrc, 800),
+		bloom: await art(bloomDarkSrc, 900),
+		divider: await art(dividerDarkSrc, 1400),
 	},
 };
-const decl = (v: typeof vars.light) => `--art-flow:url(${v.flow});--art-spine:url(${v.spine});--art-flow-m:url(${v.flowM});--art-spine-m:url(${v.spineM})`;
+const decl = (v: typeof vars.light) => `--art-flow:url(${v.flow});--art-spine:url(${v.spine});--art-flow-m:url(${v.flowM});--art-spine-m:url(${v.spineM});--art-bloom:url(${v.bloom});--art-divider:url(${v.divider})`;
 const artCss = `:root{${decl(vars.light)}}:root[data-theme="dark"]{${decl(vars.dark)}}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){${decl(vars.dark)}}}`;
 const arrow = `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m0 0-6-6m6 6-6 6"></path></svg>`;
 ---
@@ -142,6 +151,7 @@ const arrow = `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="current
 
 				<section id="letter" class="wrap letter-inline" aria-label="A letter from Lindsay">
 					<article id="letter-sheet" class="sheet is-folded" data-sheet>
+						<Image class="sheet__bouquet" src={bouquet} alt="" widths={[200, 400]} sizes="(max-width: 47.5rem) 110px, 200px" aria-hidden="true" />
 						<p class="salute">{letter.salutation}</p>
 						{
 							readingUrl && (
@@ -222,6 +232,7 @@ const arrow = `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="current
 
 			<section class="section believe" aria-labelledby="believe-title">
 				<div class="wash wa" aria-hidden="true"></div>
+				<div class="bloom" aria-hidden="true"></div>
 				<div class="wrap wrap--narrow">
 					<p class="eyebrow">What I believe</p>
 					<h2 id="believe-title" class="believe__title" data-reveal="words">Most people come in after years of pushing through. I'd rather help you notice sooner.</h2>
@@ -265,6 +276,7 @@ const arrow = `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="current
 				</div>
 			</section>
 
+			<div class="divider" aria-hidden="true"></div>
 			<section class="section" aria-label="Who I care for">
 				<div class="wrap two audiences">
 					<article class="audience">
@@ -323,6 +335,7 @@ const arrow = `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="current
 				)
 			}
 
+			<div class="divider divider--flip" aria-hidden="true"></div>
 			<section id="questions" class="section" aria-labelledby="questions-title">
 				<div class="wrap wrap--narrow">
 					<p class="eyebrow">Questions</p>
