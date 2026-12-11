@@ -7,6 +7,7 @@
 .home .stack { display: flex; flex-direction: column; gap: 1.5rem; }
 .home .stack > * { margin: 0; }
 .home .two { display: grid; gap: 2rem; }
+.home .three { display: grid; gap: 2rem; }
 .home h1, .home h2, .home h3 { text-shadow: var(--press); }
 .home .h2xl { font: 400 clamp(2.25rem, 1.5rem + 2.4vw, 3.25rem)/1.12 var(--font-display); color: var(--heading); margin: 0; }
 .home .lead { font-size: 1.1875rem; line-height: 1.63; max-width: 54ch; }
@@ -209,6 +210,7 @@
   .room { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; }
   .first { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
   .audiences { grid-template-columns: 1fr 1fr; }
+  .home .three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .about { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; }
   .quotes, .notes-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
