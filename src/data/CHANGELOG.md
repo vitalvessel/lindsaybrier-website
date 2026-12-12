@@ -2,6 +2,7 @@
 
 Every edit to `facts.yaml` gets a dated line here, newest first.
 
+- **2026-12-10:** Wren connected
 - **2026-10-03:** added `cancellation`, empty until Jane's policy is set (T04). `/first-visit`, `/ongoing-care`, `/members` and `/terms` show it once set, and production builds fail while it's empty.
 
 - **2026-10-02:** created from `biz dev/AUTHORITATIVE_CONTEXT.md` and the October 2 decisions.
