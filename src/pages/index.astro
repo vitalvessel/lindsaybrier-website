@@ -215,16 +215,6 @@ const arrow = `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="current
 					<p class="lead"><strong>1. We connect.</strong> This is your time to be heard, a space to share about your life and what you've experienced. Together we'll get a clearer picture of where you are right now and what you want to experience in your life.</p>
 					<p class="lead"><strong>2. I listen.</strong> I'll look at how you're moving, your posture, and any physical limitations, and we'll go over your health history and any current health concerns.</p>
 					<p class="lead"><strong>3. Your first adjustment.</strong> If an adjustment makes sense for your body, I'll use specific adjustments, along with fascia and muscle work, based on where your body is that day. The focus is working with your body and building awareness of how it's experiencing life.</p>
-					<div class="two room__notes">
-						<div>
-							<p class="eyebrow">Who I work with</p>
-							<p class="muted">Adults who like to understand their own care. Women in the middle of a big life change. Kids, always with a parent beside them.</p>
-						</div>
-						<div>
-							<p class="eyebrow">The limits of my care</p>
-							<p class="muted">Chiropractic works alongside your medical care. If I find something that needs a physician, I'll say so plainly.</p>
-						</div>
-					</div>
 				</div>
 			</div>
 		</section>
@@ -232,8 +222,9 @@ const arrow = `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="current
 		<div class="body">
 			<div class="grain" aria-hidden="true"></div>
 
-			<section class="section band" aria-labelledby="seasons-title">
+			<section class="section band seasons" aria-labelledby="seasons-title">
 				<div class="wrap stack">
+					<p class="eyebrow">Who I work with</p>
 					<h2 id="seasons-title" class="h2xl" data-reveal="words">Care for every season of life.</h2>
 					<div class="three">
 						<div>
@@ -252,7 +243,7 @@ const arrow = `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="current
 				</div>
 			</section>
 
-			<section class="section band" aria-labelledby="about-title">
+			<section class="section band about-band" aria-labelledby="about-title">
 				<div class="wrap two about">
 					<div class="stack">
 						<p class="eyebrow" id="about-title">About Dr. Lindsay</p>
@@ -294,4 +285,23 @@ const arrow = `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="current
 	<script>
 		import "../scripts/envelope.js";
 	</script>
+	<style>
+		/* Adjacent band sections each carry a full block of padding, so the join was twice as tall as the pause inside a section. */
+		#in-the-room {
+			padding-bottom: clamp(2.5rem, 1.75rem + 1.6vw, 3.75rem);
+		}
+		.seasons {
+			padding-top: clamp(2.5rem, 1.75rem + 1.6vw, 3.75rem);
+			padding-bottom: clamp(3rem, 2rem + 2vw, 4.5rem);
+		}
+		.seasons .stack {
+			gap: 0.85rem;
+		}
+		.seasons .three {
+			margin-top: 1.15rem;
+		}
+		.about-band {
+			padding-top: clamp(3rem, 2rem + 2vw, 4.5rem);
+		}
+	</style>
 </Page>
