@@ -2,7 +2,6 @@
 // Every page except /members ends on the primary action. Same words and watercolor button as the homepage close.
 import { Image } from "astro:assets";
 import BookButton from "./BookButton.astro";
-import CallLink from "./CallLink.astro";
 import btnWash from "../assets/art/btn-wash.png";
 ---
 
@@ -14,6 +13,5 @@ import btnWash from "../assets/art/btn-wash.png";
 			<Image class="end-cta__wash" src={btnWash} alt="" widths={[400, 800]} sizes="420px" aria-hidden="true" />
 			<BookButton />
 		</div>
-		<CallLink />
 	</div>
 </section>

@@ -39,7 +39,7 @@ const updated = UPDATED.toLocaleDateString("en-US", { month: "long", day: "numer
 		<p>
 			The booking calendar and the cohort application come from Cal.com, inside frames titled "Booking calendar" and "Cohort application".
 			Cal.com controls what's inside them. The calendar also opens as <a href={calUrl(facts)}>its own page on Cal.com</a>. If you have
-			trouble booking, email <a href={`mailto:${facts.email}`}>{facts.email}</a>, and Lindsay will set up the call with you directly.
+			trouble booking, email <a href={`mailto:${facts.email}`}>{facts.email}</a>.
 		</p>
 
 		<p class="small"><time datetime={UPDATED.toISOString().slice(0, 10)}>Statement updated {updated}.</time></p>

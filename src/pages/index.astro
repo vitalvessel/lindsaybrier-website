@@ -3,6 +3,7 @@
 // that opens, and the letter shown inline (opening visible, the rest unfolds). Every price comes from facts.yaml.
 import { Image, getImage } from "astro:assets";
 import { getEntry } from "astro:content";
+import AnswerText from "../components/AnswerText.astro";
 import Page from "../layouts/Page.astro";
 import BookButton from "../components/BookButton.astro";
 import NoteCard from "../components/NoteCard.astro";
@@ -266,7 +267,7 @@ const arrow = `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="current
 							questions.map((item) => (
 								<details class="faq__item">
 									<summary>{item.question}</summary>
-									<p>{item.answer}</p>
+									<p><AnswerText text={item.answer} /></p>
 									{item.id === "cost" && <p><a class="more" href="/first-visit">Your first visit, start to finish →</a></p>}
 								</details>
 							))

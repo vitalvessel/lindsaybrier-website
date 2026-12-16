@@ -9,10 +9,10 @@
   booking:                     # the front door (ADR 0003): every booking button opens Jane in a new tab
     url: https://drlindsaybrier.janeapp.com/
     label: "Book Your First Visit"
-  call:                        # secondary: shown as a text link only once calHandle is set
-    label: "Book a free 15-minute call"
-    short: "Book a free call"
-    micro: "By video. You decide after."
+  call:                        # no public call; calHandle stays empty. Schema still requires these strings.
+    label: "Email with a question"
+    short: "Email"
+    micro: "Questions go to doctor@lindsaybrier.com."
     calHandle: null            # ⚑ the new Cal.com handle after the rename (T02)
     calEvent: alignment-call
   cohortForm:

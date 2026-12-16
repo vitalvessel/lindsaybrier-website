@@ -17,7 +17,7 @@ Here is a child's visit with me, step by step. A parent stays in the room for th
 
 ## Before the visit
 
-You book your child's first visit in [Jane](/book) and choose "Family care." If you'd like to talk first, a free 15-minute call is available.
+You book your child's first visit in [Jane](/book) and choose "Family care." If you have questions before you book, email me at [doctor@lindsaybrier.com](mailto:doctor@lindsaybrier.com).
 
 ## In the room
 

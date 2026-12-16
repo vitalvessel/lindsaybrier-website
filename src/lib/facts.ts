@@ -10,7 +10,7 @@ export async function getFacts(): Promise<Facts> {
 	return entry.data;
 }
 
-// The free call is secondary (ADR 0003). Its link renders only once facts.yaml has the renamed Cal.com handle.
+// calHandle stays empty. The public call link was removed; this only builds a URL if a handle is set again.
 export const calUrl = (facts: Facts) => (facts.call.calHandle ? `https://cal.com/${facts.call.calHandle}/${facts.call.calEvent}` : null);
 
 // A commitment line appears only once Lindsay has confirmed it (lead default 1)
@@ -23,6 +23,19 @@ export function price(facts: Facts, id: PriceId) {
 }
 
 export const usd = (amount: number) => `$${amount}`;
+
+const PRACTICE_EMAIL = "doctor@lindsaybrier.com";
+
+// Split FAQ answer text so the practice email can be a mailto link without rendering raw YAML as HTML.
+export function emailParts(text: string): { email: boolean; value: string }[] {
+	const chunks = text.split(PRACTICE_EMAIL);
+	const parts: { email: boolean; value: string }[] = [];
+	chunks.forEach((chunk, index) => {
+		if (chunk) parts.push({ email: false, value: chunk });
+		if (index < chunks.length - 1) parts.push({ email: true, value: PRACTICE_EMAIL });
+	});
+	return parts;
+}
 
 // FAQ answers write {{price:<id>}}, {{minutes:<id>}} or {{payment}} so the numbers live only in facts.yaml
 export function fillFacts(text: string, facts: Facts) {

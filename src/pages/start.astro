@@ -2,7 +2,6 @@
 // /start: the Instagram link page. Book · Women · Families · the latest Field Note (blueprint §11, T18). noindex.
 import Page from "../layouts/Page.astro";
 import BookButton from "../components/BookButton.astro";
-import CallLink from "../components/CallLink.astro";
 import { getFacts } from "../lib/facts";
 import { getNotes } from "../lib/notes";
 
@@ -22,7 +21,6 @@ const [latest] = await getNotes();
 			{facts.brandLine} Book your first visit online.
 		</p>
 		<BookButton />
-		<CallLink />
 	</section>
 
 	<section class="wrap block start-links" aria-labelledby="more">

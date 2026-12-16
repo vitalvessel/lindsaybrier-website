@@ -6,6 +6,7 @@ import Page from "../layouts/Page.astro";
 import Commitments from "../components/Commitments.astro";
 import PriceTable from "../components/PriceTable.astro";
 import RelatedNotes from "../components/RelatedNotes.astro";
+import AnswerText from "../components/AnswerText.astro";
 import { getFacts, getFaq, price, usd } from "../lib/facts";
 import { firstVisitService } from "../lib/schema";
 
@@ -28,8 +29,7 @@ const domain = new URL(facts.site).host;
 			{adult.minutes} minutes for adults ({usd(adult.usd)}) or {child.minutes} for children ({usd(child.usd)}), booked online in Jane.
 		</p>
 		<p class="answer">
-			To start with Lindsay Brier, D.C., book your first visit online in Jane at <a href="/book">{domain}/book</a>. If you'd like to talk
-			first, a free 15-minute call is available. A first visit costs {usd(adult.usd)} for adults ({adult.minutes} minutes) or {usd(child.usd)} for children ({child.minutes} minutes).
+			To start with Lindsay Brier, D.C., book your first visit online in Jane at <a href="/book">{domain}/book</a>. If you have questions before you book, email me at <a href={`mailto:${facts.email}`}>{facts.email}</a>. A first visit costs {usd(adult.usd)} for adults ({adult.minutes} minutes) or {usd(child.usd)} for children ({child.minutes} minutes).
 			After that, you book each visit yourself.
 		</p>
 	</section>
@@ -43,10 +43,6 @@ const domain = new URL(facts.site).host;
 					your intake form and add a card on file.
 				</li>
 				<li>
-					<strong>Questions first, if you like.</strong> If you'd rather talk before you book, a free 15-minute call is there for that. I ask
-					one health question: is a physician treating anything now?
-				</li>
-				<li>
 					<strong>Your first visit.</strong> We go through your history, I assess how you're holding and moving, and when chiropractic care is
 					appropriate, I use gentle adjustments and explain each one first. Adults have {adult.minutes} minutes and children {child.minutes},
 					with a parent in the room.
@@ -58,7 +54,7 @@ const domain = new URL(facts.site).host;
 
 	<section class="wrap block" id="cost" aria-labelledby="cost-heading">
 		<h2 id="cost-heading">What it costs</h2>
-		<p>Care is charged visit by visit at the prices listed here. The optional call is free.</p>
+		<p>Care is charged visit by visit at the prices listed here.</p>
 		<PriceTable />
 		<p class="cost__payment">{facts.payment}</p>
 		{facts.cancellation && <p>{facts.cancellation}</p>}
@@ -92,7 +88,7 @@ const domain = new URL(facts.site).host;
 			<section class="band" id="jane" aria-labelledby="jane-heading">
 				<div class="wrap block">
 					<h2 id="jane-heading">{whyJane.question}</h2>
-					<p>{whyJane.answer}</p>
+					<p><AnswerText text={whyJane.answer} /></p>
 				</div>
 			</section>
 		)

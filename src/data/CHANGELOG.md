@@ -2,6 +2,7 @@
 
 Every edit to `facts.yaml` gets a dated line here, newest first.
 
+- 2026-12-16: free 15-minute call removed at Lindsay's request.
 - 2026-12-16: areas served narrowed to Woodstock and Sandy Springs at Lindsay's request.
 
 - **2026-10-03:** added `cancellation`, empty until Jane's policy is set (T04). `/first-visit`, `/ongoing-care`, `/members` and `/terms` show it once set, and production builds fail while it's empty.

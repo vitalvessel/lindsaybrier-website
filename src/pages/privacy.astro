@@ -5,7 +5,7 @@ import Page from "../layouts/Page.astro";
 import { getFacts } from "../lib/facts";
 
 const facts = await getFacts();
-const usesCal = Boolean(facts.call.calHandle || facts.cohortForm.calLink);
+const usesCohort = Boolean(facts.cohortForm.calLink);
 const UPDATED = new Date("2026-12-10");
 const updated = UPDATED.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
 ---
@@ -44,16 +44,15 @@ const updated = UPDATED.toLocaleDateString("en-US", { month: "long", day: "numer
 		<p>If you choose the light or dark theme, your browser remembers the choice on your device. It isn't sent anywhere.</p>
 
 		{
-			usesCal && (
+			usesCohort && (
 				<>
-					<h2>Booking a call and applying for the cohort</h2>
+					<h2>Applying for the cohort</h2>
 					<p>
-						The optional call and the cohort application are run by Cal.com. When you book a call, Cal.com collects your name, your email
-						address, the time you pick, and your answers to two questions: what's bringing you here and how you found Lindsay. The cohort
-						application asks for your name, email, preferred location and timing. Cal.com sends these to Lindsay. This site never reads what
-						you enter. Cal.com's <a href="https://cal.com/privacy">privacy policy</a> covers what it collects.
+						The cohort application is run by Cal.com. It asks for your name, email, preferred location and timing. Cal.com sends these to
+						Lindsay Brier, D.C. This site never reads what you enter. Cal.com's <a href="https://cal.com/privacy">privacy policy</a> covers
+						what it collects.
 					</p>
-					<p>Please leave health details out of both. We'll talk about those privately at your visit.</p>
+					<p>Please leave health details out of it. We'll talk about those privately at your visit.</p>
 				</>
 			)
 		}

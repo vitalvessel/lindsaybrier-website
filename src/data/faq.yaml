@@ -1,6 +1,6 @@
 # FAQ answers in decision order (blueprint §15 row 9, §16). No FAQPage markup.
 # Prices and payment come from facts.yaml: write {{price:<id>}}, {{minutes:<id>}} or {{payment}}, never the numbers.
-# "home: true" puts the answer in the homepage's Questions section (all but "where", which section 8 covers).
+# "home: true" puts the answer in the homepage's Questions section. "where" is last.
 - id: coming-back
   order: 1
   home: true
@@ -43,5 +43,6 @@
   answer: "I use Jane for booking and payments, and Jane is also how I'll reach you about upcoming appointments. It's a secure booking and records system, so your visit notes and personal information are stored safely there."
 - id: where
   order: 9
+  home: true
   question: "Where are visits?"
   answer: "I see practice members in Woodstock and Sandy Springs, and you can choose whichever location works best for you. If you have any booking questions, email me at doctor@lindsaybrier.com and I'll reach out to see how I can help."

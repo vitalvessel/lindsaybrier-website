@@ -1,6 +1,7 @@
 ---
 // /faq: every question in decision order, with each answer open on the page and linkable (blueprint §16, T16).
 // Answers come from faq.yaml, which the homepage shares. No FAQPage markup (decided Oct 2).
+import AnswerText from "../components/AnswerText.astro";
 import Page from "../layouts/Page.astro";
 import { getFacts, getFaq, price, usd } from "../lib/facts";
 
@@ -29,7 +30,7 @@ const more: Record<string, { href: string; label: string }> = {
 		<h1>Common questions</h1>
 		<p class="lead">Everything you'll want to know before your first visit.</p>
 		<p class="answer">
-			Care should feel clear from the very start. Below you'll find answers about what visits look like, how booking works, and what to expect when you come in. If something isn't covered, email me at doctor@lindsaybrier.com.
+			Care should feel clear from the very start. Below you'll find answers about what visits look like, how booking works, and what to expect when you come in. If something isn't covered, email me at <a href="mailto:doctor@lindsaybrier.com">doctor@lindsaybrier.com</a>.
 		</p>
 	</section>
 
@@ -38,7 +39,7 @@ const more: Record<string, { href: string; label: string }> = {
 			faq.map((item) => (
 				<section id={`faq-${item.id}`} aria-labelledby={`q-${item.id}`}>
 					<h2 id={`q-${item.id}`}>{item.question}</h2>
-					<p>{item.answer}</p>
+					<p><AnswerText text={item.answer} /></p>
 					{more[item.id] && (
 						<p>
 							<a href={more[item.id].href}>{more[item.id].label}</a>
