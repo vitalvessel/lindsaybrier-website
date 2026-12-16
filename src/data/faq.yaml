@@ -29,8 +29,8 @@
 - id: pregnancy
   order: 6
   home: true
-  question: "Can I come in while I'm pregnant?"
-  answer: "Yes, you're welcome to. Chiropractic care during pregnancy works alongside the care you get from your OB, midwife, doula, or any other birth support provider. I use gentle, specific adjustments and adapt each visit to where your body is that day, so you can feel more at home in your body as it changes."
+  question: "Do you see pregnant women?"
+  answer: "Absolutely! Whether you're expecting or hoping to become pregnant, I'd love to see you at any stage. Care during pregnancy is gentle and adjusted to each stage, with special attention to your pelvis and the ligaments that support it, so your body has room to adapt as your baby grows. Throughout your pregnancy, I use gentle, specific adjustments along your spine to support your changing body. After your baby arrives, I keep caring for you, and I see your little one too, from those first weeks and as they grow."
 - id: medical-conditions
   order: 7
   home: true
