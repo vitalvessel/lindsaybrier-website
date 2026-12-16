@@ -8,7 +8,7 @@ import BookButton from "../components/BookButton.astro";
 import NoteCard from "../components/NoteCard.astro";
 import { getNotes, isDraft } from "../lib/notes";
 import testimonials from "../data/testimonials.json";
-import { getFacts, usd } from "../lib/facts";
+import { getFacts, getFaq } from "../lib/facts";
 import { organization, website } from "../lib/schema";
 import "../styles/home.css";
 
@@ -42,7 +42,6 @@ import familiesArt from "../assets/photos/families.jpg";
 const facts = await getFacts();
 const label = (p: (typeof facts.prices)[number]) => (p.minutes ? `${p.label} · ${p.minutes} min` : p.label);
 const childFirst = facts.prices.find((p) => p.id === "first-child");
-const areas = new Intl.ListFormat("en-US", { type: "conjunction" }).format(facts.cities.map((c) => c.name));
 const notes = (await getNotes()).slice(0, 3);
 const quotes: { quote: string; name: string; context?: string }[] = testimonials.quotes;
 const letterEntry = await getEntry("letter", "letter");
@@ -52,11 +51,7 @@ const [firstCard, ...laterCards] = letter.cards;
 // the recording is in public/audio/.
 const replyEndpoint = import.meta.env.PUBLIC_REPLY_ENDPOINT as string | undefined;
 const readingUrl = import.meta.env.PUBLIC_LETTER_READING as string | undefined;
-const questions = [
-	{ q: "Do I have to keep coming back?", a: "No. Every recommendation says when we'll reassess, and you book each visit yourself." },
-	{ q: "Will it crack?", a: "Sometimes a joint makes a sound. It's gas releasing, and it isn't the point. Gentle and specific is." },
-	{ q: "Do you take insurance?", a: facts.payment },
-];
+const questions = (await getFaq()).filter((item) => item.home);
 
 // Theme art as CSS variables, so a visitor downloads only the version they see
 const art = async (src: ImageMetadata, width: number) => (await getImage({ src, format: "webp", width, quality: 78 })).src;
@@ -84,8 +79,8 @@ const arrow = `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="current
 ---
 
 <Page
-	title="Holistic Chiropractor in North Atlanta | Lindsay Brier, D.C."
-	description="Gentle, low-force chiropractic with Lindsay Brier, D.C., in North Atlanta, Georgia. We start with a conversation, and you'll know what I'm doing before I do it."
+	title="Holistic Chiropractor in Woodstock and Sandy Springs | Lindsay Brier, D.C."
+	description="Gentle, low-force chiropractic with Lindsay Brier, D.C., in Woodstock and Sandy Springs, Georgia. We start with a conversation, and you'll know what I'm doing before I do it."
 	endCta={false}
 	jsonLd={[website(facts), organization(facts)]}
 >
@@ -270,8 +265,9 @@ const arrow = `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="current
 						{
 							questions.map((item) => (
 								<details class="faq__item">
-									<summary>{item.q}</summary>
-									<p>{item.a}</p>
+									<summary>{item.question}</summary>
+									<p>{item.answer}</p>
+									{item.id === "cost" && <p><a class="more" href="/first-visit">Your first visit, start to finish →</a></p>}
 								</details>
 							))
 						}
