@@ -179,7 +179,7 @@
 /* ---- about ---- */
 .about__signature { width: 300px; max-width: 70%; height: auto; margin: 8px 0 0 -8px; transform: rotate(-2deg); transform-origin: left; }
 .about__portrait { position: relative; }
-.about__portrait img { position: relative; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-card); transform: rotate(1.5deg); }
+.about__portrait img { position: relative; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center bottom; border-radius: var(--radius-card); transform: rotate(1.5deg); }
 
 /* ---- quotes, questions, notes ---- */
 .quotes { display: grid; gap: 2.5rem; margin-top: 2.5rem; }
