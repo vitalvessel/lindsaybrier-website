@@ -34,7 +34,10 @@ import bloomDarkSrc from "../assets/art/bloom-dark.png";
 import dividerLightSrc from "../assets/art/divider-lavender.png";
 import dividerDarkSrc from "../assets/art/divider-lavender.png";
 import roomAdjust from "../assets/photos/room-adjust.jpg";
-import portrait from "../assets/photos/lindsay-seated.jpg";
+import portrait from "../assets/photos/lindsay-headshot.jpg";
+import seasonInfants from "../assets/photos/season-infants.jpg";
+import seasonParents from "../assets/photos/season-parents.jpg";
+import seasonAdults from "../assets/photos/season-adults.jpg";
 import signatureWalnut from "../assets/photos/signature-walnut.png";
 import signatureCream from "../assets/photos/signature-cream.png";
 import womenArt from "../assets/photos/women-season.jpg";
@@ -226,14 +229,17 @@ const arrow = `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="current
 						<div>
 							<h3>Infants and children</h3>
 							<p class="muted">Gentle, specific care for little ones through each phase they're growing through, with mom and dad right beside them the whole visit.</p>
+							<Image class="pooled season-photo season-photo--infants" src={seasonInfants} alt="Lindsay Brier, D.C., smiling while holding a baby outdoors." widths={[400, 800]} sizes="(max-width: 47.99rem) 92vw, 28vw" />
 						</div>
 						<div>
 							<h3>Parents and postpartum</h3>
 							<p class="muted">Care for mom and dad through preconception, pregnancy, birth, and the months after.</p>
+							<Image class="pooled season-photo season-photo--parents" src={seasonParents} alt="Lindsay Brier, D.C., adjusting a practice member while another rests on a table in the foreground." widths={[400, 800]} sizes="(max-width: 47.99rem) 92vw, 28vw" />
 						</div>
 						<div>
 							<h3>Adults at every stage</h3>
 							<p class="muted">For anyone who feels like something is a little off, or who simply wants to feel more alive in their own life.</p>
+							<Image class="pooled season-photo season-photo--adults" src={seasonAdults} alt="Close-up of Lindsay Brier, D.C., placing her hands gently during a visit." widths={[400, 800]} sizes="(max-width: 47.99rem) 92vw, 28vw" />
 						</div>
 					</div>
 				</div>
@@ -250,7 +256,7 @@ const arrow = `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="current
 					</div>
 					<div class="about__portrait" data-reveal="fade">
 						<div class="wash wa" aria-hidden="true"></div>
-						<Image class="pooled" src={portrait} alt="Lindsay Brier, D.C., smiling, seated in a chair in her practice room" widths={[400, 800]} sizes="(max-width: 47.5rem) 92vw, 36vw" />
+						<Image class="pooled" src={portrait} alt="Headshot of Lindsay Brier, D.C., smiling in a navy blazer." widths={[400, 800]} sizes="(max-width: 47.5rem) 92vw, 36vw" />
 					</div>
 				</div>
 			</section>
@@ -300,6 +306,25 @@ const arrow = `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="current
 		}
 		#about-title {
 			font-size: 1rem;
+		}
+		.seasons .three > div {
+			display: flex;
+			flex-direction: column;
+			gap: 1rem;
+			height: 100%;
+		}
+		.season-photo {
+			width: 100%;
+			aspect-ratio: 4 / 5;
+			object-fit: cover;
+			border-radius: var(--radius-card);
+			margin-top: auto;
+		}
+		.season-photo--infants { object-position: center 32%; }
+		.season-photo--parents { object-position: center center; }
+		.season-photo--adults { object-position: center 46%; }
+		.about__portrait img {
+			object-position: center 18%;
 		}
 	</style>
 </Page>
