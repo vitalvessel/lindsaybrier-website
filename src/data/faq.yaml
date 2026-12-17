@@ -1,52 +1,48 @@
 # FAQ answers in decision order (blueprint §15 row 9, §16). No FAQPage markup.
 # Prices and payment come from facts.yaml: write {{price:<id>}}, {{minutes:<id>}} or {{payment}}, never the numbers.
-# "home: true" puts the answer in the homepage's Questions section (all but "where", which section 8 covers).
+# "home: true" puts the answer in the homepage's Questions section. "where" is last.
 - id: coming-back
   order: 1
   home: true
   question: "Do I have to keep coming back?"
-  answer: "You decide. After your first visit, care is booked visit by visit at the published prices, {{price:adjust-adult}} for a {{minutes:adjust-adult}}-minute adult adjustment and {{price:adjust-child}} for a {{minutes:adjust-child}}-minute child adjustment. You book each visit yourself in Jane, when you choose."
+  answer: "There are no requirements for care. Any recommendations I make are based on what we find at your first visit. If I think a certain number of visits would serve you, I'll explain why and answer any questions you have about your care."
 - id: crack
   order: 2
   home: true
   question: "Will it crack?"
-  answer: "A joint sound can happen, and you're asked before every step. I explain what I'm about to do first, and you can say stop at any point."
+  answer: "I use many different types of adjusting forces, depending on the area of the spine and whether I'm working with muscle, fascia, or bone. If you hear a cracking sound, that's gas being released from a joint."
 - id: cost
   order: 3
   home: true
   question: "What does it cost?"
-  answer: "A first visit is {{price:first-adult}} for adults ({{minutes:first-adult}} minutes) and {{price:first-child}} for children ({{minutes:first-child}} minutes). After that, an adjustment is {{price:adjust-adult}} for adults ({{minutes:adjust-adult}} minutes) and {{price:adjust-child}} for children ({{minutes:adjust-child}} minutes)."
-- id: call-first
+  answer: "All of my prices are listed on my Jane booking page, linked below."
+- id: insurance
   order: 4
   home: true
-  question: "Can I talk to you before I book?"
-  answer: "Yes. You can book your first visit online right away, or start with a free 15-minute call if you'd like to ask questions first."
-- id: insurance
+  question: "Do you take insurance?"
+  answer: "I don't take insurance. I want your care to be honest and congruent, built around your specific needs and what I offer in my practice. If finances are a concern, I don't turn anyone away. That's a conversation we can have together at your first visit."
+- id: children
   order: 5
   home: true
-  question: "Do you take insurance?"
-  answer: "{{payment}}"
-- id: children
+  question: "Do you see children?"
+  answer: "Yes. I see people from the day they're born into older age. When I care for a child, mom, dad, or both stay in the room for the whole visit. I explain each step to you before it happens, and I only use gentle forces with children and young adults."
+- id: pregnancy
   order: 6
   home: true
-  question: "Do you see children?"
-  answer: "Yes. A child's first visit is {{minutes:first-child}} minutes and costs {{price:first-child}}. You stay in the room for the whole visit, I explain each step to you before it happens, and every step happens with your consent."
-- id: pregnancy
+  question: "Do you see pregnant women?"
+  answer: "Absolutely! Whether you're expecting or hoping to become pregnant, I'd love to see you at any stage. Care during pregnancy is gentle and adjusted to each stage, with special attention to your pelvis and the ligaments that support it, so your body has room to adapt as your baby grows. After your baby arrives, I keep caring for you, and I see your little one too, from those first weeks and as they grow."
+- id: medical-conditions
   order: 7
   home: true
-  question: "Can I come in while I'm pregnant?"
-  answer: "Yes, you're welcome. Chiropractic care during pregnancy works alongside the care you get from your OB or midwife, and your first visit is planned around your comfort."
-- id: medical-conditions
+  question: "What if I have a medical condition?"
+  answer: "At your first visit we go through your full history and current health, including who your other providers are and how they're supporting you. Chiropractic care works alongside traditional health care. I don't treat disease, and if I find something that needs a professional outside the chiropractic scope of practice, I'll let you know and make an appropriate referral."
+- id: why-jane
   order: 8
   home: true
-  question: "What if I have a medical condition?"
-  answer: "We go through your full history at your first visit, including whether a physician is treating anything now. Chiropractic care works alongside your medical care. I don't treat disease, and if I find something that needs a physician, I'll say so plainly."
-- id: why-jane
+  question: "Where do I book an appointment?"
+  answer: "I use Jane for booking and payments, and Jane is also how I'll reach you about upcoming appointments. It's a secure booking and records system, so your visit notes and personal information are stored safely there."
+- id: where
   order: 9
   home: true
-  question: "Why do I book in Jane?"
-  answer: "Jane is the secure booking and records system I use. Your intake form, your visits and your card on file all stay in one place."
-- id: where
-  order: 10
   question: "Where are visits?"
-  answer: "I see practice members across North Atlanta, in Woodstock, Roswell, Milton, Sandy Springs and the Perimeter area. You get the address with your booked visit, and days are confirmed when you book."
+  answer: "I see practice members in Woodstock and Sandy Springs, and you can choose whichever location works best for you. If you have any booking questions, email me at doctor@lindsaybrier.com and I'll reach out to see how I can help."

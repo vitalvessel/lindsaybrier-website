@@ -3,12 +3,13 @@
 // that opens, and the letter shown inline (opening visible, the rest unfolds). Every price comes from facts.yaml.
 import { Image, getImage } from "astro:assets";
 import { getEntry } from "astro:content";
+import AnswerText from "../components/AnswerText.astro";
 import Page from "../layouts/Page.astro";
 import BookButton from "../components/BookButton.astro";
 import NoteCard from "../components/NoteCard.astro";
 import { getNotes, isDraft } from "../lib/notes";
 import testimonials from "../data/testimonials.json";
-import { getFacts, usd } from "../lib/facts";
+import { getFacts, getFaq } from "../lib/facts";
 import { organization, website } from "../lib/schema";
 import "../styles/home.css";
 
@@ -33,7 +34,10 @@ import bloomDarkSrc from "../assets/art/bloom-dark.png";
 import dividerLightSrc from "../assets/art/divider-lavender.png";
 import dividerDarkSrc from "../assets/art/divider-lavender.png";
 import roomAdjust from "../assets/photos/room-adjust.jpg";
-import portrait from "../assets/photos/lindsay-portrait.jpg";
+import portrait from "../assets/photos/lindsay-headshot.jpg";
+import seasonInfants from "../assets/photos/season-infants.jpg";
+import seasonParents from "../assets/photos/season-parents.jpg";
+import seasonAdults from "../assets/photos/season-adults.jpg";
 import signatureWalnut from "../assets/photos/signature-walnut.png";
 import signatureCream from "../assets/photos/signature-cream.png";
 import womenArt from "../assets/photos/women-season.jpg";
@@ -42,7 +46,6 @@ import familiesArt from "../assets/photos/families.jpg";
 const facts = await getFacts();
 const label = (p: (typeof facts.prices)[number]) => (p.minutes ? `${p.label} · ${p.minutes} min` : p.label);
 const childFirst = facts.prices.find((p) => p.id === "first-child");
-const areas = new Intl.ListFormat("en-US", { type: "conjunction" }).format(facts.cities.map((c) => c.name));
 const notes = (await getNotes()).slice(0, 3);
 const quotes: { quote: string; name: string; context?: string }[] = testimonials.quotes;
 const letterEntry = await getEntry("letter", "letter");
@@ -52,11 +55,7 @@ const [firstCard, ...laterCards] = letter.cards;
 // the recording is in public/audio/.
 const replyEndpoint = import.meta.env.PUBLIC_REPLY_ENDPOINT as string | undefined;
 const readingUrl = import.meta.env.PUBLIC_LETTER_READING as string | undefined;
-const questions = [
-	{ q: "Do I have to keep coming back?", a: "No. Every recommendation says when we'll reassess, and you book each visit yourself." },
-	{ q: "Will it crack?", a: "Sometimes a joint makes a sound. It's gas releasing, and it isn't the point. Gentle and specific is." },
-	{ q: "Do you take insurance?", a: facts.payment },
-];
+const questions = (await getFaq()).filter((item) => item.home);
 
 // Theme art as CSS variables, so a visitor downloads only the version they see
 const art = async (src: ImageMetadata, width: number) => (await getImage({ src, format: "webp", width, quality: 78 })).src;
@@ -84,8 +83,8 @@ const arrow = `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="current
 ---
 
 <Page
-	title="Holistic Chiropractor in North Atlanta | Lindsay Brier, D.C."
-	description="Gentle, low-force chiropractic with Lindsay Brier, D.C., in North Atlanta, Georgia. We start with a conversation, and you'll know what I'm doing before I do it."
+	title="Holistic Chiropractor in Woodstock and Sandy Springs | Lindsay Brier, D.C."
+	description="Gentle, low-force chiropractic with Lindsay Brier, D.C., in Woodstock and Sandy Springs, Georgia. We start with a conversation, and you'll know what I'm doing before I do it."
 	endCta={false}
 	jsonLd={[website(facts), organization(facts)]}
 >
@@ -212,19 +211,9 @@ const arrow = `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="current
 				<div class="stack">
 					<p class="eyebrow">What to expect</p>
 					<h2 id="room-title" class="h2xl" data-reveal="words">Come as you are. We start by getting to know you, not by looking for what's wrong.</h2>
-					<p class="lead"><strong>1. We connect.</strong> This is your time to be heard, a space to share about your life and what you've experienced. Together we'll get a clearer picture of where you are right now and what you want to experience in your life.</p>
-					<p class="lead"><strong>2. I listen.</strong> I'll look at how you're moving, your posture, and any physical limitations, and we'll go over your health history and any current health concerns.</p>
-					<p class="lead"><strong>3. Your first adjustment.</strong> If an adjustment makes sense for your body, I'll use specific adjustments, along with fascia and muscle work, based on where your body is that day. The focus is working with your body and building awareness of how it's experiencing life.</p>
-					<div class="two room__notes">
-						<div>
-							<p class="eyebrow">Who I work with</p>
-							<p class="muted">Adults who like to understand their own care. Women in the middle of a big life change. Kids, always with a parent beside them.</p>
-						</div>
-						<div>
-							<p class="eyebrow">The limits of my care</p>
-							<p class="muted">Chiropractic works alongside your medical care. If I find something that needs a physician, I'll say so plainly.</p>
-						</div>
-					</div>
+					<p class="lead"><strong>1. We connect.</strong> This is your time to be heard, a space to share what's going on in your life. Together, we'll get a clearer picture of where you are right now and what you want to experience moving forward.</p>
+					<p class="lead"><strong>2. I listen.</strong> I'll look at how your body is moving, your posture, any physical limitations, and examine your neurospinal system. We'll also go over your health history and any current health concerns.</p>
+					<p class="lead"><strong>3. Your first adjustment.</strong> Based on everything we go over, I'll use personalized adjustments, along with soft tissue work when your body needs it. The focus is working with your body, mapping out what kind of care makes the most sense for you, and helping you notice how your body is responding to life.</p>
 				</div>
 			</div>
 		</section>
@@ -232,39 +221,42 @@ const arrow = `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="current
 		<div class="body">
 			<div class="grain" aria-hidden="true"></div>
 
-			<section class="section band" aria-labelledby="seasons-title">
+			<section class="section band seasons" aria-labelledby="seasons-title">
 				<div class="wrap stack">
+					<p class="eyebrow">Who I work with</p>
 					<h2 id="seasons-title" class="h2xl" data-reveal="words">Care for every season of life.</h2>
 					<div class="three">
 						<div>
 							<h3>Infants and children</h3>
-							<p class="muted">Gentle care for little ones, with you right beside them the whole visit.</p>
+							<p class="muted">Gentle, specific care for little ones through each phase they're growing through, with mom and dad right beside them the whole visit.</p>
+							<Image class="pooled season-photo season-photo--infants" src={seasonInfants} alt="Lindsay Brier, D.C., smiling while holding a baby outdoors." widths={[400, 800]} sizes="(max-width: 47.99rem) 92vw, 28vw" />
 						</div>
 						<div>
 							<h3>Parents and postpartum</h3>
-							<p class="muted">Care for mom and dad through pregnancy, birth, and the months after.</p>
+							<p class="muted">Care for mom and dad through preconception, pregnancy, birth, and the months after.</p>
+							<Image class="pooled season-photo season-photo--parents" src={seasonParents} alt="Lindsay Brier, D.C., gently assessing a practice member in a sunlit room." widths={[400, 800]} sizes="(max-width: 47.99rem) 92vw, 28vw" />
 						</div>
 						<div>
 							<h3>Adults at every stage</h3>
 							<p class="muted">For anyone who feels like something is a little off, or who simply wants to feel more alive in their own life.</p>
+							<Image class="pooled season-photo season-photo--adults" src={seasonAdults} alt="Close-up of Lindsay Brier, D.C., placing her hands gently during a visit." widths={[400, 800]} sizes="(max-width: 47.99rem) 92vw, 28vw" />
 						</div>
 					</div>
 				</div>
 			</section>
 
-			<section class="section band" aria-labelledby="about-title">
+			<section class="section band about-band" aria-labelledby="about-title">
 				<div class="wrap two about">
 					<div class="stack">
-						<p class="eyebrow">About Lindsay</p>
-						<h2 id="about-title" class="h2xl" data-reveal="words">I'm Lindsay, and I practice tonal chiropractic.</h2>
-						<p class="lead muted">I'm licensed in Georgia, and my contacts are light and precise. They follow the tension your body is already holding, so most visits feel quieter than people expect.</p>
-						<p class="lead muted">My training draws on several tonal traditions: NetworkSpinal, the MLS adjusting model taught by Dr. Arno Burnier, BioGeometric Integration (BGI), and Pneuma. Each one shapes how I listen with my hands and how I decide what comes next.</p>
+						<p class="eyebrow" id="about-title">About Dr. Lindsay</p>
+						<p class="lead muted">Hey, it's Dr. Lindsay. My path into chiropractic started in high school, and getting adjusted consistently ever since has shaped my health, my mindset, and how I care for others. After training with chiropractic and health care practitioners around the world, I blend those frameworks with my own lens to co-create a space for connection, greater awareness, and transformation.</p>
+						<p><a class="more" href="/about">Learn More About Dr. Lindsay →</a></p>
 						<Image class="about__signature only-light" src={signatureWalnut} alt="Lindsay Brier, Doctor of Chiropractic (signature)" widths={[300, 600]} sizes="300px" />
 						<Image class="about__signature only-dark" src={signatureCream} alt="Lindsay Brier, Doctor of Chiropractic (signature)" widths={[300, 600]} sizes="300px" />
 					</div>
 					<div class="about__portrait" data-reveal="fade">
 						<div class="wash wa" aria-hidden="true"></div>
-						<Image class="pooled" src={portrait} alt="Portrait of Dr. Lindsay Brier, D.C." widths={[400, 800]} sizes="(max-width: 47.5rem) 92vw, 36vw" />
+						<Image class="pooled" src={portrait} alt="Headshot of Lindsay Brier, D.C., smiling in a navy blazer." widths={[400, 800]} sizes="(max-width: 47.5rem) 92vw, 36vw" />
 					</div>
 				</div>
 			</section>
@@ -278,8 +270,9 @@ const arrow = `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="current
 						{
 							questions.map((item) => (
 								<details class="faq__item">
-									<summary>{item.q}</summary>
-									<p>{item.a}</p>
+									<summary>{item.question}</summary>
+									<p><AnswerText text={item.answer} /></p>
+									{item.id === "cost" && <p><a class="more" href="/first-visit">Your first visit, start to finish →</a></p>}
 								</details>
 							))
 						}
@@ -293,4 +286,45 @@ const arrow = `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="current
 	<script>
 		import "../scripts/envelope.js";
 	</script>
+	<style>
+		/* Adjacent band sections each carry a full block of padding, so the join was twice as tall as the pause inside a section. */
+		#in-the-room {
+			padding-bottom: clamp(2.5rem, 1.75rem + 1.6vw, 3.75rem);
+		}
+		.seasons {
+			padding-top: clamp(2.5rem, 1.75rem + 1.6vw, 3.75rem);
+			padding-bottom: clamp(3rem, 2rem + 2vw, 4.5rem);
+		}
+		.seasons .stack {
+			gap: 0.85rem;
+		}
+		.seasons .three {
+			margin-top: 1.15rem;
+		}
+		.about-band {
+			padding-top: clamp(3rem, 2rem + 2vw, 4.5rem);
+		}
+		#about-title {
+			font-size: 1rem;
+		}
+		.seasons .three > div {
+			display: flex;
+			flex-direction: column;
+			gap: 1rem;
+			height: 100%;
+		}
+		.season-photo {
+			width: 100%;
+			aspect-ratio: 4 / 5;
+			object-fit: cover;
+			border-radius: var(--radius-card);
+			margin-top: auto;
+		}
+		.season-photo--infants { object-position: center 32%; }
+		.season-photo--parents { object-position: 22% center; }
+		.season-photo--adults { object-position: center 46%; }
+		.about__portrait img {
+			object-position: center 18%;
+		}
+	</style>
 </Page>

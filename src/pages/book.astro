@@ -2,7 +2,6 @@
 // /book: shared links and Instagram land here. One line, then Jane (ADR 0003). noindex.
 import Page from "../layouts/Page.astro";
 import BookButton from "../components/BookButton.astro";
-import CallLink from "../components/CallLink.astro";
 import { getFacts, price, usd } from "../lib/facts";
 
 const facts = await getFacts();
@@ -20,6 +19,5 @@ const adult = price(facts, "first-adult");
 		<h1>Book your first visit.</h1>
 		<p class="lead">Your first visit is {adult.minutes} minutes ({usd(adult.usd)}). We talk, I assess, and if care is appropriate, we begin. Booking happens in Jane, my booking system.</p>
 		<BookButton />
-		<CallLink />
 	</section>
 </Page>

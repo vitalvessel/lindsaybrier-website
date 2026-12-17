@@ -1,0 +1,16 @@
+---
+// Renders an FAQ answer, turning the practice email into a mailto link.
+import { emailParts } from "../lib/facts";
+
+interface Props {
+	text: string;
+}
+
+const { text } = Astro.props;
+---
+
+{
+	emailParts(text).map((part) =>
+		part.email ? <a href={`mailto:${part.value}`}>{part.value}</a> : part.value,
+	)
+}

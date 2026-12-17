@@ -1,6 +1,6 @@
 ---
 title: "What happens at your first visit"
-description: "How your first visit is booked in Jane, what happens in the room step by step, and where the optional free call fits."
+description: "How your first visit is booked in Jane, and what happens in the room step by step."
 pillar: /first-visit
 order: 1
 published: 2026-10-03
@@ -17,7 +17,7 @@ Here's your first visit with me, from booking to walking back out the door.
 
 ## Booking
 
-You book your first visit in [Jane](/book), the secure booking and records system I use. Before you come in, you fill in an intake form and add a card on file. If you'd rather ask a few questions before you book, a free 15-minute call is there for that too.
+You book your first visit in [Jane](/book), the secure booking and records system I use. Before you come in, you fill in an intake form and add a card on file. If you have questions before you book, email me at [doctor@lindsaybrier.com](mailto:doctor@lindsaybrier.com).
 
 ## In the room
 
