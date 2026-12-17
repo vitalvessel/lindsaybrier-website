@@ -1,155 +1,95 @@
 ---
-// /about: the entity home (blueprint §22, T14). It opens with the "Who is Lindsay Brier?" answer and the full key
-// facts, then the "What's different?" and "Who does she work with?" answers. Missing facts are left out, never shown
-// as placeholders, and Pennsylvania and the U.S. Virgin Islands appear only once facts.yaml marks them active.
-// Faith appears here only as a direct quote of Lindsay's own words, once she supplies them.
-import { Picture, getImage } from "astro:assets";
+// /about: Lindsay's story, practice philosophy, training, and life outside the practice room.
+// The entity schema still uses the seated portrait. Missing facts stay out of this page.
+import { Image, getImage } from "astro:assets";
 import Page from "../layouts/Page.astro";
-import Commitments from "../components/Commitments.astro";
-import { getFacts, price, usd } from "../lib/facts";
+import { getFacts } from "../lib/facts";
 import { lindsayId, person } from "../lib/schema";
 import lindsayPortrait from "../assets/photos/lindsay-portrait.jpg";
+import aboutKneeling from "../assets/photos/about-kneeling.jpg";
+import aboutPhilosophy from "../assets/photos/about-philosophy.jpg";
 
 const facts = await getFacts();
 const portrait = await getImage({ src: lindsayPortrait, format: "jpg", width: 320 });
 const portraitUrl = new URL(portrait.src, Astro.site ?? facts.site).href;
-const list = (items: string[]) => (items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`);
-const inProse = (state: string) => (state.startsWith("U.S.") ? `the ${state}` : state);
-const licensedIn = list(facts.licenses.filter((l) => l.active).map((l) => inProse(l.state)));
-const georgia = facts.licenses.find((l) => l.state === "Georgia");
-const cityNames = facts.cities.map((c) => c.name);
-const firstAdult = price(facts, "first-adult");
-const firstChild = price(facts, "first-child");
-const adjustAdult = price(facts, "adjust-adult");
-const adjustChild = price(facts, "adjust-child");
-const oldestCheck = new Date(Math.min(...facts.prices.map((p) => p.checked.getTime())));
-const checked = oldestCheck.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
 ---
 
 <Page
 	title="About Lindsay Brier, D.C. | Chiropractor in Woodstock and Sandy Springs"
-	description="Lindsay Brier, D.C., is a licensed chiropractor in Georgia, seeing practice members in Woodstock and Sandy Springs. Her credentials, how she works, and who she works with."
+	description="About Lindsay Brier, D.C. Her story, practice philosophy, training, and life outside the practice room. Gentle chiropractic care in Woodstock and Sandy Springs."
 	breadcrumbs={[{ label: "Home", href: "/" }, { label: "About Lindsay" }]}
 	pageType="AboutPage"
 	mainEntity={lindsayId(facts)}
 	jsonLd={[person(facts, portraitUrl)]}
 >
-	<section class="wrap intro">
-		<h1>{facts.name}</h1>
-		<p class="lead">Licensed chiropractor in Georgia. How I work, and the limits of my care.</p>
-		<p class="answer">
-			Lindsay Brier, D.C., is a chiropractor licensed in {licensedIn} who sees practice members in {list(cityNames)}. Her care is gentle and
-			attentive, tailored to each person, and every new practice member starts with a first visit, booked online. She previously
-			practiced in {facts.previously}.
-		</p>
-	</section>
-
-	<section class="wrap key-facts" aria-labelledby="key-facts">
+	<section class="wrap about-split about-hero">
 		<div>
-			<h2 id="key-facts" class="label">Key facts</h2>
-			<dl class="facts-table">
-				<div><dt>Name</dt><dd>{facts.name}</dd></div>
-				<div>
-					<dt>License</dt>
-					<dd>
-						Licensed chiropractor in {licensedIn}{georgia?.number && ` · Georgia license ${georgia.number}`}{georgia?.lookupUrl && <> · <a href={georgia.lookupUrl}>Look it up with the State of Georgia</a></>}
-					</dd>
-				</div>
-				{facts.inPracticeSince && <div><dt>In practice since</dt><dd>{facts.inPracticeSince}</dd></div>}
-				{facts.school && <div><dt>Education</dt><dd>{facts.school}{facts.gradYear && `, ${facts.gradYear}`}</dd></div>}
-				<div><dt>Previously</dt><dd>Practiced in {facts.previously}</dd></div>
-				<div>
-					<dt>Locations</dt>
-					<dd>
-						{facts.cities.map((c, i) => `${cityNames[i]}${c.days ? ` · ${c.days}` : ""}`).join("; ")}. You get the address with your booked
-						visit.
-					</dd>
-				</div>
-				<div><dt>How to start</dt><dd><a href="/book">Book your first visit</a></dd></div>
-				<div>
-					<dt>First visit</dt>
-					<dd>
-						{firstAdult.minutes} minutes, {usd(firstAdult.usd)} for adults · {firstChild.minutes} minutes, {usd(firstChild.usd)} for children
-					</dd>
-				</div>
-				<div>
-					<dt>Adjustment</dt>
-					<dd>
-						{adjustAdult.minutes} minutes, {usd(adjustAdult.usd)} for adults · {adjustChild.minutes} minutes, {usd(adjustChild.usd)} for
-						children
-					</dd>
-				</div>
-				<div><dt>Payment</dt><dd>{facts.payment}</dd></div>
-				<div><dt>Email</dt><dd><a href={`mailto:${facts.email}`}>{facts.email}</a></dd></div>
-			</dl>
-			<p class="small key-facts__checked">Prices checked against Jane on {checked}.</p>
-		</div>
-		<Picture
-			class="key-facts__photo"
-			src={lindsayPortrait}
-			formats={["avif", "webp"]}
-			widths={[320]}
-			sizes="(min-width: 48rem) 20rem, 100vw"
-			alt="Lindsay Brier, D.C., explaining a stretch during a visit"
-		/>
-	</section>
-
-	<section class="band" aria-labelledby="how-i-work">
-		<div class="wrap block">
-			<h2 id="how-i-work">How I work</h2>
-			<p>
-				Lindsay Brier, D.C., puts your own read on your body first. Care is booked visit by visit, and you book each visit yourself. Prices and
-				visit lengths are published, and her beliefs are labeled as beliefs, next to the limits
-				of her care.
-			</p>
-			<Commitments label="My commitments" />
-			<p class="how__more"><a href="/ongoing-care">How ongoing care works →</a></p>
-		</div>
-	</section>
-
-	<section class="wrap block" aria-labelledby="who">
-		<h2 id="who">Who I work with</h2>
-		<p>
-			Lindsay Brier, D.C., works with adults of any gender, and with children and their parents.
-			A child's first visit is {firstChild.minutes} minutes, with a parent in the room for the whole visit. She is forming a first cohort for
-			women whose lives are changing, with individual care and a shared start.
-		</p>
-		<ul>
-			<li><a href="/offerings">Adults</a></li>
-			<li><a href="/women">Women whose lives are changing</a></li>
-			<li><a href="/families">Families</a></li>
-		</ul>
-	</section>
-
-	<section class="band" aria-labelledby="story">
-		<div class="wrap block">
-			<h2 id="story">About Dr. Lindsay</h2>
+			<h1>{facts.name}</h1>
 			<p>Hey, it's Dr. Lindsay. I started carving my path into health and healing as a high school student working at a chiropractic office in Pennsylvania. Even then, I sensed something "special" about chiropractic. It felt so simple yet deeply impactful, even if I couldn't understand it at the time. That began my quest to discover how I was going to become a chiropractor. I pursued a bachelor's degree in organic chemistry at Loyola University Maryland, then decided to get to chiropractic school sooner, so I finished my bachelor's degree at Life University and started the chiropractic program there. I came into school wanting to discover what this "chiropractic thing" was all about, and it slowly opened my eyes to a way of life. I never imagined the impact it would have on my health, my mindset, and my conviction to serve people from a heart-centered place. It quickly became my passion.</p>
 			<p>All of this came from getting adjusted consistently, almost every week. Being adjusted regularly has brought real transformation to so many areas of my life, and it's why I set out to understand chiropractic deeply and offer the highest level of chiropractic care to my practice members.</p>
 			<p>I have been blessed to train with top-level chiropractic and health care practitioners around the world. I blend these frameworks with my own lens to create the ultimate chiropractic experience. My vision is to co-create a space for connection, greater awareness, and transformation, helping our community step into living their fullest lives.</p>
 			<p>My foundation is guided by a vitalistic philosophy: "All of life is original, adaptable, and unpredictable." It is my joy to share my journey on the healing path with every man, woman, and child who comes into the space.</p>
 		</div>
+		<Image
+			class="about-photo"
+			src={aboutKneeling}
+			alt="Lindsay Brier, D.C., kneeling beside a table in a sunlit room, gently resting her hands on a practice member's head."
+			widths={[520, 800]}
+			sizes="(max-width: 59.99rem) min(92vw, 26rem), 26rem"
+		/>
 	</section>
 
-	<section class="wrap block" aria-labelledby="limits">
-		<h2 id="limits">The limits of my care</h2>
-		<ul>
-			<li>Chiropractic works alongside your medical care.</li>
-			<li>I don't treat disease. If I find something that needs a physician, I'll say so plainly.</li>
-			<li>For anything urgent, call your doctor or 911.</li>
-		</ul>
-		<p>I promise attention, a plain explanation, and an honest account of chiropractic's limits.</p>
-		<p><a href="/philosophy">What I believe →</a></p>
+	<section class="band" aria-labelledby="philosophy">
+		<div class="wrap block about-split">
+			<div>
+				<h2 id="philosophy">My practice philosophy</h2>
+				<p>We were designed to heal. To heal fully, the body needs the right internal and external resources.</p>
+				<p>Every day, your brain and body are processing thousands of physical, chemical, and emotional stressors, often called the three Ts: toxins, traumas, and thoughts. Most of the time, your body integrates those stressors on its own. When it doesn't have the right internal or external resources to process something in that moment, it doesn't fail. It stores that stressor for later, giving your body a second chance to adapt when the time is right.</p>
+				<p>When your body takes that stored potential energy and turns it into kinetic energy, it can reorganize to a higher order of function. From there, you're better able to stay aware, process what's in front of you, adapt, and move through it. That's why my focus isn't on trying to avoid every stressor in life. It's about supporting a dynamically adaptable nervous system so you can meet what life brings and integrate it.</p>
+				<p>So how does that happen in the room? I'm constantly having a conversation with your body rather than forcing anything or doing something to it. Using subtle, hands-on tools, I listen for what your body is asking for in the muscles, tendons, ligaments, bones, fascia, or along the spinal cord, and notice which layer and tone need attention. From there, I meet that tone right where it is to bring awareness to that specific area, giving stored patterns space to release and unwind tension so your body can do what it was designed to do.</p>
+			</div>
+			<Image
+				class="about-photo"
+				src={aboutPhilosophy}
+				alt="Lindsay Brier, D.C., adjusting a practice member while another rests on a table in the foreground."
+				widths={[520, 800]}
+				sizes="(max-width: 59.99rem) min(92vw, 26rem), 26rem"
+			/>
+		</div>
+	</section>
+
+	<section class="wrap block" aria-labelledby="training">
+		<h2 id="training">Training and approach</h2>
+		<p>I am a board-certified and licensed Doctor of Chiropractic, and I earned both my Bachelor of Science and my Doctor of Chiropractic degree from Life University.</p>
+		<p>My work draws on several chiropractic and bodywork approaches, including Mastery Love Service (MLS), Biogeometric Integration (BGI), and the Pneuma approach, along with craniosacral work, soft tissue techniques, hands-on fascial work, and fascial movement. Rather than using one rigid method for everyone, I blend these frameworks to meet your body where it is that day.</p>
+	</section>
+
+	<section class="band" aria-labelledby="outside">
+		<div class="wrap block">
+			<h2 id="outside">Outside the practice room</h2>
+			<p>When I'm not in the practice room, you can usually find me working out or out on a long hike with my dog in the woods or by the river. I love slow, unhurried time with the people I care about and always have a new book going. Outside of work, I'm still a student at heart, always learning and paying attention to my own body, my mind, and how I show up in the world.</p>
+		</div>
 	</section>
 </Page>
 
 <style>
-	.key-facts { display: grid; gap: var(--space-3); align-items: start; padding-bottom: var(--space-4); }
-	.key-facts .label { margin-bottom: var(--space-1); }
-	.key-facts__checked { margin-top: var(--space-1); }
-	.key-facts :global(.key-facts__photo) { max-width: 20rem; border-radius: var(--radius); }
-	.how__more { margin-top: var(--space-3); }
+	.about-hero { padding-block: var(--space-3) var(--space-4); }
+	.about-split {
+		display: grid;
+		gap: var(--space-3);
+		align-items: start;
+	}
+	.about-photo {
+		width: 100%;
+		max-width: 26rem;
+		height: auto;
+		border-radius: var(--radius-card);
+	}
 	@media (min-width: 60rem) {
-		.key-facts { grid-template-columns: minmax(0, 1fr) 20rem; }
+		.about-hero { padding-block: var(--space-4); }
+		.about-split {
+			grid-template-columns: minmax(0, 1fr) minmax(18rem, 26rem);
+			gap: var(--space-4);
+		}
 	}
 </style>
