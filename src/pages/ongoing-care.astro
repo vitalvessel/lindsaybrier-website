@@ -3,15 +3,12 @@
 // (blueprint §9, §16; T14). The cancellation policy appears once facts.yaml has it (T04).
 import Page from "../layouts/Page.astro";
 import Commitments from "../components/Commitments.astro";
-import NoteCard from "../components/NoteCard.astro";
 import PriceTable from "../components/PriceTable.astro";
 import { getFacts, price, usd } from "../lib/facts";
-import { getNotes, isDraft } from "../lib/notes";
 
 const facts = await getFacts();
 const adult = price(facts, "adjust-adult");
 const child = price(facts, "adjust-child");
-const note = (await getNotes()).find((n) => n.id === "do-i-have-to-keep-coming-back");
 ---
 
 <Page
@@ -53,23 +50,6 @@ const note = (await getNotes()).find((n) => n.id === "do-i-have-to-keep-coming-b
 		</p>
 		<p><a href="/first-visit">Your first visit, start to finish →</a></p>
 	</section>
-
-	{
-		note && (
-			<section class="wrap block" aria-labelledby="related-note">
-				<h2 id="related-note">Field Note</h2>
-				<div class="notes-grid">
-					<NoteCard
-						href={`/field-notes/${note.id}`}
-						title={note.data.title}
-						description={note.data.description}
-						published={note.data.published}
-						draft={isDraft(note)}
-					/>
-				</div>
-			</section>
-		)
-	}
 </Page>
 
 <style>
